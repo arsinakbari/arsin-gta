@@ -400,7 +400,7 @@ const pick = arr => arr[Math.floor(rnd()*arr.length)];
 
 const IS_MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth<820;
 const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE?1.45:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE?1.6:2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -410,9 +410,25 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('game').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xd7e7f2, 0.00048); // مه حجمی سبک دوردست
+scene.fog = new THREE.FogExp2(0xcfe0ee, 0.00038); // مه حجمی سبک دوردست، مثل هوای صاف تهران در ریل
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+// HDRI آسمان: محیط نوری از گرادیان آسمان و خورشید ساخته می‌شود (نه اتاق)
+{
+  const envScene=new THREE.Scene();
+  const grad=new THREE.Mesh(new THREE.SphereGeometry(50,32,20),new THREE.ShaderMaterial({
+    side:THREE.BackSide,
+    vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader:`varying vec3 vP; void main(){ float t=clamp(normalize(vP).y*1.4+.25,0.,1.);
+      vec3 c=mix(vec3(.92,.88,.80),vec3(.20,.45,.82),pow(t,.7));
+      c=mix(vec3(.42,.36,.28),c,smoothstep(-.25,.05,normalize(vP).y));
+      gl_FragColor=vec4(c*1.35,1.); }`}));
+  envScene.add(grad);
+  const envSun=new THREE.Mesh(new THREE.SphereGeometry(4.5,16,12),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(18,15,11)}));
+  envSun.position.set(28,36,18); envScene.add(envSun);
+  scene.environment=pmrem.fromScene(envScene,.06).texture;
+  scene.environmentIntensity=.85;
+}
 
 const camera = new THREE.PerspectiveCamera(62, innerWidth/innerHeight, .1, 2600);
 camera.position.set(0, 8, 26);
@@ -420,13 +436,13 @@ camera.position.set(0, 8, 26);
 const sun = new THREE.DirectionalLight(0xffe9c4, 3.6);
 sun.position.set(180, 260, 120);
 sun.castShadow = true;
-sun.shadow.mapSize.set(IS_MOBILE?1280:2048, IS_MOBILE?1280:2048); sun.shadow.normalBias=.03; sun.shadow.radius=5;
-sun.shadow.camera.left = -130; sun.shadow.camera.right = 130;
-sun.shadow.camera.top = 130; sun.shadow.camera.bottom = -130;
+sun.shadow.mapSize.set(IS_MOBILE?1536:2048, IS_MOBILE?1536:2048); sun.shadow.normalBias=.025; sun.shadow.radius=3.2;
+sun.shadow.camera.left = -108; sun.shadow.camera.right = 108;
+sun.shadow.camera.top = 108; sun.shadow.camera.bottom = -108;
 sun.shadow.camera.far = 700; sun.shadow.bias = -0.0004;
 scene.add(sun, sun.target);
-const hemi=new THREE.HemisphereLight(0xcfe6ff, 0x8a7a5f, .95); scene.add(hemi);
-const fill = new THREE.DirectionalLight(0xbcd6ff, .55); fill.position.set(-160,140,-120); scene.add(fill);
+const hemi=new THREE.HemisphereLight(0xbfe0ff, 0x9a7d5c, .78); scene.add(hemi);
+const fill = new THREE.DirectionalLight(0xa9c8ee, .34); fill.position.set(-160,140,-120); scene.add(fill);
 
 /* ============ بافت‌های procedural ============ */
 function makeTex(w, h, draw, rx=1, ry=1){
@@ -493,7 +509,7 @@ function derivedMap(src, mode, strength=1){
   return t;
 }
 const asphaltTex = makeTex(1024,1024,(g,w,h)=>{
-  g.fillStyle='#33363b'; g.fillRect(0,0,w,h);
+  g.fillStyle='#2c2f34'; g.fillRect(0,0,w,h);
   noise(g,w,h,9000,['#26282d','#41454c','#4b5058','#1e2024'],1,3,.55);
   for(let i=0;i<26;i++){
     g.globalAlpha=rr(.12,.3); g.fillStyle=pick(['#191b1f','#454a52']);
@@ -533,23 +549,44 @@ const grassTex = makeTex(512,512,(g,w,h)=>{
   noise(g,w,h,7000,['#4c7836','#6fa052','#7fae5c','#3f662c'],1,3,.6);
 },60,60);
 function facadeTex(base, brick){
-  return makeTex(512,1024,(g,w,h)=>{
+  const emC=document.createElement('canvas'); emC.width=512; emC.height=1024;
+  const em=emC.getContext('2d'); em.fillStyle='#000'; em.fillRect(0,0,512,1024);
+  const tex=makeTex(512,1024,(g,w,h)=>{
     g.fillStyle=base; g.fillRect(0,0,w,h);
     if(brick){ g.strokeStyle='rgba(0,0,0,.16)'; g.lineWidth=1;
       for(let y=0;y<h;y+=20){ g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();
         for(let x=((y/20)%2)*32;x<w;x+=64){ g.beginPath();g.moveTo(x,y);g.lineTo(x,y+20);g.stroke(); } }
     } else noise(g,w,h,2600,['rgba(0,0,0,.12)','rgba(255,255,255,.12)'],1,4,.35);
+    // بندهای سنگی افقی و لکه‌های باران روی نما (مثل ساختمان‌های واقعی تهران/ارومیه)
+    for(let y=34;y<h;y+=112){ g.fillStyle='rgba(255,255,255,.20)'; g.fillRect(0,y,w,5);
+      g.fillStyle='rgba(0,0,0,.16)'; g.fillRect(0,y+5,w,4); }
+    for(let i=0;i<26;i++){ const x=rnd()*w; const gr3=g.createLinearGradient(0,0,0,h);
+      gr3.addColorStop(0,'rgba(60,50,40,.16)'); gr3.addColorStop(1,'rgba(60,50,40,0)');
+      g.fillStyle=gr3; g.fillRect(x,rnd()*h*.5,rr(3,9),rr(90,320)); }
+    noise(g,w,h,1600,['rgba(70,58,44,.20)','rgba(255,255,255,.16)'],1,3,.3);
     for(let fy=52; fy<h-80; fy+=112) for(let fx=36; fx<w-60; fx+=104){
       const lit = rnd()<.34;
+      if(lit){ const eg=em.createLinearGradient(fx,fy,fx,fy+76);
+        eg.addColorStop(0,'#ffd98a'); eg.addColorStop(1,'#e89a3e');
+        em.fillStyle=eg; em.fillRect(fx,fy,60,76);
+        em.fillStyle='rgba(0,0,0,.85)'; em.fillRect(fx+28,fy,4,76); em.fillRect(fx,fy+36,60,4); }
       g.fillStyle='#20262e'; g.fillRect(fx-6,fy-6,72,88);
       const gr=g.createLinearGradient(fx,fy,fx+60,fy+76);
       if(lit){ gr.addColorStop(0,'#ffe9a8'); gr.addColorStop(1,'#e8a94e'); }
-      else { gr.addColorStop(0,'#bcd9ea'); gr.addColorStop(.5,'#5f7f96'); gr.addColorStop(1,'#33475a'); }
+      else { const warm=rnd()<.35;
+        gr.addColorStop(0,warm?'#d8e6ee':'#bcd9ea'); gr.addColorStop(.45,warm?'#7d97a8':'#5f7f96');
+        gr.addColorStop(.62,'#e9f4fb'); gr.addColorStop(1,'#2e4356'); }
       g.fillStyle=gr; g.fillRect(fx,fy,60,76);
       g.strokeStyle='rgba(240,240,235,.85)'; g.lineWidth=4; g.strokeRect(fx,fy,60,76);
       g.beginPath();g.moveTo(fx+30,fy);g.lineTo(fx+30,fy+76);g.stroke();
       g.beginPath();g.moveTo(fx,fy+38);g.lineTo(fx+60,fy+38);g.stroke();
-      if(rnd()<.4){ g.fillStyle='#cfd4d6'; g.fillRect(fx+8,fy+84,44,20); }
+      if(rnd()<.55){ // کولر گازی زیر پنجره با پره و سایه
+        g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(fx+10,fy+88,46,22);
+        g.fillStyle='#d5dade'; g.fillRect(fx+8,fy+84,44,20);
+        g.strokeStyle='#8b949b'; g.lineWidth=2;
+        for(let ay=fy+89;ay<fy+102;ay+=4){ g.beginPath();g.moveTo(fx+12,ay);g.lineTo(fx+48,ay);g.stroke(); }
+        g.beginPath(); g.arc(fx+30,fy+94,7,0,7); g.stroke(); }
+      if(rnd()<.3){ g.fillStyle='rgba(40,48,56,.75)'; g.fillRect(fx-14,fy,9,76); g.fillRect(fx+65,fy,9,76); } // کرکره بغل پنجره
     }
     // بالکن و نرده بعضی پنجره‌ها، پرده و سایه‌بان
     for(let fy=52; fy<h-80; fy+=112) for(let fx=36; fx<w-60; fx+=104){
@@ -572,6 +609,10 @@ function facadeTex(base, brick){
     }
     g.fillStyle='rgba(0,0,0,.22)'; g.fillRect(0,h-26,w,26);
   });
+  const emTex=new THREE.CanvasTexture(emC);
+  emTex.wrapS=emTex.wrapT=THREE.RepeatWrapping; emTex.colorSpace=THREE.SRGBColorSpace;
+  tex.userData.emissive=emTex;
+  return tex;
 }
 const facades = [
   facadeTex('#b0714f',true), facadeTex('#c9b18c',false), facadeTex('#9c5a44',true),
@@ -602,7 +643,7 @@ function signTex(text, bg='#14532d', fg='#fff', small=false){
 
 /* ============ آسمان، کوه، دریاچه ============ */
 const skyUniforms={
-  uTop:{value:new THREE.Color(0x3d85db)}, uHorizon:{value:new THREE.Color(0xeef5fa)},
+  uTop:{value:new THREE.Color(0x2f74c9)}, uHorizon:{value:new THREE.Color(0xeef5fa)},
   uSunDir:{value:new THREE.Vector3(.55,.75,.35).normalize()},
   uSunCol:{value:new THREE.Color(0xfff2cc)}, uNight:{value:0}};
 const sky = new THREE.Mesh(new THREE.SphereGeometry(900,48,28), new THREE.ShaderMaterial({
@@ -613,10 +654,11 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(900,48,28), new THREE.Shader
     uniform vec3 uSunCol; uniform float uNight;
     void main(){
       vec3 d=normalize(vP);
-      float t = clamp(d.y*1.6+.12, 0., 1.);
-      vec3 c = mix(uHorizon, uTop, pow(t,.75));
+      float t = clamp(d.y*1.45+.10, 0., 1.);
+      vec3 c = mix(uHorizon, uTop, pow(t,.62));
+      c = mix(c, uHorizon*1.04, pow(1.-clamp(abs(d.y)*3.2,0.,1.),2.)*.55); // غبار افق
       float s = max(dot(d, normalize(uSunDir)), 0.);
-      c += uSunCol * (pow(s, 350.) * 1.6 + pow(s, 24.) * .28) * (1.-uNight*.85);
+      c += uSunCol * (smoothstep(.9993,.9998,s)*2.6 + pow(s, 700.) * 1.5 + pow(s, 90.) * .38 + pow(s, 8.) * .12) * (1.-uNight*.88);
       gl_FragColor = vec4(c,1.); }`
 }));
 scene.add(sky);
@@ -641,6 +683,22 @@ for(let i=0;i<(IS_MOBILE?14:24);i++){
     opacity:rr(.04,.09),depthWrite:false,color:0xeaf3fa}));
   sp.position.set(rr(-756,756),rr(6,26),rr(-756,756));
   sp.scale.set(rr(160,320),rr(26,52),1); scene.add(sp); fogSprites.push(sp);
+}
+{ // مه حجمی لایه‌ای نزدیک زمین با بافت نویزی
+  const fogTex=makeTex(256,256,(g,w,h)=>{ g.clearRect(0,0,w,h);
+    for(let i=0;i<70;i++){ const x=rr(0,w),y=rr(0,h),r=rr(24,80);
+      const gr=g.createRadialGradient(x,y,0,x,y,r);
+      gr.addColorStop(0,'rgba(255,255,255,.20)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); } });
+  fogTex.wrapS=fogTex.wrapT=THREE.RepeatWrapping; fogTex.repeat.set(6,6);
+  window.__groundFog=[];
+  for(let i=0;i<3;i++){
+    const fm=new THREE.Mesh(new THREE.PlaneGeometry(1500,1500),
+      new THREE.MeshBasicMaterial({map:fogTex,transparent:true,opacity:.16-i*.04,
+        depthWrite:false,color:0xe8f1f8}));
+    fm.rotation.x=-Math.PI/2; fm.position.y=2.2+i*3.4; fm.renderOrder=4;
+    scene.add(fm); window.__groundFog.push(fm);
+  }
 }
 const sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:.55,
   depthWrite:false,color:0xffe9b8,fog:false}));
@@ -671,7 +729,7 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(2600,2600),
 ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 
 const roadMat=new THREE.MeshStandardMaterial({map:asphaltTex,normalMap:asphaltN,normalScale:new THREE.Vector2(.8,.8),
-  roughnessMap:asphaltR,aoMap:asphaltAO,roughness:.85,metalness:.06,envMapIntensity:.8});
+  roughnessMap:asphaltR,aoMap:asphaltAO,roughness:.92,metalness:.02,envMapIntensity:.45});
 const walkMat=new THREE.MeshStandardMaterial({map:sidewalkTex,normalMap:sidewalkN,normalScale:new THREE.Vector2(.6,.6),
   roughnessMap:sidewalkR,aoMap:sidewalkAO,roughness:.95});
 const alleyMat=new THREE.MeshStandardMaterial({map:asphaltTex,normalMap:asphaltN,normalScale:new THREE.Vector2(.6,.6),
@@ -799,6 +857,7 @@ const zebraMat=new THREE.MeshStandardMaterial({color:0xf2f2ea,roughness:.85});
 
 /* ============ ساختمان‌ها و مغازه‌ها ============ */
 const colliders=[];
+const DETAIL_PARAPET=[], DETAIL_AC=[], DETAIL_BALCONY=[]; // جزئیات ساختمان، آخر کار اینستنس می‌شوند
 const roofMat=new THREE.MeshStandardMaterial({color:0x4a423c,roughness:1});
 // صنف هر خیابان مثل ارومیه واقعی: عطایی میوه، خیام لباس، امام طلا و بازار و...
 function nearestRoad(x,z){
@@ -871,6 +930,12 @@ function building(x,z,w,d,h){
     color:hood.type==='old'?0xd9b98f:hood.type==='apartment'?0xffffff:0xf3eadc});
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,roofMat,roofMat,side,side]);
   m.position.set(x,h/2,z); m.castShadow=m.receiveShadow=true; scene.add(m);
+  // لبه بام (جان‌پناه) و بالکن‌های واقعی روی نما
+  DETAIL_PARAPET.push({x,y:h+.32,z,sx:w+.35,sy:.64,sz:d+.35});
+  if(h>13){ const fl=Math.floor(h/3.4);
+    for(let f=1;f<fl;f++) for(const sd of [-1,1]) if(rnd()<.5)
+      DETAIL_BALCONY.push({x:x+rr(-w/4,w/4),y:1.2+f*3.4,z:z+sd*(d/2+.55),sx:rr(2.6,4.2),sy:.18,sz:1.1});
+  }
   colliders.push({x,z,hw:w/2+.7,hd:d/2+.7});
   const shopChance=hood.type==='old'?.92:hood.type==='mixed'?.58:hood.type==='apartment'?.34:.1;
   if(rnd()<shopChance){
@@ -900,11 +965,9 @@ function building(x,z,w,d,h){
       }
     }
   }
-  if(rnd()<.6){
-    const ac=new THREE.Mesh(new THREE.BoxGeometry(rr(1.5,3),1,rr(1.5,3)),
-      new THREE.MeshStandardMaterial({color:0xb9c0c4,roughness:.7,metalness:.3}));
-    ac.position.set(x+rr(-w/4,w/4),h+.5,z+rr(-d/4,d/4)); ac.castShadow=true; scene.add(ac);
-  }
+  const acN=1+Math.floor(rnd()*3);
+  for(let i=0;i<acN;i++)
+    DETAIL_AC.push({x:x+rr(-w/3,w/3),y:h+.85,z:z+rr(-d/3,d/3),sx:rr(1.4,2.8),sy:1.1,sz:rr(1.4,2.8)});
 }
 /* بلوک‌های عمومی قبلی حذف شدند: شهر حالا از بافت واقعی محله‌ها ساخته می‌شود
    (کوچه و خانه و مغازه هر محله)، نه ساختمان‌های پراکنده بی‌نام. */
@@ -1971,6 +2034,14 @@ const FABRIC_STATS={};
       pitchedRoof.push({m:matFront(b.x,b.h+rh/2,b.z,b,b.w*.76,rh,b.d*.76),
         c:new THREE.Color(pick(roofPalette))});
     }
+    // جان‌پناه بام، کولر و بالکن خانه‌های محله
+    if(b.type==='apartment'||b.h>11)
+      DETAIL_PARAPET.push({x:b.x,y:b.h+.55,z:b.z,sx:b.w+.5,sy:.75,sz:b.d+.5,rx:b.rx,rz:b.rz,fx:b.fx,fz:b.fz});
+    DETAIL_AC.push({x:b.x+b.rx*rr(-b.w/4,b.w/4),y:b.h+.8,z:b.z+b.rz*rr(-b.w/4,b.w/4),
+      sx:rr(1.3,2.4),sy:1,sz:rr(1.3,2.4),rx:b.rx,rz:b.rz,fx:b.fx,fz:b.fz});
+    if(b.h>10) for(let f=1;f<Math.floor(b.h/3.2);f++) if(rnd()<.65)
+      DETAIL_BALCONY.push({x:b.x+b.fx*(b.d/2+.6),y:1.05+f*3.2,z:b.z+b.fz*(b.d/2+.6),
+        sx:rr(2.8,4.4),sy:.18,sz:1.2,rx:b.rx,rz:b.rz,fx:b.fx,fz:b.fz});
     const rows=Math.min(4,Math.max(1,Math.floor(b.h/3)));
     for(let rI=0;rI<rows;rI++){
       const wy=1.9+rI*2.75; if(wy>b.h-.7) break;
@@ -1997,6 +2068,9 @@ const FABRIC_STATS={};
       c:new THREE.Color(pick(shopPalette))});
     flatRoof.push({m:matFront(b.x,b.h+.16,b.z,b,b.w+.5,.32,b.d+.5),
       c:new THREE.Color(0x4a423c)});
+    DETAIL_PARAPET.push({x:b.x,y:b.h+.5,z:b.z,sx:b.w+.45,sy:.7,sz:b.d+.45,rx:b.rx,rz:b.rz,fx:b.fx,fz:b.fz});
+    DETAIL_AC.push({x:b.x+b.rx*rr(-b.w/4,b.w/4),y:b.h+.75,z:b.z+b.rz*rr(-b.w/4,b.w/4),
+      sx:rr(1.4,2.6),sy:.95,sz:rr(1.4,2.6),rx:b.rx,rz:b.rz,fx:b.fx,fz:b.fz});
     glassL.push({m:matFront(b.x+b.fx*(b.d/2+.07),1.55,b.z+b.fz*(b.d/2+.07),b,b.w*.82,2.7,.12)});
     awnings.push({m:matFront(b.x+b.fx*(b.d/2+.95),3.18,b.z+b.fz*(b.d/2+.95),b,b.w*.94,.14,2),
       c:new THREE.Color(b.bg||'#14532d')});
@@ -2009,19 +2083,39 @@ const FABRIC_STATS={};
         b.z+b.rz*off+b.fz*(b.d/2+1.15),b,1.15,.85,1.15),
         c:new THREE.Color(pick(cratePalette))});
   }
-  const bodyMat=new THREE.MeshStandardMaterial({roughness:.92});
-  const brickMat=new THREE.MeshStandardMaterial({map:facades[0],roughness:.95});
+  const bodyMat=new THREE.MeshStandardMaterial({map:facades[1],normalMap:facadeN[1],
+    normalScale:new THREE.Vector2(.5,.5),roughnessMap:facadeR[1],aoMap:facadeAO[1],
+    emissive:0xffffff,emissiveMap:facades[1].userData.emissive,emissiveIntensity:.12,roughness:.92,envMapIntensity:.4});
+  const brickMat=new THREE.MeshStandardMaterial({map:facades[0],normalMap:facadeN[0],
+    normalScale:new THREE.Vector2(.55,.55),roughnessMap:facadeR[0],aoMap:facadeAO[0],
+    emissive:0xffffff,emissiveMap:facades[0].userData.emissive,emissiveIntensity:.12,roughness:.95,envMapIntensity:.35});
+  window.__facadeMats=[bodyMat,brickMat];
   instanced(boxGeo,bodyMat,plainBody,true);
   instanced(boxGeo,brickMat,brickBody,true);
   const coneGeo=new THREE.ConeGeometry(1,1,4); coneGeo.rotateY(Math.PI/4);
   instanced(coneGeo,new THREE.MeshStandardMaterial({roughness:.95,flatShading:true}),pitchedRoof,true);
   instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:1}),flatRoof,true);
-  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.25,metalness:.35,
-    emissive:0x223344,emissiveIntensity:.35}),windows,false);
+  const litWins=windows.filter(w=>w.c&&w.c.getHex()===0xffe9a8);
+  const darkWins=windows.filter(w=>!(w.c&&w.c.getHex()===0xffe9a8));
+  const winGlowTex=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64;
+    const g=c.getContext('2d'); const gr=g.createRadialGradient(32,32,4,32,32,44);
+    gr.addColorStop(0,'#fff3cf'); gr.addColorStop(.6,'#ffcf7a'); gr.addColorStop(1,'#c97e2e');
+    g.fillStyle=gr; g.fillRect(0,0,64,64);
+    g.fillStyle='rgba(30,24,18,.9)'; g.fillRect(30,0,4,64); g.fillRect(0,30,64,4);
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+  window.__winLitMat=new THREE.MeshStandardMaterial({map:winGlowTex,roughness:.4,
+    emissive:0xffffff,emissiveMap:winGlowTex,emissiveIntensity:.25});
+  instanced(boxGeo,window.__winLitMat,litWins,false);
+  instanced(boxGeo,new THREE.MeshPhysicalMaterial({roughness:.08,metalness:.25,clearcoat:1,
+    color:0x8fb8cc,envMapIntensity:1.7}),darkWins,false);
   instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.85}),doorsL,false);
   instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:1}),yardWalls,true);
   instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.8,metalness:.3}),gates,false);
-  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.9}),shopBody,true);
+  const shopBodyMat=new THREE.MeshStandardMaterial({map:facades[3],normalMap:facadeN[3],
+    roughnessMap:facadeR[3],aoMap:facadeAO[3],emissive:0xffffff,
+    emissiveMap:facades[3].userData.emissive,emissiveIntensity:.12,roughness:.9,envMapIntensity:.4});
+  window.__facadeMats.push(shopBodyMat);
+  instanced(boxGeo,shopBodyMat,shopBody,true);
   instanced(boxGeo,houseGlassMat,glassL,false);
   instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.85}),awnings,true);
   instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.8}),crates,true);
@@ -2124,6 +2218,24 @@ const FABRIC_STATS={};
     'houses',houses.length,'shops',shops.length,'signs',shownSigns.length+'/'+signs.length);
 }
 
+{ // جزئیات ساختمان‌ها به صورت اینستنس: جان‌پناه، کولر بام، بالکن
+  const mk=(list,mat,cast=true)=>{
+    if(!list.length) return;
+    const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat,list.length);
+    list.forEach((b,i)=>{
+      const rx=b.rx??1,rz=b.rz??0,fx=b.fx??0,fz=b.fz??1;
+      const m4=new THREE.Matrix4().makeBasis(
+        new THREE.Vector3(rx,0,rz),new THREE.Vector3(0,1,0),new THREE.Vector3(fx,0,fz));
+      m4.setPosition(b.x,b.y,b.z);
+      m4.multiply(new THREE.Matrix4().makeScale(b.sx,b.sy,b.sz));
+      im.setMatrixAt(i,m4); });
+    im.castShadow=cast; im.receiveShadow=true; im.frustumCulled=false; scene.add(im);
+  };
+  mk(DETAIL_PARAPET,new THREE.MeshStandardMaterial({color:0xcfc4b2,roughness:.95}));
+  mk(DETAIL_AC,new THREE.MeshStandardMaterial({color:0xb9c0c4,roughness:.65,metalness:.35}));
+  mk(DETAIL_BALCONY,new THREE.MeshStandardMaterial({color:0xe4dac8,roughness:.92}));
+  console.log('ARSIN_DETAIL parapet',DETAIL_PARAPET.length,'ac',DETAIL_AC.length,'balcony',DETAIL_BALCONY.length);
+}
 const lampHead=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:.7});
 {
   const lamps=[];
@@ -2181,8 +2293,8 @@ const treeList=[];
 let leafMesh=null; const leafBaseCols=[];
 function tree(x,z,s=1){
   const blobs=[];
-  for(let i=0;i<4;i++) blobs.push({dx:rr(-.9,.9)*s,y:(3.1+i*.75)*s,dz:rr(-.9,.9)*s,
-    r:rr(1.3,2)*s,col:pick([0x3e7a34,0x4c8a3a,0x356b2e,0x5d9a44])});
+  for(let i=0;i<6;i++) blobs.push({dx:rr(-1.15,1.15)*s,y:(2.9+i*.62)*s,dz:rr(-1.15,1.15)*s,
+    r:rr(1.05,1.85)*s,col:pick([0x3e7a34,0x4c8a3a,0x356b2e,0x5d9a44,0x2f6129,0x6cab4e])});
   treeList.push({x,z,s,blobs});
 }
 function buildTrees(){
@@ -2226,14 +2338,54 @@ for(let i=0;i<150;i++){ const x=rr(-HALF,HALF),z=rr(-HALF,HALF);
 
 
 buildTrees();
+{ // پخش المان مثل Geometry Nodes: بوته، چمن، گل و بولارد با اینستنس
+  const scatter=(n,place)=>{ const out=[]; let guard=0;
+    while(out.length<n&&guard++<n*30){ const pt=place(); if(pt) out.push(pt); } return out; };
+  const nearRoad=()=>{ const v=rnd()<.6;
+    if(v){ const r=pick(ROADS_V); return {x:r.p+(rnd()<.5?-1:1)*(r.w/2+rr(3.4,5.4)),z:rr(-HALF+14,HALF-14)}; }
+    const r=pick(ROADS_H); return {x:rr(-HALF+14,HALF-14),z:r.p+(rnd()<.5?-1:1)*(r.w/2+rr(3.4,5.4))}; };
+  const inAnyPark=()=>{ const P=pick([PARK,PARK2,...EXTRA_PARKS]);
+    return {x:P.x+rr(-P.hw+2,P.hw-2),z:P.z+rr(-P.hd+2,P.hd-2)}; };
+  const mkInst=(geo,mat,list,y,sMin,sMax,cols)=>{
+    const im=new THREE.InstancedMesh(geo,mat,list.length); const m4=new THREE.Matrix4();
+    const q=new THREE.Quaternion(),e=new THREE.Euler();
+    list.forEach((pt,i)=>{ const sc=rr(sMin,sMax);
+      q.setFromEuler(e.set(0,rnd()*6.3,0));
+      m4.compose(new THREE.Vector3(pt.x,y*sc,pt.z),q,new THREE.Vector3(sc,sc,sc));
+      im.setMatrixAt(i,m4); if(cols) im.setColorAt(i,new THREE.Color(pick(cols))); });
+    im.castShadow=true; im.frustumCulled=false; scene.add(im); return im; };
+  mkInst(new THREE.IcosahedronGeometry(.62,1),
+    new THREE.MeshStandardMaterial({roughness:1,flatShading:true}),
+    scatter(IS_MOBILE?260:420,()=>rnd()<.55?nearRoad():inAnyPark()),.42,.7,1.5,
+    [0x3e7a34,0x4c8a3a,0x2f6129,0x5d9a44]);
+  mkInst(new THREE.ConeGeometry(.34,.85,7),
+    new THREE.MeshStandardMaterial({roughness:1,flatShading:true}),
+    scatter(IS_MOBILE?500:900,()=>rnd()<.4?nearRoad():inAnyPark()),.4,.7,1.6,
+    [0x5d9a44,0x6cab4e,0x4c8a3a,0x7fae5c]);
+  mkInst(new THREE.SphereGeometry(.13,10,8),
+    new THREE.MeshStandardMaterial({roughness:.7,emissive:0x331111,emissiveIntensity:.4}),
+    scatter(IS_MOBILE?180:320,inAnyPark),.32,.8,1.5,
+    [0xe06a9a,0xf2b134,0xd64545,0xf5f5f4,0x8e5bb5]);
+  mkInst(new THREE.CylinderGeometry(.11,.13,.78,12),
+    new THREE.MeshStandardMaterial({color:0x374151,roughness:.55,metalness:.5}),
+    scatter(160,nearRoad),.39,.95,1.05,null);
+}
 
 /* ============ آدم‌ها ============ */
 /* آدم‌ها: صورت و لباس متنوع با بافت مشترک + مفصل آرنج/زانو برای راه‌رفتن نرم.
    هندسه و متریال‌ها بین همه آدم‌ها مشترک‌اند تا روی موبایل سنگین نشود. */
 const skinMats=[0xf0c09a,0xe8b48c,0xd99e6f,0xc98a5e,0xa96f45].map(c=>
-  new THREE.MeshStandardMaterial({color:c,roughness:.72}));
+  new THREE.MeshStandardMaterial({color:c,roughness:.58,envMapIntensity:.35}));
+const hairStrandTex=(()=>{ const c=document.createElement('canvas'); c.width=256;c.height=256;
+  const g=c.getContext('2d'); g.fillStyle='#8a8a8a'; g.fillRect(0,0,256,256);
+  for(let i=0;i<900;i++){ const x=Math.random()*256;
+    g.strokeStyle=Math.random()<.5?'rgba(255,255,255,.55)':'rgba(0,0,0,.55)';
+    g.lineWidth=1; g.beginPath(); g.moveTo(x,0);
+    g.quadraticCurveTo(x+ (Math.random()*14-7),128,x+(Math.random()*20-10),256); g.stroke(); }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3,1); return t; })();
 const hairMats=[0x17110d,0x2b1d13,0x45301d,0x6b4a2a,0x8a8d90].map(c=>
-  new THREE.MeshStandardMaterial({color:c,roughness:.95}));
+  new THREE.MeshStandardMaterial({color:c,roughness:.82,map:hairStrandTex,
+    bumpMap:hairStrandTex,bumpScale:.6,envMapIntensity:.5}));
 const shoeMats=[0x22262c,0xf0f0ea,0x7c2d12,0x1f4e79,0x8c1f28].map(c=>
   new THREE.MeshStandardMaterial({color:c,roughness:.62}));
 const _matCache=new Map();
@@ -2338,8 +2490,8 @@ for(let v=0;v<10;v++){
     polygonOffset:true,polygonOffsetFactor:-2}));
 }
 const PG={ // هندسه‌های مشترک آدم‌ها
-  torso:new THREE.CapsuleGeometry(.285,.5,6,18),
-  head:new THREE.SphereGeometry(.24,24,18),
+  torso:new THREE.CapsuleGeometry(.285,.5,8,24),
+  head:new THREE.SphereGeometry(.24,32,24),
   face:new THREE.CylinderGeometry(.247,.247,.37,18,1,true,-.64,1.28),
   hairCap:new THREE.SphereGeometry(.255,24,16,0,Math.PI*2,0,1.42),
   hairLong:new THREE.CapsuleGeometry(.21,.62,5,14),
@@ -2514,12 +2666,13 @@ const carModels=['پژو پارس','سمند','پراید','دنا پلاس','پ
    همه هندسه/متریال‌ها مشترک‌اند؛ هر ماشین از مدل قبلی قطعه کمتری دارد. */
 const carColors=[0xf2f2f2,0xc0c6cc,0x22262c,0x8c1f28,0x1f4e79,0x3c5a44,0xd8d2c4,0x5a6b7c];
 const steelMatCar=new THREE.MeshStandardMaterial({color:0xb9c2c9,roughness:.35,metalness:.8});
-const carGlassMat=new THREE.MeshPhysicalMaterial({color:0x16242f,roughness:.06,metalness:.35,
-  clearcoat:1,clearcoatRoughness:.05,envMapIntensity:2.0});
+const carGlassMat=new THREE.MeshPhysicalMaterial({color:0x101c26,roughness:.04,metalness:.1,
+  clearcoat:1,clearcoatRoughness:.03,envMapIntensity:2.4,transparent:true,opacity:.94});
 const carBlackMat=new THREE.MeshStandardMaterial({color:0x14161a,roughness:.88});
 const carChromeMat=new THREE.MeshStandardMaterial({color:0xd7dde2,roughness:.28,metalness:.88});
 function paintMat(color){ return cachedMat('paint'+color,()=>new THREE.MeshPhysicalMaterial(
-  {color,roughness:.26,metalness:.5,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.55})); }
+  {color,roughness:.34,metalness:.18,clearcoat:1,clearcoatRoughness:.045,envMapIntensity:1.35,
+   sheen:.25,sheenColor:new THREE.Color(0xffffff)})); }
 // پروفایل جانبی منحنی → بدنه با لبه‌های گرد (محور شکل: طول ماشین، ارتفاع)
 function profileGeo(pts,width,bevel){
   const sh=new THREE.Shape();
@@ -2530,7 +2683,7 @@ function profileGeo(pts,width,bevel){
   }
   sh.closePath();
   const geo=new THREE.ExtrudeGeometry(sh,{depth:width-bevel*2,bevelEnabled:true,
-    bevelThickness:bevel,bevelSize:bevel*.85,bevelSegments:3,curveSegments:10});
+    bevelThickness:bevel,bevelSize:bevel*.85,bevelSegments:5,curveSegments:18});
   geo.translate(0,0,-(width-bevel*2)/2);
   geo.rotateY(-Math.PI/2); // طول شکل → محور Z، عرض → محور X، جلو ماشین +Z
   return geo;
@@ -2551,6 +2704,11 @@ const CAR_GEO={
   fin:new THREE.ConeGeometry(.09,.24,10),
   exhaust:new THREE.CylinderGeometry(.055,.055,.3,12),
   plane:new THREE.PlaneGeometry(1,1),
+  box:new THREE.BoxGeometry(1,1,1),
+  lens:new THREE.CylinderGeometry(.085,.095,.07,18),
+  fogLamp:new THREE.CylinderGeometry(.07,.07,.06,16),
+  wheelWell:new THREE.CircleGeometry(.46,26),
+  steering:new THREE.TorusGeometry(.19,.028,10,26),
 };
 // لاستیک آج‌دار و رینگ پنج‌پره با دیسک ترمز و مهره‌ها
 const tireMat=new THREE.MeshStandardMaterial({roughness:.95,map:canvasTex(128,64,(g,w,h)=>{
@@ -2652,6 +2810,16 @@ const plateMats=[];
     plateMats.push(new THREE.MeshStandardMaterial({map:tex,roughness:.45}));
   }
 }
+const carInteriorMat=new THREE.MeshStandardMaterial({color:0x23262c,roughness:.94});
+const carSeatMat=new THREE.MeshStandardMaterial({color:0x3a3f47,roughness:.96});
+const carLensMat=new THREE.MeshPhysicalMaterial({color:0xdff2ff,roughness:.05,metalness:.2,
+  clearcoat:1,emissive:0xcfe8ff,emissiveIntensity:.55,envMapIntensity:2.2});
+const carTailBarMat=new THREE.MeshPhysicalMaterial({color:0x8c1018,roughness:.12,clearcoat:1,
+  emissive:0xe02330,emissiveIntensity:.7,envMapIntensity:1.6});
+function carBox(parent,mat,sx,sy,sz,x,y,z,rx=0,ry=0){
+  const m=new THREE.Mesh(CAR_GEO.box,mat); m.scale.set(sx,sy,sz);
+  m.position.set(x,y,z); m.rotation.set(rx,ry,0); parent.add(m); return m;
+}
 function detailPlane(mat,w,h,x,y,z,ry=0,rx=0){
   const m=new THREE.Mesh(CAR_GEO.plane,mat);
   m.scale.set(w,h,1); m.position.set(x,y,z); m.rotation.set(rx,ry,0); return m;
@@ -2665,6 +2833,46 @@ function makeCar(color,variantIndex){
   const g=new THREE.Group(), v=variantIndex==null?pick(carVariants):carVariants[variantIndex], paint=paintMat(color);
   const body=new THREE.Mesh(CAR_GEO[v.body],paint); body.castShadow=true; g.add(body);
   const cabin=new THREE.Mesh(CAR_GEO[v.cab],carGlassMat); cabin.castShadow=true; g.add(cabin);
+  // داخل کابین از پشت شیشه دیده می‌شود: داشبورد، صندلی‌ها، فرمان، کنسول
+  carBox(g,carInteriorMat,1.34,.22,.55,0,v.winY-.28,v.winZ+v.winL/2-.55,-.18);
+  for(const sx of [-.36,.36]){
+    carBox(g,carSeatMat,.52,.16,.55,sx,v.winY-.52,v.winZ+.28);
+    carBox(g,carSeatMat,.52,.72,.16,sx,v.winY-.22,v.winZ-.02,.16);
+    carBox(g,carSeatMat,.3,.2,.12,sx,v.winY+.18,v.winZ-.14,.16);
+  }
+  carBox(g,carSeatMat,1.25,.55,.18,0,v.winY-.3,v.winZ-v.winL/2+.32,.14);
+  carBox(g,carInteriorMat,.3,.2,1.0,0,v.winY-.5,v.winZ+.35);
+  const wheel=new THREE.Mesh(CAR_GEO.steering,carInteriorMat);
+  wheel.position.set(-.36,v.winY-.18,v.winZ+v.winL/2-.78); wheel.rotation.x=-.5; g.add(wheel);
+  // ستون‌های رنگی دور شیشه و نوار کرومی پنجره
+  for(const sx of [-1,1]){
+    carBox(g,paint,.07,.58,.09,sx*v.cabW,v.winY,v.winZ+v.winL/2-.08,0,0);
+    carBox(g,paint,.07,.58,.09,sx*v.cabW,v.winY,v.winZ-v.winL/2+.08,0,0);
+    carBox(g,carChromeMat,.035,.045,v.winL,sx*(v.cabW+.01),v.winY-.27,v.winZ);
+    // دستگیره واقعی و رکاب و زه بغل
+    for(const hz of [v.winZ+.55,v.winZ-.75])
+      carBox(g,carChromeMat,.045,.055,.34,sx*(v.halfW+.02),.86,hz);
+    carBox(g,carBlackMat,.06,.16,3.1,sx*(v.halfW-.02),.3,.05);
+    // آینه با شیشه
+    carBox(g,carGlassMat,.03,.16,.24,sx*(v.halfW+.16),v.winY-.02,v.winZ+v.winL/2-.12);
+  }
+  // چراغ‌های سه‌بعدی جلو و مه‌شکن و نوار عقب
+  for(const sx of [-.58,.58]){
+    for(const dx of [-.16,.14]){
+      const lens=new THREE.Mesh(CAR_GEO.lens,carLensMat);
+      lens.rotation.x=Math.PI/2; lens.position.set(sx+dx,.68,v.front+.02); g.add(lens);
+    }
+    const fog=new THREE.Mesh(CAR_GEO.fogLamp,carLensMat);
+    fog.rotation.x=Math.PI/2; fog.position.set(sx*1.18,.34,v.front-.02); g.add(fog);
+  }
+  carBox(g,carTailBarMat,1.5,.09,.05,0,.8,v.rear-.02);
+  carBox(g,carBlackMat,1.55,.2,.06,0,.3,v.rear+.01); // دیفیوزر عقب
+  carBox(g,carBlackMat,1.35,.16,.05,0,.3,v.front+.01); // ورودی هوای جلو
+  if(variantIndex===2||v.body==='suvBody')
+    for(const sx of [-.55,.55]) carBox(g,carBlackMat,.07,.07,2.2,sx,v.roofY+.16,v.roofZ);
+  if(v.body==='sedanBody') carBox(g,paint,1.35,.06,.34,0,1.02,v.rear+.28,-.12); // بال عقب سدان
+  // برف‌پاک‌کن روی شیشه جلو
+  for(const sx of [-.34,.3]) carBox(g,carBlackMat,.035,.02,.62,sx,v.winY-.05,v.winZ+v.winL/2+.18,-.72,sx*.25);
   const roof=new THREE.Mesh(CAR_GEO.roof,paint);
   roof.rotation.x=Math.PI/2; roof.scale.set(1.42,1,.16); roof.position.set(0,v.roofY,v.roofZ); g.add(roof);
   const fin=new THREE.Mesh(CAR_GEO.fin,paint);
@@ -2697,6 +2905,9 @@ function makeCar(color,variantIndex){
     const w=new THREE.Group();
     const tire=new THREE.Mesh(CAR_GEO.tire,tireMat);
     tire.rotation.y=Math.PI/2; tire.scale.set(1,1,1.32); tire.castShadow=true; w.add(tire);
+    const well=new THREE.Mesh(CAR_GEO.wheelWell,carBlackMat);
+    well.rotation.y=x>0?Math.PI/2:-Math.PI/2; well.position.x=x>0?.1:-.1; w.add(well);
+    carBox(w,new THREE.MeshStandardMaterial({color:0xc0272d,roughness:.5}),.07,.2,.12,x>0?.16:-.16,.12,-.14);
     const rim=new THREE.Mesh(CAR_GEO.rim,rimMat);
     rim.rotation.y=x>0?Math.PI/2:-Math.PI/2; rim.position.x=x>0?.145:-.145; w.add(rim);
     w.position.set(x,.378,z); g.add(w); wheels.push(w);
@@ -5579,9 +5790,11 @@ const motionBlurPass=new ShaderPass({
       c+=texture2D(tDiffuse,vUv-dir)*.14;
       c+=texture2D(tDiffuse,vUv+dir*.35)*.12;
       float lum=dot(c.rgb, vec3(.299,.587,.114));
-      c.rgb=mix(vec3(lum), c.rgb, 1.14);
-      c.rgb=(c.rgb-.5)*1.05+.5;
-      float vig=1.-dot(vUv-.5,vUv-.5)*.55;
+      c.rgb=mix(vec3(lum), c.rgb, 1.18);
+      c.rgb=(c.rgb-.5)*1.08+.5;
+      c.rgb*=vec3(1.045,1.0,.955); // گرمای نور روز
+      c.rgb+=vec3(.012,.008,0.)*(1.-lum); // سایه‌های گرم
+      float vig=1.-dot(vUv-.5,vUv-.5)*.42;
       gl_FragColor=vec4(c.rgb*vig, c.a);
     }`});
 composer.addPass(motionBlurPass);
@@ -5949,7 +6162,7 @@ function updateLiving(dt,t,focus){
   const nightF=1-duskF;
   skyUniforms.uSunDir.value.copy(sunDirVec);
   skyUniforms.uNight.value=nightF;
-  lerpCol(skyUniforms.uTop.value,0x3d85db,0x7a5a8c,0x0a1430,dayF,duskF);
+  lerpCol(skyUniforms.uTop.value,0x2f74c9,0x7a5a8c,0x0a1430,dayF,duskF);
   lerpCol(skyUniforms.uHorizon.value,0xeef5fa,0xffb37a,0x16233f,dayF,duskF);
   lerpCol(skyUniforms.uSunCol.value,0xfff2cc,0xff8c42,0x223355,dayF,duskF);
   lerpCol(scene.fog.color,0xd7e7f2,0xf2c49b,0x101c33,dayF,duskF);
@@ -5958,7 +6171,9 @@ function updateLiving(dt,t,focus){
   hemi.intensity=.3+.68*dayF;
   renderer.toneMappingExposure=1.04+.18*dayF+SEASONS[seasonIdx].exp;
   lampHead.emissiveIntensity=.65+2.1*nightF;
-  bloom.strength=.26+.3*nightF;
+  if(window.__winLitMat) window.__winLitMat.emissiveIntensity=.22+2.4*nightF;
+  if(window.__facadeMats) for(const fm of window.__facadeMats) fm.emissiveIntensity=.1+1.5*nightF;
+  bloom.strength=.2+.32*nightF;
   stars.material.opacity=nightF*.95;
   stars.position.set(focus.x,0,focus.z);
   moonSprite.material.opacity=nightF*.9;
@@ -6032,8 +6247,8 @@ function updateLiving(dt,t,focus){
     leafGeo.attributes.position.needsUpdate=true;
   }
   scene.fog.density=SEASONS[seasonIdx].fog+rainAmt*.0006+nightF*.0002;
-  roadMat.roughness=.85-rainAmt*.5;
-  roadMat.envMapIntensity=.8+rainAmt*.9;
+  roadMat.roughness=.92-rainAmt*.68;
+  roadMat.envMapIntensity=.45+rainAmt*1.7;
   updateTrafficLights(t);
   // پرنده‌ها
   const dummyM=new THREE.Matrix4(),dummyQ=new THREE.Quaternion(),
@@ -6082,7 +6297,11 @@ function animate(){
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
 
   for(const c of clouds){ c.position.x+=dt*2.2; if(c.position.x>1150) c.position.x=-1150; }
-  for(const f of fogSprites){ f.position.x+=dt*1.1; if(f.position.x>820) f.position.x=-820; }
+  for(const f of fogSprites){ f.position.x+=dt*1.1; if(f.position.x>820) f.position.x=-820;
+    f.material.opacity=.03+rainAmt*.1+skyUniforms.uNight.value*.03; }
+  if(window.__groundFog) window.__groundFog.forEach((fm,i)=>{
+    fm.position.x=player.position.x+Math.sin(t*.02+i)*30; fm.position.z=player.position.z;
+    fm.material.opacity=(.05+rainAmt*.22+skyUniforms.uNight.value*.05)*(1-i*.25); });
   ring.rotation.z+=dt*1.4; ring.position.y=.5+Math.sin(t*2.4)*.18;
   beam.material.opacity=.13+Math.sin(t*3)*.05;
 
@@ -6382,7 +6601,7 @@ function animate(){
     adaptTimer=0;
     if(frameEMA>.024 && qualityStep<2){
       qualityStep++;
-      const pr=[Math.min(devicePixelRatio,IS_MOBILE?1.45:2),1.2,1][qualityStep];
+      const pr=[Math.min(devicePixelRatio,IS_MOBILE?1.6:2),1.25,1][qualityStep];
       renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
       composer.setSize(innerWidth,innerHeight);
       if(qualityStep===2) bloom.enabled=false;
