@@ -19,7 +19,7 @@
   #stats b{color:#ffd166;font-size:16px}
   #mission{top:calc(86px + env(safe-area-inset-top));right:12px;font-size:13px;max-width:62vw}
   #mission b{color:#7CFC9A}
-  #minimapWrap{top:calc(132px + env(safe-area-inset-top));left:12px;padding:5px;border-radius:50%}
+  #minimapWrap{top:calc(132px + env(safe-area-inset-top));left:12px;padding:5px;border-radius:50%;pointer-events:auto;cursor:pointer}
   #minimap{width:112px;height:112px;border-radius:50%;background:#20301f}
   #toast{bottom:31vh;right:50%;transform:translateX(50%);font-size:17px;font-weight:800;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
   #speed{bottom:calc(118px + env(safe-area-inset-bottom));left:14px;font-size:13px;text-align:center}
@@ -148,7 +148,7 @@
 
 <div class="hud" id="topbar">
   <div class="panel" id="title">ARSIN GTA<small>جهان‌باز ارومیه 🇮🇷 ساخته آرسین اکبری</small></div>
-  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مأموریت <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️</div>
+  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️<br>پول <b id="money">۰ تومان</b> 💵<br>ساعت <b id="clock">۱۰:۰۰</b> 🕐</div>
 </div>
 <div class="hud" id="wanted">★★★★★</div>
 <div class="hud panel" id="mission">🎯 <b>مأموریت:</b> <span id="missionText">به حلقه سبز برس!</span></div>
@@ -206,8 +206,8 @@
 
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
-  <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
-     پیاده بگرد، سوار ماشین شو، داخل مغازه‌ها و خانه برو و به حلقه‌های سبز برس تا امتیاز بگیری!</p>
+  <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه؛ هر محله کوچه‌های خودش را دارد با خانه در دو طرف کوچه و مغازه‌های تابلودار بر خیابان اصلی محله.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
+     ۱۲ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی و دریاچه؛ پول دربیار، از مغازه‌ها خرید کن و شهر را با روز و شب و ترافیک زنده بگرد!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
@@ -379,7 +379,7 @@ const pick = arr => arr[Math.floor(rnd()*arr.length)];
 
 const IS_MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth<820;
 const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE?1.6:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE?1.45:2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -399,12 +399,12 @@ camera.position.set(0, 8, 26);
 const sun = new THREE.DirectionalLight(0xffe9c4, 3.6);
 sun.position.set(180, 260, 120);
 sun.castShadow = true;
-sun.shadow.mapSize.set(IS_MOBILE?1536:2048, IS_MOBILE?1024:2048); sun.shadow.normalBias=.03; sun.shadow.radius=5;
+sun.shadow.mapSize.set(IS_MOBILE?1280:2048, IS_MOBILE?1280:2048); sun.shadow.normalBias=.03; sun.shadow.radius=5;
 sun.shadow.camera.left = -130; sun.shadow.camera.right = 130;
 sun.shadow.camera.top = 130; sun.shadow.camera.bottom = -130;
 sun.shadow.camera.far = 700; sun.shadow.bias = -0.0004;
 scene.add(sun, sun.target);
-scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x8a7a5f, .95));
+const hemi=new THREE.HemisphereLight(0xcfe6ff, 0x8a7a5f, .95); scene.add(hemi);
 const fill = new THREE.DirectionalLight(0xbcd6ff, .55); fill.position.set(-160,140,-120); scene.add(fill);
 
 /* ============ بافت‌های procedural ============ */
@@ -580,13 +580,23 @@ function signTex(text, bg='#14532d', fg='#fff', small=false){
 }
 
 /* ============ آسمان، کوه، دریاچه ============ */
+const skyUniforms={
+  uTop:{value:new THREE.Color(0x3d85db)}, uHorizon:{value:new THREE.Color(0xeef5fa)},
+  uSunDir:{value:new THREE.Vector3(.55,.75,.35).normalize()},
+  uSunCol:{value:new THREE.Color(0xfff2cc)}, uNight:{value:0}};
 const sky = new THREE.Mesh(new THREE.SphereGeometry(900,48,28), new THREE.ShaderMaterial({
-  side:THREE.BackSide, depthWrite:false, fog:false,
+  side:THREE.BackSide, depthWrite:false, fog:false, uniforms:skyUniforms,
   vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader:`varying vec3 vP; void main(){
-    float t = clamp(normalize(vP).y*1.6+.12, 0., 1.);
-    vec3 c = mix(vec3(.93,.96,.98), vec3(.24,.52,.86), pow(t,.75));
-    gl_FragColor = vec4(c,1.); }`
+  fragmentShader:`varying vec3 vP;
+    uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uSunDir;
+    uniform vec3 uSunCol; uniform float uNight;
+    void main(){
+      vec3 d=normalize(vP);
+      float t = clamp(d.y*1.6+.12, 0., 1.);
+      vec3 c = mix(uHorizon, uTop, pow(t,.75));
+      float s = max(dot(d, normalize(uSunDir)), 0.);
+      c += uSunCol * (pow(s, 350.) * 1.6 + pow(s, 24.) * .28) * (1.-uNight*.85);
+      gl_FragColor = vec4(c,1.); }`
 }));
 scene.add(sky);
 
@@ -755,9 +765,15 @@ for(let i=0;i<10;i++){
   b.position.set(PARK.x+rr(-30,30),0,PARK.z+rr(-30,30)); b.rotation.y=rnd()*6.3; scene.add(b);
 }
 const zebraMat=new THREE.MeshStandardMaterial({color:0xf2f2ea,roughness:.85});
-for(const rv of ROADS_V) for(const rh of ROADS_H) for(let i=-2;i<=2;i++){
-  const st=new THREE.Mesh(new THREE.PlaneGeometry(1.1,4.6),zebraMat);
-  st.rotation.x=-Math.PI/2; st.position.set(rv.p+i*2.6,.1,rh.p+rh.w/2+2.6); st.receiveShadow=true; scene.add(st);
+{
+  const spots=[];
+  for(const rv of ROADS_V) for(const rh of ROADS_H) for(let i=-2;i<=2;i++)
+    spots.push([rv.p+i*2.6,rh.p+rh.w/2+2.6]);
+  const zebra=new THREE.InstancedMesh(new THREE.PlaneGeometry(1.1,4.6),zebraMat,spots.length);
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
+  spots.forEach(([x,z],i)=>{ m4.compose(new THREE.Vector3(x,.1,z),q,new THREE.Vector3(1,1,1));
+    zebra.setMatrixAt(i,m4); });
+  zebra.receiveShadow=true; zebra.frustumCulled=false; scene.add(zebra);
 }
 
 /* ============ ساختمان‌ها و مغازه‌ها ============ */
@@ -785,7 +801,7 @@ const ENTERABLE_SPOTS=[
   {name:'خانه ما ـ درستکار',type:'home',x:-66,z:128,face:-1,col:'#0f766e'},
   {name:'کلاب رقص آزادگان',type:'club',x:35,z:152,face:-1,col:'#6d28d9'},
 ];
-const doors=[], interiorLights=[], enterableZones=[];
+const doors=[], interiorLights=[], enterableZones=[], enterableInners=[];
 let clubDisco=null; const clubLights=[];
 const houseMats=[0xf3e5cf,0xe8dcc4,0xdcc7a8,0xf0e7d8,0xd8cfc0,0xe6d3b3].map(c=>
   new THREE.MeshStandardMaterial({color:c,roughness:.92}));
@@ -866,17 +882,8 @@ function building(x,z,w,d,h){
     ac.position.set(x+rr(-w/4,w/4),h+.5,z+rr(-d/4,d/4)); ac.castShadow=true; scene.add(ac);
   }
 }
-for(let gx=-HALF+24; gx<HALF-18; gx+=26) for(let gz=-HALF+24; gz<HALF-18; gz+=26){
-  if(ROADS_V.some(r=>Math.abs(gx-r.p)<r.w/2+13)) continue;
-  if(ROADS_H.some(r=>Math.abs(gz-r.p)<r.w/2+13)) continue;
-  if(ALLEYS_V.some(p=>Math.abs(gx-p)<11)||ALLEYS_H.some(p=>Math.abs(gz-p)<11)) continue;
-  if(DIAG_ROADS.some(r=>distToSeg(gx,gz,r)<r.w/2+13)) continue;
-  if(inPark(gx,gz,14)||inPark2(gx,gz,10)||inExtraPark(gx,gz,9)||inSquare(gx,gz,12)||gx>188) continue;
-  if(LANDMARK_ZONES.some(L=>Math.abs(gx-L[0])<L[2]+8&&Math.abs(gz-L[1])<L[3]+8)) continue;
-  if(ENTERABLE_SPOTS.some(e=>Math.abs(gx-e.x)<24 && Math.abs(gz-e.z)<24)) continue;
-  if(rnd()<.14) continue;
-  building(gx+rr(-2.5,2.5), gz+rr(-2.5,2.5), rr(14,20), rr(14,20), rr(11,46));
-}
+/* بلوک‌های عمومی قبلی حذف شدند: شهر حالا از بافت واقعی محله‌ها ساخته می‌شود
+   (کوچه و خانه و مغازه هر محله)، نه ساختمان‌های پراکنده بی‌نام. */
 
 /* ============ ساختمان‌های قابل ورود ============ */
 const floorTex = makeTex(512,512,(g,w,h)=>{
@@ -1090,7 +1097,9 @@ function enterableBuilding(spot){
   const light=new THREE.PointLight(0xffe2b0,0,26,1.6);
   light.position.set(0,3.2,0); g.add(light);
   interiorLights.push({light,x:spot.x,z:spot.z});
-  furnishInterior(g,spot.type,addCol);
+  const innerGroup=new THREE.Group(); g.add(innerGroup);
+  furnishInterior(innerGroup,spot.type,addCol);
+  enterableInners.push({g:innerGroup,x:spot.x,z:spot.z});
   enterableZones.push({x:spot.x,z:spot.z,hw:D/2,hd:W/2,name:spot.name});
 }
 for(const spot of ENTERABLE_SPOTS) enterableBuilding(spot);
@@ -1200,14 +1209,12 @@ function contactShadow(parent,w,d,y=.03){
 }
 
 const poleMat=new THREE.MeshStandardMaterial({color:0x5b636a,roughness:.45,metalness:.75});
+const SIGN_BOARDS=[];
+function signBoard(text,bg,x,y,z,w,h,rot,poleH){
+  SIGN_BOARDS.push({text,bg,x,y,z,w,h,rot,poleH});
+}
 function streetSign(name,x,z,rot){
-  const g=new THREE.Group();
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,4.8,16),poleMat);
-  pole.position.y=2.4; pole.castShadow=true; g.add(pole);
-  const board=new THREE.Mesh(new THREE.BoxGeometry(7.2,1.6,.12),
-    new THREE.MeshStandardMaterial({map:signTex(name,'#14532d','#fff',true)}));
-  board.position.y=4.3; board.castShadow=true; g.add(board);
-  g.position.set(x,0,z); g.rotation.y=rot; scene.add(g);
+  signBoard(name,'#14532d',x,4.3,z,7.2,1.6,rot,4.8);
 }
 for(const r of ROADS_V) for(const zz of [-120,46,142])
   streetSign(r.name,r.p+(zz%2?1:-1)*(r.w/2+3.2),zz,zz%2?-.5:.5);
@@ -1218,15 +1225,8 @@ for(const r of DIAG_ROADS) for(const t of [.28,.72]){
   streetSign(r.name,x+r.w/2+3,z+2,Math.atan2(r.x2-r.x1,r.z2-r.z1));
 }
 // تابلوی محله‌ها سر جای نسبی واقعی‌شان
-for(const n of NEIGHBORHOODS){
-  const g=new THREE.Group();
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,5.6,14),poleMat);
-  pole.position.y=2.8; pole.castShadow=true; g.add(pole);
-  const board=new THREE.Mesh(new THREE.BoxGeometry(10.5,2,.14),
-    new THREE.MeshStandardMaterial({map:signTex('محله '+n.name,'#713f12','#fff',true),emissive:0x1c1206}));
-  board.position.y=5.1; board.castShadow=true; g.add(board);
-  g.position.set(n.x+9,0,n.z+9); g.rotation.y=.35; scene.add(g);
-}
+for(const n of NEIGHBORHOODS)
+  signBoard('محله '+n.name,'#713f12',n.x+9,5.1,n.z+9,10.5,2,.35,5.6);
 // کوچه‌های نام‌دار ارومیه با تابلو و کوچه کوتاه؛ جای نسبی کنار محله/خیابان خودشان
 const NAMED_ALLEYS=[
   ['کوی ۳ درستکار',-82,128],
@@ -1362,34 +1362,706 @@ const FAMOUS_SHOPS=[
   ['سوپرمارکت‌های گلشهر',-202,150,'#1d4ed8'],
   ['نانوایی‌های فرهنگیان',-190,14,'#b45309'],
   ['داروخانه‌های ارشاد',-92,-2,'#155e75']];
-for(const [sn,sx,sz,scol] of FAMOUS_SHOPS){
-  const board=new THREE.Mesh(new THREE.BoxGeometry(11,2.2,.14),
-    new THREE.MeshStandardMaterial({map:signTex(sn,scol,'#fff',true),emissive:0x1a1a1a}));
-  board.position.set(sx,4.6,sz); board.rotation.y=.3; board.castShadow=true; scene.add(board);
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,4.4,10),poleMat);
-  pole.position.set(sx,2.2,sz); scene.add(pole);
+for(const [sn,sx,sz,scol] of FAMOUS_SHOPS)
+  signBoard(sn,scol,sx,4.6,sz,11,2.2,.3,4.4);
+// همه تابلوهای خیابان و محله و مغازه معروف: یک اطلس و یک مش (عملکرد گوشی)
+{
+  const COLS=16,CELLW=256,CELLH=64,ROWS=Math.ceil(SIGN_BOARDS.length/COLS);
+  const atlas=document.createElement('canvas');
+  atlas.width=COLS*CELLW; atlas.height=ROWS*CELLH;
+  const ag=atlas.getContext('2d');
+  SIGN_BOARDS.forEach((b,i)=>{
+    const cx=(i%COLS)*CELLW,cy=Math.floor(i/COLS)*CELLH;
+    const gr=ag.createLinearGradient(0,cy,0,cy+CELLH);
+    gr.addColorStop(0,b.bg); gr.addColorStop(1,'#0b1220');
+    ag.fillStyle=gr; ag.fillRect(cx,cy,CELLW,CELLH);
+    ag.strokeStyle='#fff'; ag.lineWidth=3; ag.strokeRect(cx+4,cy+4,CELLW-8,CELLH-8);
+    ag.fillStyle='#fff'; ag.textAlign='center'; ag.textBaseline='middle';
+    let fs=34; ag.font='bold '+fs+'px Tahoma, Arial';
+    while(ag.measureText(b.text).width>CELLW-22&&fs>15){ fs-=2; ag.font='bold '+fs+'px Tahoma, Arial'; }
+    ag.shadowColor='rgba(0,0,0,.55)'; ag.shadowBlur=3; ag.shadowOffsetY=2;
+    ag.fillText(b.text,cx+CELLW/2,cy+CELLH/2+2);
+    ag.shadowBlur=0; ag.shadowOffsetY=0;
+  });
+  const tex=new THREE.CanvasTexture(atlas);
+  tex.colorSpace=THREE.SRGBColorSpace;
+  tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const pos=[],nor=[],uv=[],idx=[];
+  SIGN_BOARDS.forEach((b,i)=>{
+    const rx=Math.cos(b.rot),rz=-Math.sin(b.rot),fx=Math.sin(b.rot),fz=Math.cos(b.rot);
+    const base=pos.length/3,hw=b.w/2,hh=b.h/2;
+    for(const [du,dv] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+      pos.push(b.x+rx*hw*du,b.y+hh*dv,b.z+rz*hw*du);
+      nor.push(fx,0,fz);
+    }
+    const col=i%COLS,row=Math.floor(i/COLS);
+    const u0=(col*CELLW+2)/atlas.width,u1=((col+1)*CELLW-2)/atlas.width;
+    const v1=1-(row*CELLH+2)/atlas.height,v0=1-((row+1)*CELLH-2)/atlas.height;
+    uv.push(u0,v0,u1,v0,u1,v1,u0,v1);
+    idx.push(base,base+1,base+2,base,base+2,base+3);
+  });
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geo.setIndex(idx);
+  const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+  mesh.frustumCulled=false; scene.add(mesh);
+  const poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.09,1,10),poleMat,SIGN_BOARDS.length);
+  const m4=new THREE.Matrix4();
+  SIGN_BOARDS.forEach((b,i)=>{
+    m4.compose(new THREE.Vector3(b.x,b.poleH/2,b.z),new THREE.Quaternion(),
+      new THREE.Vector3(1,b.poleH,1));
+    poles.setMatrixAt(i,m4);
+  });
+  poles.castShadow=true; poles.frustumCulled=false; scene.add(poles);
 }
+
+/* ============ بافت واقعی محله‌ها: کوچه، خانه دو طرف کوچه، مغازه بر خیابان اصلی محله ============
+   هر محله خیابان اصلی خودش را دارد؛ مغازه‌ها با تابلو و سایه‌بان و ویترین بر آن‌اند،
+   دو کوچه موازی پشت راسته مغازه‌ها و یک کوچه عرضی آن‌ها را وصل می‌کند و خانه‌های
+   هر محله (آجری قدیمی / ویلایی حیاط‌دار / آپارتمانی) دو طرف کوچه‌ها چیده شده‌اند.
+   همه با InstancedMesh و یک اطلس تابلوی مشترک ساخته می‌شود تا گوشی کند نشود. */
+const FABRIC_SEGMENTS=[];      // برای مینی‌مپ: {x1,z1,x2,z2,main}
+const FABRIC_ALLEY_POINTS=[];  // مقصد عابران داخل کوچه‌های محله‌ها
+const FABRIC_STATS={};
+{
+  const existingColliders=colliders.slice();
+  const colliderGrid=new Map();
+  for(const c of existingColliders){
+    const k=Math.floor(c.x/32)+','+Math.floor(c.z/32);
+    if(!colliderGrid.has(k)) colliderGrid.set(k,[]);
+    colliderGrid.get(k).push(c);
+  }
+  for(const r of DIAG_ROADS){ r._minx=Math.min(r.x1,r.x2)-14; r._maxx=Math.max(r.x1,r.x2)+14;
+    r._minz=Math.min(r.z1,r.z2)-14; r._maxz=Math.max(r.z1,r.z2)+14; }
+  const occ=new Map();
+  const occKey=(x,z)=>Math.floor(x/7)+','+Math.floor(z/7);
+  function occAdd(x,z,r){
+    const k=occKey(x,z);
+    if(!occ.has(k)) occ.set(k,[]);
+    occ.get(k).push({x,z,r});
+  }
+  function occClear(x,z,r){
+    const cx=Math.floor(x/7),cz=Math.floor(z/7);
+    for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){
+      const cell=occ.get((cx+i)+','+(cz+j)); if(!cell) continue;
+      for(const o of cell) if(Math.hypot(x-o.x,z-o.z)<o.r+r-1.1) return false;
+    }
+    return true;
+  }
+  const REJECT={}; const rej=k=>{REJECT[k]=(REJECT[k]||0)+1;return false;};
+  function clearSpot(x,z,rad,force){
+    if(x<-224||x>204||z<-224||z>224) return rej('bounds');
+    const pm=force?-3:0;
+    if(inPark(x,z,pm)||inPark2(x,z,pm)||inExtraPark(x,z,pm)||inSquare(x,z,pm)) return rej('park');
+    const rc=force?.9:rad*.85;
+    for(const r of ROADS_V) if(Math.abs(x-r.p)<r.w/2+rc) return rej('roadV');
+    for(const r of ROADS_H) if(Math.abs(z-r.p)<r.w/2+rc) return rej('roadH');
+    for(const r of DIAG_ROADS) if(x>r._minx&&x<r._maxx&&z>r._minz&&z<r._maxz&&distToSeg(x,z,r)<r.w/2+rc) return rej('diag');
+    for(let i=0;i<RIVER.length-1;i++)
+      if(distToSeg(x,z,{x1:RIVER[i][0],z1:RIVER[i][1],x2:RIVER[i+1][0],z2:RIVER[i+1][1]})<(force?8:11)) return rej('river');
+    const cc=force?rad*.2:rad*.5;
+    const cgx=Math.floor(x/32),cgz=Math.floor(z/32);
+    for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){
+      const cell=colliderGrid.get((cgx+i)+','+(cgz+j)); if(!cell) continue;
+      for(const c of cell)
+        if(Math.abs(x-c.x)<c.hw+cc && Math.abs(z-c.z)<c.hd+cc) return rej('collider');
+    }
+    return occClear(x,z,rad)||rej('occ');
+  }
+  function roadDirAt(x,z){
+    let best=null,bd=1e9;
+    for(const r of ROADS_V){ const d=Math.abs(x-r.p); if(d<bd){bd=d;best={ux:0,uz:1,road:r};} }
+    for(const r of ROADS_H){ const d=Math.abs(z-r.p); if(d<bd){bd=d;best={ux:1,uz:0,road:r};} }
+    for(const r of DIAG_ROADS){ const d=distToSeg(x,z,r);
+      if(d<bd){ bd=d; const L=Math.hypot(r.x2-r.x1,r.z2-r.z1);
+        best={ux:(r.x2-r.x1)/L,uz:(r.z2-r.z1)/L,road:r}; } }
+    return best;
+  }
+  const houses=[],shops=[],signs=[],trees=[];
+  const hoodStat=n=>FABRIC_STATS[n]||(FABRIC_STATS[n]={houses:0,shops:0,alleys:0});
+  function addHouseFront(x,z,fx,fz,type,hoodName,force){
+    const rx=fz, rz=-fx;
+    const w=rr(5,5.8), d=rr(4.4,5.2);
+    let h;
+    if(type==='old') h=rr(4.6,8.2);
+    else if(type==='house') h=rr(4.8,9);
+    else if(type==='apartment') h=rr(13,27);
+    else h=rr(7,15);
+    if(!clearSpot(x,z,3,force)) return false;
+    occAdd(x,z,3);
+    houses.push({x,z,rx,rz,fx,fz,w,d,h,type});
+    colliders.push({x,z,
+      hw:(Math.abs(rx)*w/2+Math.abs(fx)*d/2)*.88,
+      hd:(Math.abs(rz)*w/2+Math.abs(fz)*d/2)*.88});
+    if(hoodName) hoodStat(hoodName).houses++;
+    return true;
+  }
+  function addShopFront(x,z,fx,fz,name,bg,hoodName,priority,force){
+    const rx=fz, rz=-fx;
+    const w=rr(5.4,6.2), d=4.8, h=rr(5.2,8.2);
+    if(!clearSpot(x,z,3.1,force)) return false;
+    occAdd(x,z,3.1);
+    shops.push({x,z,rx,rz,fx,fz,w,d,h,bg});
+    colliders.push({x,z,
+      hw:(Math.abs(rx)*w/2+Math.abs(fx)*d/2)*.88,
+      hd:(Math.abs(rz)*w/2+Math.abs(fz)*d/2)*.88});
+    signs.push({text:name,bg,priority:priority==null?1:priority,
+      x:x+fx*(d/2+.18),y:4.15,z:z+fz*(d/2+.18),rx,rz,fx,fz,w:Math.min(w*.96,6),h:1.45});
+    if(hoodName) hoodStat(hoodName).shops++;
+    return true;
+  }
+  function addHouse(x,z,ux,uz,side,type,hoodName){
+    const vx=-uz,vz=ux;
+    return addHouseFront(x,z,-side*vx,-side*vz,type,hoodName);
+  }
+  function addShop(x,z,ux,uz,side,name,bg,hoodName,priority){
+    const vx=-uz,vz=ux;
+    return addShopFront(x,z,-side*vx,-side*vz,name,bg,hoodName,priority);
+  }
+  function stripOK(x1,z1,x2,z2){
+    for(let t=0;t<=1.001;t+=.125){
+      const x=x1+(x2-x1)*t, z=z1+(z2-z1)*t;
+      if(x<-228||x>208||z<-228||z>228) return false;
+      if(inPark(x,z,-2)||inPark2(x,z,-2)||inExtraPark(x,z,-2)||inSquare(x,z,-2)) return false;
+      for(let i=0;i<RIVER.length-1;i++)
+        if(distToSeg(x,z,{x1:RIVER[i][0],z1:RIVER[i][1],x2:RIVER[i+1][0],z2:RIVER[i+1][1]})<7) return false;
+    }
+    return true;
+  }
+  const stripList=[]; // {x,z,ux,uz,len,wid,main}
+  function addStrip(cx,cz,ux,uz,len,wid,main){
+    const x1=cx-ux*len/2,z1=cz-uz*len/2,x2=cx+ux*len/2,z2=cz+uz*len/2;
+    if(!stripOK(x1,z1,x2,z2)) return false;
+    stripList.push({x:cx,z:cz,ux,uz,len,wid,main});
+    FABRIC_SEGMENTS.push({x1,z1,x2,z2,main:!!main});
+    if(!main) for(const t of [-.32,0,.32])
+      FABRIC_ALLEY_POINTS.push({x:cx+ux*len*t,z:cz+uz*len*t});
+    return true;
+  }
+
+  /* بافت هر محله */
+  const ordered=NEIGHBORHOODS.map(n=>{
+    let iso=1e9;
+    for(const m of NEIGHBORHOODS) if(m!==n) iso=Math.min(iso,Math.hypot(n.x-m.x,n.z-m.z));
+    return {n,iso};
+  }).sort((a,b)=>{
+    if(a.n.name==='درستکار') return -1;
+    if(b.n.name==='درستکار') return 1;
+    return a.iso-b.iso;
+  }).map(o=>o.n);
+
+  function buildHood(n,cx,cz,ux,uz,road){
+    const vx=-uz,vz=ux;
+    const P=(u,v)=>[cx+ux*u+vx*v, cz+uz*u+vz*v];
+    const st=hoodStat(n.name);
+    // خیابان اصلی محله و پیاده‌روهایش
+    addStrip(cx,cz,ux,uz,34,7.6,true);
+    for(const s of [-1,1]){ const [px,pz]=P(0,s*5.1); addStrip(px,pz,ux,uz,34,1.7,true); }
+    // دو کوچه موازی و کوچه عرضی وصل‌کننده
+    for(const s of [-1,1]){
+      const [px,pz]=P(0,s*10.6);
+      if(addStrip(px,pz,ux,uz,34,4.4,false)) st.alleys++;
+    }
+    { const [px,pz]=P(0,0);
+      if(addStrip(px,pz,vx,vz,25,4,false)) st.alleys++; }
+    // تابلوی کوچه سر کوچه عرضی و سر کوچه موازی
+    { const [px,pz]=P(-3.4,4.9);
+      signs.push({text:'کوچه '+n.name,bg:'#14532d',priority:0,x:px,y:3.6,z:pz,
+        rx:ux,rz:uz,fx:vx,fz:vz,w:6.4,h:1.5,pole:true}); }
+    { const [px,pz]=P(-16,13.4);
+      signs.push({text:'کوچه ۲ '+n.name,bg:'#14532d',priority:0,x:px,y:3.6,z:pz,
+        rx:vx,rz:vz,fx:-ux,fz:-uz,w:6.4,h:1.5,pole:true}); }
+    const trades=(road&&road.trade&&road.trade.length)?road.trade:['سوپرمارکت','نانوایی','داروخانه','رستوران'];
+    const bg=(road&&road.col)||'#14532d';
+    let shopIdx=0;
+    const slots=[-12,-6,6,12];
+    for(const s of [-1,1]){
+      slots.forEach((u,i)=>{
+        const shopSide=(s<0)?(i<2):(i>=2); // یک طرف راسته مغازه، طرف دیگر خانه رو به کوچه
+        if(shopSide){
+          const [px,pz]=P(u,s*6);
+          const trade=trades[(shopIdx++)%trades.length];
+          const local=st.shops<2;
+          addShop(px,pz,ux,uz,s,local?trade+' '+n.name:trade,bg,n.name,local?1:2);
+        } else {
+          const [px,pz]=P(u,s*5); // خانه طرف نزدیک کوچه موازی
+          addHouse(px,pz,ux,uz,s,n.type,n.name);
+        }
+        const [hx,hz]=P(u,s*16.2); // خانه طرف دور کوچه موازی
+        addHouse(hx,hz,ux,uz,s,n.type,n.name);
+      });
+    }
+    // درخت سر کوچه‌ها
+    for(const [u,v] of [[-15,8.4],[14,-8.4],[-15,-13.2],[14,13.2]]){
+      const [px,pz]=P(u,v);
+      if(clearSpot(px,pz,1.1)){ occAdd(px,pz,1.1); trees.push({x:px,z:pz,s:rr(.8,1.25)}); }
+    }
+  }
+
+  const roadCandCache=new Map();
+  function roadCandidates(x,z,limit=3){
+    const cacheKey=x+','+z+','+limit;
+    if(roadCandCache.has(cacheKey)) return roadCandCache.get(cacheKey);
+    const out=[];
+    for(const r of ROADS_V) out.push({ux:0,uz:1,cx:r.p,cz:z,w:r.w,road:r,dist:Math.abs(x-r.p)});
+    for(const r of ROADS_H) out.push({ux:1,uz:0,cx:x,cz:r.p,w:r.w,road:r,dist:Math.abs(z-r.p)});
+    for(const r of DIAG_ROADS){
+      const dx=r.x2-r.x1,dz=r.z2-r.z1,L=Math.hypot(dx,dz);
+      const t=Math.max(0,Math.min(1,((x-r.x1)*dx+(z-r.z1)*dz)/(L*L)));
+      const cx=r.x1+t*dx,cz=r.z1+t*dz;
+      out.push({ux:dx/L,uz:dz/L,cx,cz,w:r.w,road:r,dist:Math.hypot(x-cx,z-cz)});
+    }
+    const res=out.sort((a,b)=>a.dist-b.dist).slice(0,limit);
+    roadCandCache.set(cacheKey,res); return res;
+  }
+  function roadSlots(cand,hood,side,tOff){
+    const vx=-cand.uz,vz=cand.ux;
+    const ax=cand.cx+cand.ux*tOff, az=cand.cz+cand.uz*tOff;
+    const P=(u,depth)=>[ax+cand.ux*u+vx*side*depth, az+cand.uz*u+vz*side*depth];
+    const d0=cand.w/2;
+    const slots=[];
+    for(const u of [-12.4,0,12.4]) slots.push({kind:'shop',u,p:P(u,d0+6.2)});
+    for(const u of [-6.2,6.2]) slots.push({kind:'near',u,p:P(u,d0+5.2)});
+    for(const u of [-12.4,-6.2,0,6.2,12.4]) slots.push({kind:'far',u,p:P(u,d0+17.5)});
+    return {ax,az,vx,vz,P,slots};
+  }
+  function buildRoadHood(n){
+    const st=hoodStat(n.name);
+    let best=null;
+    for(const cand of roadCandidates(n.x,n.z)){
+      const vx=-cand.uz,vz=cand.ux;
+      const hoodSide=((n.x-cand.cx)*vx+(n.z-cand.cz)*vz)>=0?1:-1;
+      for(const side of [hoodSide,-hoodSide])
+        for(const tOff of [0,-12,12,-24,24,-36,36]){
+          const lay=roadSlots(cand,n,side,tOff);
+          let score=-cand.dist*.04-Math.abs(tOff)*.02+(side===hoodSide?.5:0);
+          for(const sl of lay.slots) if(clearSpot(sl.p[0],sl.p[1],3)) score+=1;
+          if(!best||score>best.score) best={cand,side,tOff,lay,score};
+        }
+    }
+    if(!best||best.score<4.5) return false;
+    const {cand,side,lay}=best, vx=lay.vx, vz=lay.vz, d0=cand.w/2;
+    const trades=(cand.road.trade&&cand.road.trade.length)?cand.road.trade:['سوپرمارکت','نانوایی','داروخانه'];
+    const bg=cand.road.col||'#14532d';
+    let shopIdx=0;
+    for(const sl of lay.slots){
+      const [px,pz]=sl.p;
+      if(sl.kind==='shop'){
+        const trade=trades[(shopIdx++)%trades.length];
+        const local=st.shops<2;
+        addShopFront(px,pz,-side*vx,-side*vz,local?trade+' '+n.name:trade,bg,n.name,local?1:2);
+      } else if(sl.kind==='near'){
+        addHouseFront(px,pz,side*vx,side*vz,n.type,n.name); // در رو به کوچه پشت مغازه‌ها
+      } else {
+        addHouseFront(px,pz,-side*vx,-side*vz,n.type,n.name);
+      }
+    }
+    // کوچه موازی پشت راسته مغازه‌ها + کوچه عرضی از خیابان اصلی
+    { const [px,pz]=lay.P(0,d0+11.8);
+      if(addStrip(px,pz,cand.ux,cand.uz,34,4.4,false)) st.alleys++; }
+    { const [px,pz]=lay.P(15.6,d0+6);
+      if(addStrip(px,pz,vx,vz,13,4,false)) st.alleys++; }
+    { const [px,pz]=lay.P(-15.6,d0+6);
+      if(addStrip(px,pz,vx,vz,13,4,false)) st.alleys++; }
+    { const [px,pz]=lay.P(17.6,d0+1.8);
+      signs.push({text:'کوچه '+n.name,bg:'#14532d',priority:0,x:px,y:3.6,z:pz,
+        rx:cand.ux,rz:cand.uz,fx:-side*vx,fz:-side*vz,w:6.4,h:1.5,pole:true}); }
+    { const [px,pz]=lay.P(-16,d0+14.2);
+      signs.push({text:'کوچه ۲ '+n.name,bg:'#14532d',priority:0,x:px,y:3.6,z:pz,
+        rx:vx,rz:vz,fx:-cand.ux,fz:-cand.uz,w:6.4,h:1.5,pole:true}); }
+    for(const [u,depth] of [[-15.6,d0+9.4],[15.6,d0+14.6]]){
+      const [px,pz]=lay.P(u,depth);
+      if(clearSpot(px,pz,1.1)){ occAdd(px,pz,1.1); trees.push({x:px,z:pz,s:rr(.8,1.25)}); }
+    }
+    return true;
+  }
+  function slotPositions(cx,cz,ux,uz){
+    const vx=-uz,vz=ux,out=[];
+    for(const s of [-1,1]) for(const u of [-12,-6,6,12]){
+      out.push([cx+ux*u+vx*s*5.5,cz+uz*u+vz*s*5.5]);
+      out.push([cx+ux*u+vx*s*16.2,cz+uz*u+vz*s*16.2]);
+    }
+    return out;
+  }
+  /* محله‌های تنگ مرکز شهر: راسته مغازه و خانه بر خیابان اصلی خودشان،
+     با فاصله کمتر از پیاده‌رو تا هیچ محله‌ای فقط تابلو نماند */
+  function fillHood(n){
+    const st=hoodStat(n.name);
+    if(st.houses>=6 && st.shops>=2) return;
+    for(const cand of roadCandidates(n.x,n.z,6)){
+      if(st.houses>=6 && st.shops>=2) break;
+      const vx=-cand.uz,vz=cand.ux,d0=cand.w/2;
+      const hoodSide=((n.x-cand.cx)*vx+(n.z-cand.cz)*vz)>=0?1:-1;
+      const trades=(cand.road.trade&&cand.road.trade.length)?cand.road.trade:['سوپرمارکت','نانوایی'];
+      for(const side of [hoodSide,-hoodSide]){
+        for(let t=-72;t<=72 && (st.houses<6||st.shops<2);t+=3.1){
+          const bx=cand.cx+cand.ux*t, bz=cand.cz+cand.uz*t;
+          if(st.shops<2){
+            const trade=trades[st.shops%trades.length];
+            let done=false;
+            for(const dep of [5.4,8.6,11.8]){
+              const px=bx+vx*side*(d0+dep), pz=bz+vz*side*(d0+dep);
+              if(addShopFront(px,pz,-side*vx,-side*vz,trade+' '+n.name,
+                cand.road.col||'#14532d',n.name,1,true)){ done=true; break; }
+            }
+            if(done) continue;
+          }
+          if(st.houses<6){
+            for(const dep of [11.6,8.4,15]){
+              const px=bx+vx*side*(d0+dep), pz=bz+vz*side*(d0+dep);
+              if(addHouseFront(px,pz,-side*vx,-side*vz,n.type,n.name,true)) break;
+            }
+          }
+        }
+      }
+    }
+    // آخرین راه: دور مرکز محله
+    for(let k=0;k<144 && (st.houses<6||st.shops<2);k++){
+      const a=(k%24)/24*Math.PI*2 + (n.name.length%7)*.31 + Math.floor(k/24)*.13;
+      const rad=[13,18,23,29,36,44,53,63][Math.floor(k/18)]||63;
+      const x=n.x+Math.cos(a)*rad, z=n.z+Math.sin(a)*rad;
+      if(st.houses<6) addHouseFront(x,z,-Math.cos(a),-Math.sin(a),n.type,n.name,true);
+    }
+  }
+
+
+  function ensureAlley(n){
+    const st=hoodStat(n.name);
+    if(st.alleys>0) return;
+    for(let k=0;k<48 && st.alleys===0;k++){
+      const a=(k%16)/16*Math.PI*2, ux=Math.cos(a), uz=Math.sin(a);
+      const off=[10,17,25][Math.floor(k/16)];
+      const cx=n.x+Math.cos(a+1.57)*off, cz=n.z+Math.sin(a+1.57)*off;
+      if(addStrip(cx,cz,ux,uz,k<16?22:15,4.2,false)) st.alleys++;
+    }
+  }
+  for(const n of ordered){
+    if(buildRoadHood(n)){ fillHood(n); ensureAlley(n); continue; }
+    const base=roadDirAt(n.x,n.z);
+    const dirs=[[base.ux,base.uz],[-base.uz,base.ux]];
+    let best=null;
+    for(const [ux,uz] of dirs)
+      for(const dx of [0,-10,10,-20,20,-30,30])
+        for(const dz of [0,-10,10,-20,20,-30,30]){
+          const cx=n.x+dx,cz=n.z+dz;
+          let score=-Math.hypot(dx,dz)*.03;
+          for(const [px,pz] of slotPositions(cx,cz,ux,uz))
+            if(clearSpot(px,pz,3)) score+=1;
+          if(!best||score>best.score) best={cx,cz,ux,uz,score};
+        }
+    buildHood(n,best.cx,best.cz,best.ux,best.uz,base.road);
+    fillHood(n); ensureAlley(n);
+  }
+
+  for(const n of ordered){ fillHood(n); ensureAlley(n); }
+
+  /* مغازه‌های معروف: ساختمان واقعی پشت تابلویشان */
+  for(const [sn,sx,sz,scol] of FAMOUS_SHOPS){
+    const hood=nearestNeighborhood(sx,sz).name;
+    let done=false;
+    for(const [ox,oz] of [[-2,-6.4],[6.4,0],[-6.4,0],[2,6.4],[5,-5],[-5,-5],[5,5],[-5,5],[0,0]]){
+      const x=sx+ox,z=sz+oz;
+      // رو به تابلو و خیابان جلوی مغازه
+      const L=Math.hypot(sx-x,sz-z)||1, fx=(sx-x)/L, fz=(sz-z)/L;
+      const ux=fz, uz=-fx; // محور راسته مغازه
+      if(addShop(x,z,ux,uz,-1,sn,scol,hood,2)){ done=true; break; }
+    }
+    if(!done) hoodStat(hood).shops+=0; // جایش پر بود؛ تابلو سر جایش می‌ماند
+  }
+  /* کوچه‌های نام‌دار: خانه در دو طرف هر کوچه */
+  for(let i=0;i<NAMED_ALLEYS.length;i++){
+    const [an,ax,az]=NAMED_ALLEYS[i], ang=(i%4)*Math.PI/4;
+    const ux=Math.sin(ang), uz=Math.cos(ang), vx=-uz, vz=ux;
+    const hood=nearestNeighborhood(ax,az);
+    FABRIC_ALLEY_POINTS.push({x:ax,z:az});
+    for(const t of [-7.5,0,7.5]) for(const side of [-1,1]){
+      if(t===0 && side>0) continue; // سر کوچه باز بماند
+      addHouse(ax+ux*t+vx*side*6.6, az+uz*t+vz*side*6.6, ux,uz,side,hood.type,hood.name);
+    }
+  }
+
+
+  /* ===== ساخت مش‌های اینستنس‌شده ===== */
+  const UP=new THREE.Vector3(0,1,0);
+  function matBasis(x,y,z,xa,ya,za,sx,sy,sz){
+    const m=new THREE.Matrix4().makeBasis(
+      new THREE.Vector3(xa[0],xa[1],xa[2]),
+      new THREE.Vector3(ya[0],ya[1],ya[2]),
+      new THREE.Vector3(za[0],za[1],za[2]));
+    m.setPosition(x,y,z);
+    m.multiply(new THREE.Matrix4().makeScale(sx,sy,sz));
+    return m;
+  }
+  const matFront=(x,y,z,b,sx,sy,sz)=>matBasis(x,y,z,[b.rx,0,b.rz],[0,1,0],[b.fx,0,b.fz],sx,sy,sz);
+  function instanced(geo,mat,list,cast){
+    if(!list.length) return null;
+    const m=new THREE.InstancedMesh(geo,mat,list.length);
+    list.forEach((it,i)=>{ m.setMatrixAt(i,it.m); if(it.c) m.setColorAt(i,it.c); });
+    m.castShadow=!!cast; m.receiveShadow=true; m.frustumCulled=false;
+    scene.add(m); return m;
+  }
+  const boxGeo=new THREE.BoxGeometry(1,1,1);
+  const plainBody=[],brickBody=[],pitchedRoof=[],flatRoof=[],windows=[],doorsL=[],
+        yardWalls=[],gates=[],shopBody=[],glassL=[],awnings=[],crates=[];
+  const housePalette={old:[0xc99a72,0xb9835c,0xd8b48c,0xa9744f],
+    house:[0xf3e5cf,0xe8dcc4,0xdcc7a8,0xf0e7d8,0xe6d3b3],
+    mixed:[0xe8dcc4,0xd8cfc0,0xcbb894,0xe2d5bf],
+    apartment:[0xf0ead8,0xe2e6ea,0xd8cfc0,0xe8e2d4,0xdfe8ee]};
+  const roofPalette=[0x8a4a32,0x6b4a3a,0x7a3b2e,0x5d4230];
+  const doorPalette=[0x5d3d24,0x374151,0x14532d,0x7c2d12];
+  for(const b of houses){
+    const body={m:matFront(b.x,b.h/2,b.z,b,b.w,b.h,b.d),
+      c:new THREE.Color(pick(housePalette[b.type]||housePalette.mixed))};
+    (b.type==='old'?brickBody:plainBody).push(body);
+    if(b.type==='apartment'||b.h>11){
+      flatRoof.push({m:matFront(b.x,b.h+.18,b.z,b,b.w+.6,.36,b.d+.6),
+        c:new THREE.Color(0x4a423c)});
+    } else {
+      const rh=rr(1.9,3);
+      pitchedRoof.push({m:matFront(b.x,b.h+rh/2,b.z,b,b.w*.76,rh,b.d*.76),
+        c:new THREE.Color(pick(roofPalette))});
+    }
+    const rows=Math.min(4,Math.max(1,Math.floor(b.h/3)));
+    for(let rI=0;rI<rows;rI++){
+      const wy=1.9+rI*2.75; if(wy>b.h-.7) break;
+      for(const off of [-b.w*.26,b.w*.26]){
+        windows.push({m:matFront(b.x+b.rx*off+b.fx*(b.d/2+.07),wy,
+          b.z+b.rz*off+b.fz*(b.d/2+.07),b,1.25,1.45,.12),
+          c:new THREE.Color(rnd()<.28?0xffe9a8:0x9fd4e8)});
+      }
+    }
+    doorsL.push({m:matFront(b.x+b.fx*(b.d/2+.08),1.25,b.z+b.fz*(b.d/2+.08),b,1.35,2.5,.14),
+      c:new THREE.Color(pick(doorPalette))});
+    if(b.type==='house'||b.type==='old'){
+      const wy2=b.d/2+1.7;
+      yardWalls.push({m:matFront(b.x+b.fx*wy2,.5,b.z+b.fz*wy2,b,b.w,1,.26),
+        c:new THREE.Color(0xb7a68c)});
+      gates.push({m:matFront(b.x+b.fx*(wy2+.1),.85,b.z+b.fz*(wy2+.1),b,1.7,1.7,.12),
+        c:new THREE.Color(pick(doorPalette))});
+    }
+  }
+  const shopPalette=[0xf0e7d8,0xe8dcc4,0xdfe8ee,0xf3e5cf,0xe2d5bf];
+  const cratePalette=[0xd64545,0xf2b134,0x3aa655,0xe06a9a,0x2e7fc2];
+  for(const b of shops){
+    shopBody.push({m:matFront(b.x,b.h/2,b.z,b,b.w,b.h,b.d),
+      c:new THREE.Color(pick(shopPalette))});
+    flatRoof.push({m:matFront(b.x,b.h+.16,b.z,b,b.w+.5,.32,b.d+.5),
+      c:new THREE.Color(0x4a423c)});
+    glassL.push({m:matFront(b.x+b.fx*(b.d/2+.07),1.55,b.z+b.fz*(b.d/2+.07),b,b.w*.82,2.7,.12)});
+    awnings.push({m:matFront(b.x+b.fx*(b.d/2+.95),3.18,b.z+b.fz*(b.d/2+.95),b,b.w*.94,.14,2),
+      c:new THREE.Color(b.bg||'#14532d')});
+    for(const off of [-b.w*.3,b.w*.3])
+      windows.push({m:matFront(b.x+b.rx*off+b.fx*(b.d/2+.07),b.h-1.15,
+        b.z+b.rz*off+b.fz*(b.d/2+.07),b,1.3,1.3,.12),
+        c:new THREE.Color(rnd()<.3?0xffe9a8:0x9fd4e8)});
+    for(const off of [-b.w*.36,b.w*.36])
+      crates.push({m:matFront(b.x+b.rx*off+b.fx*(b.d/2+1.15),.42,
+        b.z+b.rz*off+b.fz*(b.d/2+1.15),b,1.15,.85,1.15),
+        c:new THREE.Color(pick(cratePalette))});
+  }
+  const bodyMat=new THREE.MeshStandardMaterial({roughness:.92});
+  const brickMat=new THREE.MeshStandardMaterial({map:facades[0],roughness:.95});
+  instanced(boxGeo,bodyMat,plainBody,true);
+  instanced(boxGeo,brickMat,brickBody,true);
+  const coneGeo=new THREE.ConeGeometry(1,1,4); coneGeo.rotateY(Math.PI/4);
+  instanced(coneGeo,new THREE.MeshStandardMaterial({roughness:.95,flatShading:true}),pitchedRoof,true);
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:1}),flatRoof,true);
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.25,metalness:.35,
+    emissive:0x223344,emissiveIntensity:.35}),windows,false);
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.85}),doorsL,false);
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:1}),yardWalls,true);
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.8,metalness:.3}),gates,false);
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.9}),shopBody,true);
+  instanced(boxGeo,houseGlassMat,glassL,false);
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.85}),awnings,true);
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.8}),crates,true);
+  // سایه تماس زیر خانه‌ها و مغازه‌های محله‌ها
+  const contactList=[];
+  for(const b of [...houses,...shops])
+    contactList.push({m:matBasis(b.x,.035,b.z,[b.fx,0,b.fz],[b.rx,0,b.rz],[0,1,0],b.d+3.4,b.w+2.6,1)});
+  instanced(new THREE.PlaneGeometry(1,1),blobMat,contactList,false);
+  // نیمکت و سطل زباله سر کوچه‌های محله‌ها
+  const benchList=[],binList=[];
+  FABRIC_ALLEY_POINTS.forEach((pt,i)=>{
+    if(i%7===0) benchList.push({m:matBasis(pt.x+2.6,.42,pt.z,[1,0,0],[0,1,0],[0,0,1],2.3,.16,.62),
+      c:new THREE.Color(0x7a4a28)});
+    if(i%9===0) binList.push({m:matBasis(pt.x-2.6,.5,pt.z,[1,0,0],[0,1,0],[0,0,1],.62,1,.62),
+      c:new THREE.Color(i%18===0?0x2e7fc2:0x3aa655)});
+  });
+  instanced(boxGeo,new THREE.MeshStandardMaterial({roughness:.9}),benchList,true);
+  instanced(new THREE.CylinderGeometry(.5,.42,1,12),
+    new THREE.MeshStandardMaterial({roughness:.7,metalness:.35}),binList,true);
+  // خیابان اصلی و کوچه‌های محله‌ها
+  const mainStrips=[],alleyStrips=[],walkStrips=[];
+  for(const s of stripList){
+    const vx=-s.uz,vz=s.ux;
+    const item={m:matBasis(s.x,s.main?.062:.058,s.z,[vx,0,vz],[s.ux,0,s.uz],[0,1,0],s.wid,s.len,1)};
+    if(s.main && s.wid>4) mainStrips.push(item);
+    else if(s.main) walkStrips.push(item);
+    else alleyStrips.push(item);
+  }
+  const planeGeo=new THREE.PlaneGeometry(1,1);
+  instanced(planeGeo,roadMat,mainStrips,false);
+  instanced(planeGeo,alleyMat,alleyStrips,false);
+  instanced(planeGeo,walkMat,walkStrips,false);
+  // درخت‌های سر کوچه
+  instanced(new THREE.CylinderGeometry(.2,.32,2.6,10),new THREE.MeshStandardMaterial({color:0x5d4230,roughness:1}),
+    trees.map(t=>({m:matBasis(t.x,1.3*t.s,t.z,[1,0,0],[0,1,0],[0,0,1],t.s,t.s,t.s)})),true);
+  instanced(new THREE.IcosahedronGeometry(1.9,1),
+    new THREE.MeshStandardMaterial({roughness:1,flatShading:true}),
+    trees.map(t=>({m:matBasis(t.x,3.9*t.s,t.z,[1,0,0],[0,1,0],[0,0,1],t.s,t.s*1.15,t.s),
+      c:new THREE.Color(pick([0x3e7a34,0x4c8a3a,0x356b2e,0x5d9a44]))})),true);
+
+  /* تابلوهای کوچه و مغازه: یک اطلس مشترک، یک مش */
+  signs.sort((a,b)=>a.priority-b.priority);
+  const MAXSIGNS=512, shownSigns=signs.slice(0,MAXSIGNS);
+  const COLS=16,CELLW=256,CELLH=64,ROWS=Math.ceil(shownSigns.length/COLS);
+  const atlas=document.createElement('canvas');
+  atlas.width=COLS*CELLW; atlas.height=Math.max(1,ROWS)*CELLH;
+  const ag=atlas.getContext('2d');
+  shownSigns.forEach((s,i)=>{
+    const cx=(i%COLS)*CELLW, cy=Math.floor(i/COLS)*CELLH;
+    const gr=ag.createLinearGradient(0,cy,0,cy+CELLH);
+    gr.addColorStop(0,s.bg||'#14532d'); gr.addColorStop(1,'#0b1220');
+    ag.fillStyle=gr; ag.fillRect(cx,cy,CELLW,CELLH);
+    ag.strokeStyle='#fff'; ag.lineWidth=3; ag.strokeRect(cx+4,cy+4,CELLW-8,CELLH-8);
+    ag.fillStyle='#fff'; ag.textAlign='center'; ag.textBaseline='middle';
+    let fs=34; ag.font='bold '+fs+'px Tahoma, Arial';
+    while(ag.measureText(s.text).width>CELLW-22 && fs>15){ fs-=2; ag.font='bold '+fs+'px Tahoma, Arial'; }
+    ag.shadowColor='rgba(0,0,0,.55)'; ag.shadowBlur=3; ag.shadowOffsetY=2;
+    ag.fillText(s.text,cx+CELLW/2,cy+CELLH/2+2);
+    ag.shadowBlur=0; ag.shadowOffsetY=0;
+  });
+  const atlasTex=new THREE.CanvasTexture(atlas);
+  atlasTex.colorSpace=THREE.SRGBColorSpace;
+  atlasTex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const pos=[],nor=[],uv=[],idx=[];
+  shownSigns.forEach((s,i)=>{
+    const base=pos.length/3, hw=s.w/2, hh=s.h/2;
+    for(const [du,dv] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+      pos.push(s.x+s.rx*hw*du, s.y+hh*dv, s.z+s.rz*hw*du);
+      nor.push(s.fx,0,s.fz);
+    }
+    const col=i%COLS,row=Math.floor(i/COLS);
+    const u0=(col*CELLW+2)/atlas.width, u1=((col+1)*CELLW-2)/atlas.width;
+    const v1=1-(row*CELLH+2)/atlas.height, v0=1-((row+1)*CELLH-2)/atlas.height;
+    uv.push(u0,v0, u1,v0, u1,v1, u0,v1);
+    idx.push(base,base+1,base+2, base,base+2,base+3);
+  });
+  const signGeo=new THREE.BufferGeometry();
+  signGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  signGeo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  signGeo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  signGeo.setIndex(idx);
+  const signMesh=new THREE.Mesh(signGeo,new THREE.MeshBasicMaterial({map:atlasTex,side:THREE.DoubleSide}));
+  signMesh.frustumCulled=false; scene.add(signMesh);
+  instanced(new THREE.CylinderGeometry(.09,.09,4.4,10),poleMat,
+    shownSigns.filter(s=>s.pole).map(s=>({
+      m:matBasis(s.x,2.2,s.z,[1,0,0],[0,1,0],[0,0,1],1,1,1)})),true);
+
+  for(const n of NEIGHBORHOODS){
+    let nd=1e9;
+    for(const b of houses) nd=Math.min(nd,Math.hypot(b.x-n.x,b.z-n.z));
+    for(const b of shops) nd=Math.min(nd,Math.hypot(b.x-n.x,b.z-n.z));
+    hoodStat(n.name).nearestBuilding=Math.round(nd);
+  }
+  const totals=Object.values(FABRIC_STATS).reduce((a,s)=>
+    ({houses:a.houses+s.houses,shops:a.shops+s.shops,alleys:a.alleys+s.alleys}),
+    {houses:0,shops:0,alleys:0});
+  window.ARSIN_FABRIC={totals,perNeighborhood:FABRIC_STATS,
+    houses:houses.length,shops:shops.length,rejections:REJECT,signs:shownSigns.length,signsTotal:signs.length};
+  console.log('ARSIN_FABRIC',JSON.stringify(window.ARSIN_FABRIC.totals),
+    'houses',houses.length,'shops',shops.length,'signs',shownSigns.length+'/'+signs.length);
+}
+
 const lampHead=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:.7});
-for(const rv of ROADS_V) for(let t=-HALF+30;t<HALF;t+=52) for(const s of [-1,1]){ const p=rv.p;
-  const g=new THREE.Group();
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.11,6.4,16),poleMat); pole.position.y=3.2; pole.castShadow=true;
-  const arm=new THREE.Mesh(new THREE.BoxGeometry(2.2,.12,.12),poleMat); arm.position.set(-s*1,6.35,0);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(.28,20,14),lampHead); head.position.set(-s*2,6.25,0);
-  g.add(pole,arm,head); g.position.set(p+s*(ROAD_W/2+1.6),0,t+(s>0?26:0)); scene.add(g);
+{
+  const lamps=[];
+  for(const rv of ROADS_V) for(let t=-HALF+30;t<HALF;t+=52) for(const sd of [-1,1])
+    lamps.push({x:rv.p+sd*(ROAD_W/2+1.6),z:t+(sd>0?26:0),sd});
+  const m4=new THREE.Matrix4();
+  const poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.08,.11,6.4,10),poleMat,lamps.length);
+  const arms=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,.12,.12),poleMat,lamps.length);
+  const heads=new THREE.InstancedMesh(new THREE.SphereGeometry(.28,14,10),lampHead,lamps.length);
+  lamps.forEach((L,i)=>{
+    m4.makeTranslation(L.x,3.2,L.z); poles.setMatrixAt(i,m4);
+    m4.makeTranslation(L.x-L.sd*1,6.35,L.z); arms.setMatrixAt(i,m4);
+    m4.makeTranslation(L.x-L.sd*2,6.25,L.z); heads.setMatrixAt(i,m4);
+  });
+  poles.castShadow=true;
+  for(const m of [poles,arms,heads]){ m.frustumCulled=false; scene.add(m); }
+}
+{ // تیرهای برق و سیم‌های آویزان کنار خیابان‌های اصلی
+  const poleSpots=[];
+  for(const rv of ROADS_V) for(let t=-HALF+26;t<HALF-10;t+=52)
+    poleSpots.push({x:rv.p+rv.w/2+5.6,z:t});
+  const m4=new THREE.Matrix4();
+  const ppoles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.13,.17,8.6,10),
+    new THREE.MeshStandardMaterial({color:0x6b5a4a,roughness:1}),poleSpots.length);
+  const cross=new THREE.InstancedMesh(new THREE.BoxGeometry(2,.14,.14),
+    new THREE.MeshStandardMaterial({color:0x6b5a4a,roughness:1}),poleSpots.length);
+  poleSpots.forEach((sp,i)=>{
+    m4.makeTranslation(sp.x,4.3,sp.z); ppoles.setMatrixAt(i,m4);
+    m4.makeTranslation(sp.x,8.25,sp.z); cross.setMatrixAt(i,m4);
+  });
+  ppoles.castShadow=true;
+  for(const m of [ppoles,cross]){ m.frustumCulled=false; scene.add(m); }
+  const wirePts=[];
+  for(const rv of ROADS_V){
+    const xs=rv.p+rv.w/2+5.6;
+    for(let t=-HALF+26;t<HALF-62;t+=52) for(const off of [-.85,.85]){
+      let px=xs+off,py=8.25,pz=t;
+      for(let k=1;k<=4;k++){
+        const nz=t+52*k/4, ny=8.25-Math.sin(k/4*Math.PI)*.85;
+        wirePts.push(px,py,pz,xs+off,ny,nz);
+        px=xs+off; py=ny; pz=nz;
+      }
+    }
+  }
+  const wireGeo=new THREE.BufferGeometry();
+  wireGeo.setAttribute('position',new THREE.Float32BufferAttribute(wirePts,3));
+  const wires=new THREE.LineSegments(wireGeo,
+    new THREE.LineBasicMaterial({color:0x222831,transparent:true,opacity:.55}));
+  wires.frustumCulled=false; scene.add(wires);
 }
 const trunkMat=new THREE.MeshStandardMaterial({color:0x5d4230,roughness:1});
 const leafMats=[0x3e7a34,0x4c8a3a,0x356b2e,0x5d9a44].map(c=>
   new THREE.MeshStandardMaterial({color:c,roughness:1,flatShading:true}));
+const treeList=[];
 function tree(x,z,s=1){
-  const g=new THREE.Group();
-  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*s,.34*s,2.6*s,14),trunkMat);
-  trunk.position.y=1.3*s; trunk.castShadow=true; g.add(trunk);
-  for(let i=0;i<4;i++){
-    const f=new THREE.Mesh(new THREE.IcosahedronGeometry(rr(1.3,2)*s,2),pick(leafMats));
-    f.position.set(rr(-.9,.9)*s,(3.1+i*.75)*s,rr(-.9,.9)*s); f.castShadow=true; g.add(f);
-  }
-  contactShadow(g,4.6*s,4.6*s,.02);
-  g.position.set(x,0,z); scene.add(g);
+  const blobs=[];
+  for(let i=0;i<4;i++) blobs.push({dx:rr(-.9,.9)*s,y:(3.1+i*.75)*s,dz:rr(-.9,.9)*s,
+    r:rr(1.3,2)*s,col:pick([0x3e7a34,0x4c8a3a,0x356b2e,0x5d9a44])});
+  treeList.push({x,z,s,blobs});
+}
+function buildTrees(){
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
+  const trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.24,.36,2.6,10),trunkMat,treeList.length);
+  const blobCount=treeList.reduce((a,t)=>a+t.blobs.length,0);
+  const leaves=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),
+    new THREE.MeshStandardMaterial({roughness:1,flatShading:true}),blobCount);
+  const shadows=new THREE.InstancedMesh(new THREE.PlaneGeometry(4.6,4.6),blobMat,treeList.length);
+  let bi=0;
+  treeList.forEach((tr,i)=>{
+    m4.compose(new THREE.Vector3(tr.x,1.3*tr.s,tr.z),q.identity(),
+      new THREE.Vector3(tr.s,tr.s,tr.s));
+    trunks.setMatrixAt(i,m4);
+    q.setFromEuler(e.set(-Math.PI/2,0,0));
+    m4.compose(new THREE.Vector3(tr.x,.03,tr.z),q,new THREE.Vector3(tr.s,tr.s,1));
+    shadows.setMatrixAt(i,m4);
+    for(const b of tr.blobs){
+      q.setFromEuler(e.set(0,(i+bi)*1.7,0));
+      m4.compose(new THREE.Vector3(tr.x+b.dx,b.y,tr.z+b.dz),q,
+        new THREE.Vector3(b.r,b.r*1.12,b.r));
+      leaves.setMatrixAt(bi,m4);
+      leaves.setColorAt(bi,new THREE.Color(b.col));
+      bi++;
+    }
+  });
+  trunks.castShadow=true; leaves.castShadow=true;
+  for(const m of [trunks,leaves,shadows]){ m.frustumCulled=false; scene.add(m); }
 }
 for(const rv of ROADS_V) for(let t=-HALF+18;t<HALF-10;t+=24){
   if(ROADS_H.some(r=>Math.abs(t-r.p)<15)||inPark(rv.p,t)) continue;
@@ -1401,6 +2073,8 @@ for(const P of EXTRA_PARKS) for(let i=0;i<9;i++)
 for(let i=0;i<70;i++){ const x=rr(-HALF,HALF),z=rr(-HALF,HALF);
   if(!ROADS_V.some(r=>Math.abs(x-r.p)<15)&&!ROADS_H.some(r=>Math.abs(z-r.p)<15)&&!inSquare(x,z,4)) tree(x,z,rr(.9,1.5)); }
 
+
+buildTrees();
 
 /* ============ آدم‌ها ============ */
 /* آدم‌ها: صورت و لباس متنوع با بافت مشترک + مفصل آرنج/زانو برای راه‌رفتن نرم.
@@ -1625,7 +2299,7 @@ function pedDestination(){
       x=r.p+(rnd()<.5?-1:1)*(r.w/2+2.2); z=rr(-HALF+16,HALF-16); }
     else if(kind<.8){ const r=pick(ROADS_H);
       x=rr(-HALF+16,HALF-16); z=r.p+(rnd()<.5?-1:1)*(r.w/2+2.2); }
-    else if(kind<.9){ x=pick(ALLEYS_V)+rr(-1.6,1.6); z=rr(-HALF+16,HALF-16); } // کوچه
+    else if(kind<.9){ const ap=pick(FABRIC_ALLEY_POINTS); x=ap.x+rr(-1.4,1.4); z=ap.z+rr(-1.4,1.4); } // کوچه‌های محله‌ها
     else { x=rr(-HALF+14,HALF-6); z=rr(-HALF+14,HALF-14); }            // هر جای شهر
     if(colliders.some(c=>Math.abs(x-c.x)<c.hw+1.2 && Math.abs(z-c.z)<c.hd+1.2)) continue;
     return {x,z};
@@ -1636,8 +2310,16 @@ for(let i=0;i<46;i++){
   const [sc,pc]=pick(pedCols), mesh=person(sc,pc);
   const start=pedDestination();
   mesh.position.set(start.x,0,start.z);
+  const kind=rnd();
+  if(kind<.14) mesh.scale.setScalar(.72); // بچه
+  if(kind>=.14&&kind<.42){ // کیسه خرید دست عابر
+    const bag=new THREE.Mesh(new THREE.BoxGeometry(.34,.44,.2),
+      new THREE.MeshStandardMaterial({color:pick([0xf2b134,0xe06a9a,0x3aa655,0xf5f5f4]),roughness:.8}));
+    bag.position.set(.52,.62,.05); bag.castShadow=true; mesh.add(bag);
+  }
   const ped={mesh,target:pedDestination(),heading:rnd()*Math.PI*2,
-    speed:rr(1.05,2.15),phase:rnd()*9,fall:0,dodge:0,dodgeDir:1,cool:0,stuck:0,lastX:start.x,lastZ:start.z};
+    speed:kind>=.82?rr(2.9,3.7):rr(1.05,2.15), // بعضی‌ها می‌دوند
+    phase:rnd()*9,fall:0,dodge:0,dodgeDir:1,cool:0,stuck:0,lastX:start.x,lastZ:start.z};
   scene.add(mesh); peds.push(ped);
 }
 
@@ -2062,7 +2744,7 @@ function saraAction(kind){
     pushMsg('sys','🎉 مهمانی خانوادگی در خانه: مامان، بابا و سارا دور هم جمع شدند.');
     addScore(150,'🎉 مهمانی خانوادگی +۱۵۰');
     mama.mesh.position.set(-65,0,131); baba.mesh.position.set(-65,0,135);
-    sara.mesh.position.set(-105,0,87);
+    sara.mesh.position.set(-65.5,0,133.5);
     for(let i=0;i<14;i++){ // بادکنک
       const b=new THREE.Mesh(new THREE.SphereGeometry(.32,22,16),
         new THREE.MeshStandardMaterial({color:[0xd64545,0xf2b134,0x3aa655,0x2e7fc2,0xe06a9a][i%5],roughness:.35}));
@@ -2112,11 +2794,189 @@ document.getElementById('callBtn').addEventListener('click',()=>{
 });
 let nearPerson=null;
 document.getElementById('talkBtn').addEventListener('click',()=>{
+  if(contextAction && !nearPerson){ contextAction.run(); return; }
   if(nearPerson) openChat(nearPerson);
 });
 
 
-let score=0, missionsDone=0;
+/* ============ مراحل داستانی، پول و مأموریت‌های آزاد ============ */
+const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let score=+(localStorage.getItem('arsinGtaScore')||0);
+let missionsDone=+(localStorage.getItem('arsinGtaMissions')||0);
+let money=+(localStorage.getItem('arsinGtaMoney')||500000);
+let storyIdx=+(localStorage.getItem('arsinGtaStory')||0);
+const faMoney=n=>faNum(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬')+' تومان';
+function saveProgress(){
+  localStorage.setItem('arsinGtaScore',score);
+  localStorage.setItem('arsinGtaMissions',missionsDone);
+  localStorage.setItem('arsinGtaMoney',money);
+  localStorage.setItem('arsinGtaStory',storyIdx);
+}
+function renderMoney(){
+  const el=document.getElementById('money'); if(el) el.textContent=faMoney(money);
+  const sc=document.getElementById('score'); if(sc) sc.textContent=faNum(score);
+  const dn=document.getElementById('done'); if(dn) dn.textContent=faNum(missionsDone);
+}
+function addMoney(n,msg){
+  money=Math.max(0,money+n); saveProgress(); renderMoney();
+  if(msg) toast(msg);
+}
+const HOME={x:-71.5,z:128};
+const STORY=[
+  {title:'🏠 برگشت به خانه',reward:100,money:150000,steps:[
+    {text:'به خانه‌مان در درستکار برو',type:'goto',x:HOME.x,z:HOME.z},
+    {text:'با مامان حرف بزن',type:'talk',npc:'mama',x:-65,z:131}]},
+  {title:'☕ چایخانه سارا',reward:120,money:180000,steps:[
+    {text:'به چایخانه بازار پیش سارا برو',type:'goto',x:-20,z:15},
+    {text:'با سارا حرف بزن',type:'talk',npc:'sara',x:-20,z:15}]},
+  {title:'🛍️ خرید بازار',reward:180,money:300000,steps:[
+    {text:'از بازار تاریخی خرید کن',type:'goto',x:-45,z:-2},
+    {text:'خریدها را به خانه درستکار برسان',type:'goto',x:HOME.x,z:HOME.z}]},
+  {title:'🍎 میوه عطایی',reward:200,money:350000,steps:[
+    {text:'سوار ماشین شو و به میوه‌فروشی‌های عطایی برو',type:'goto',x:-48,z:-24,needCar:true},
+    {text:'میوه‌ها را به خانه برسان',type:'goto',x:HOME.x,z:HOME.z,needCar:true}]},
+  {title:'👕 لباس خیام',reward:200,money:350000,steps:[
+    {text:'به راسته لباس‌فروشی خیام برو',type:'goto',x:-52,z:20},
+    {text:'به میدان انقلاب برگرد',type:'goto',x:-64,z:40}]},
+  {title:'🏁 مسابقه ائللر باغی',reward:350,money:700000,steps:[
+    {text:'از حلقه‌های مسابقه پارک ائللر باغی رد شو',type:'checkpoints',time:95,
+     points:[[24,44],[58,44],[64,78],[30,86],[18,61]]}]},
+  {title:'💊 داروی مامان',reward:260,money:450000,steps:[
+    {text:'وارد داروخانه مدرس شو',type:'zone',zone:'داروخانه',x:-112,z:-88},
+    {text:'دارو را سریع به خانه برسان',type:'goto',x:HOME.x,z:HOME.z,time:150}]},
+  {title:'🚕 تاکسی درستکار',reward:240,money:400000,steps:[
+    {text:'با تاکسی به محله درستکار برو',type:'taxi',x:-88,z:118}]},
+  {title:'🗺️ گشت محله‌ها',reward:320,money:600000,steps:[
+    {text:'به محله‌های ارومیه سر بزن',type:'checkpoints',time:240,
+     points:[[-88,118],[-144,96],[-206,138],[-128,68]]}]},
+  {title:'🎓 تحویل دانشگاه',reward:340,money:650000,steps:[
+    {text:'بسته را از میدان انقلاب بردار',type:'goto',x:-64,z:40},
+    {text:'بسته را به دانشگاه ارومیه برسان',type:'goto',x:-150,z:78,time:130,needCar:true}]},
+  {title:'🌊 غروب دریاچه',reward:380,money:800000,steps:[
+    {text:'با ماشین تا ساحل دریاچه ارومیه برو',type:'goto',x:228,z:42,needCar:true},
+    {text:'به پارک ائللر باغی برگرد',type:'goto',x:41,z:61}]},
+  {title:'🎉 مهمانی خانواده',reward:500,money:1000000,steps:[
+    {text:'به خانه درستکار برگرد',type:'goto',x:HOME.x,z:HOME.z},
+    {text:'با بابا حرف بزن',type:'talk',npc:'baba',x:-65,z:134}]},
+];
+let mission=null, missionStep=0, missionTimer=0, missionPoint=0, missionTaxiFlag=false, missionTextT=0;
+let contextAction=null;
+function endlessMission(){
+  const kinds=['delivery','race','visit'];
+  const kind=kinds[missionsDone%kinds.length];
+  const hood=pick(NEIGHBORHOODS), hood2=pick(NEIGHBORHOODS);
+  const lvl=1+Math.floor(missionsDone/6);
+  if(kind==='race') return {title:'🏁 مسابقه خیابانی ارومیه',reward:250+50*lvl,money:400000+100000*lvl,
+    steps:[{text:'از حلقه‌های مسابقه رد شو',type:'checkpoints',time:150,
+      points:[[hood.x,hood.z],[hood2.x,hood2.z],[SQUARE.x+14,SQUARE.z+10],[41,61]]}]};
+  if(kind==='visit') return {title:'🗺️ گشت '+hood.name,reward:200+40*lvl,money:300000+80000*lvl,
+    steps:[{text:'به محله '+hood.name+' برو',type:'goto',x:hood.x,z:hood.z}]};
+  return {title:'📦 تحویل بار',reward:220+40*lvl,money:350000+80000*lvl,steps:[
+    {text:'بار را از '+hood.name+' بردار',type:'goto',x:hood.x,z:hood.z},
+    {text:'بار را به '+hood2.name+' برسان',type:'goto',x:hood2.x,z:hood2.z,time:170}]};
+}
+function currentStep(){ return mission?mission.steps[missionStep]:null; }
+function stepTargetPos(step){
+  if(!step) return null;
+  if(step.type==='checkpoints') return step.points[Math.min(missionPoint,step.points.length-1)];
+  return [step.x,step.z];
+}
+function refreshMissionMarker(){
+  const step=currentStep(); if(!step) return;
+  const pos=stepTargetPos(step);
+  if(pos) target.position.set(pos[0],0,pos[1]);
+  const col=step.type==='checkpoints'?0xff4757:step.type==='talk'?0x38bdf8:
+            step.type==='taxi'?0xffd60a:0x2ee66b;
+  ring.material.color.setHex(col); ring.material.emissive.setHex(col);
+  beam.material.color.setHex(col);
+}
+function missionObjectiveText(focus){
+  const step=currentStep(); if(!step||!mission) return '';
+  const pos=stepTargetPos(step);
+  let extra='';
+  if(pos&&focus){
+    const d=Math.round(Math.hypot(focus.x-pos[0],focus.z-pos[1]));
+    extra=' • '+faNum(d)+' متر';
+  }
+  if(step.type==='checkpoints')
+    extra+=' • حلقه '+faNum(missionPoint+1)+'/'+faNum(step.points.length);
+  if(missionTimer>0) extra+=' • ⏱️ '+faNum(Math.ceil(missionTimer))+' ثانیه';
+  if(step.needCar&&!driving) extra+=' • اول سوار ماشین شو 🚗';
+  return mission.title+' — '+step.text+extra;
+}
+function startMission(){
+  mission=storyIdx<STORY.length?STORY[storyIdx]:endlessMission();
+  missionStep=0; missionPoint=0; missionTaxiFlag=false;
+  const step=currentStep();
+  missionTimer=step&&step.time?step.time:0;
+  refreshMissionMarker();
+  document.getElementById('missionText').textContent=missionObjectiveText(null);
+  saveProgress(); renderMoney();
+}
+function completeMission(){
+  missionsDone++;
+  score+=mission.reward; money+=mission.money;
+  if(storyIdx<STORY.length) storyIdx++;
+  saveProgress(); renderMoney();
+  toast('✅ مرحله تمام شد! +'+faNum(mission.reward)+' امتیاز و '+faMoney(mission.money)+' 🎉');
+  beep(880,.16); setTimeout(()=>beep(1175,.22),140); setTimeout(()=>beep(1568,.3),300);
+  if(storyIdx===STORY.length) setTimeout(()=>toast('🏆 همه مراحل داستانی تمام شد! حالا مأموریت‌های آزاد داری'),2600);
+  startMission();
+}
+function advanceStep(){
+  missionStep++; missionPoint=0; missionTaxiFlag=false;
+  if(missionStep>=mission.steps.length){ completeMission(); return; }
+  const step=currentStep();
+  missionTimer=step.time||0;
+  refreshMissionMarker();
+  toast('🎯 '+step.text);
+  beep(990,.13);
+}
+function failStep(){
+  toast('⏱️ وقت تمام شد! همین مرحله را دوباره برو');
+  beep(220,.3,'square',.1);
+  missionPoint=0;
+  const step=currentStep();
+  missionTimer=step.time||0;
+  refreshMissionMarker();
+}
+function updateMission(dt,focus){
+  if(!mission||!started) return;
+  const step=currentStep(); if(!step) return;
+  if(missionTimer>0){
+    missionTimer-=dt;
+    if(missionTimer<=0){ failStep(); return; }
+  }
+  missionTextT-=dt;
+  if(missionTextT<=0){
+    missionTextT=.25;
+    document.getElementById('missionText').textContent=missionObjectiveText(focus);
+  }
+  const pos=stepTargetPos(step);
+  const dist=pos?Math.hypot(focus.x-pos[0],focus.z-pos[1]):0;
+  if(step.type==='goto'){
+    if(dist<5 && (!step.needCar||driving)) advanceStep();
+  } else if(step.type==='checkpoints'){
+    if(dist<6.5){
+      missionPoint++;
+      beep(1046,.12);
+      if(missionPoint>=step.points.length) advanceStep();
+      else { refreshMissionMarker(); toast('🏁 حلقه '+faNum(missionPoint)+' رد شد!'); }
+    }
+  } else if(step.type==='talk'){
+    const npc=npcs.find(n=>n.role===step.npc);
+    if(npc&&!driving&&player.position.distanceTo(npc.mesh.position)<4) advanceStep();
+  } else if(step.type==='zone'){
+    if(currentZone&&currentZone.includes(step.zone)) advanceStep();
+  } else if(step.type==='taxi'){
+    if(taxiState==='riding') missionTaxiFlag=true;
+    if(missionTaxiFlag&&taxiState==='idle'&&dist<24) advanceStep();
+  }
+}
+function newMission(){ // سازگاری با سوار/پیاده شدن: مرحله داستانی ریست نمی‌شود
+  refreshMissionMarker();
+  document.getElementById('missionText').textContent=missionObjectiveText(null);
+}
 
 const target=new THREE.Group();
 const ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,.32,20,64),
@@ -2126,17 +2986,9 @@ const beam=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,42,40,1,true),
   new THREE.MeshBasicMaterial({color:0x4dff88,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));
 beam.position.y=21; target.add(beam);
 scene.add(target);
-function newMission(){
-  const spots=[...ROADS_V.map(r=>[r.p+rr(-3,3),rr(-HALF+40,HALF-40)]),
-               ...ROADS_H.map(r=>[rr(-HALF+40,HALF-40),r.p+rr(-3,3)]),
-               ...DIAG_ROADS.map(r=>[(r.x1+r.x2)/2,(r.z1+r.z2)/2]),
-               ...EXTRA_PARKS.map(P=>[P.x,P.z]),...LANDMARKS.map(L=>[L.x+8,L.z+8]),
-               [PARK.x,PARK.z],[SQUARE.x+14,SQUARE.z+10],[228,42]];
-  const [mx,mz]=pick(spots); target.position.set(mx,0,mz);
-  document.getElementById('missionText').textContent =
-    driving ? 'با ماشین به حلقه سبز برس! 🚗' : 'به حلقه سبز برس! پیاده یا با ماشین 🏃';
-}
-newMission();
+startMission();
+window.ARSIN_MISSIONS={story:STORY.length,get idx(){return storyIdx;},
+  get title(){return mission?mission.title:null;},get money(){return money;}};
 
 /* ============ صدا ============ */
 let audio=null, engineOsc=null, engineGain=null;
@@ -2159,7 +3011,13 @@ function beep(freq=880,dur=.16,type='sine',vol=.16){
   g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);
   o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime+dur);
 }
-function horn(){ beep(392,.45,'square',.12); beep(494,.45,'square',.1); }
+function horn(){
+  beep(392,.45,'square',.12); beep(494,.45,'square',.1);
+  const f=driving?driving.mesh.position:player.position;
+  for(const p of peds) if(p.fall<=0&&p.mesh.position.distanceTo(f)<13){
+    p.dodge=Math.max(p.dodge,.7); p.dodgeDir=Math.random()<.5?-1:1;
+  }
+}
 function crashSound(hard=1){
   if(!audio) return;
   const len=audio.sampleRate*.28, buf=audio.createBuffer(1,len,audio.sampleRate);
@@ -2174,7 +3032,7 @@ function crashSound(hard=1){
 let shake=0;
 function addScore(n,msg){
   score=Math.max(0,score+n);
-  document.getElementById('score').textContent=score;
+  saveProgress(); renderMoney();
   if(msg) toast(msg);
 }
 
@@ -2472,6 +3330,9 @@ function drawMinimap(px,pz){
   mm.strokeStyle='#454b52'; mm.lineCap='round';
   for(const r of DIAG_ROADS){ mm.lineWidth=Math.max(3,r.w*scale); mm.beginPath();
     mm.moveTo(X(r.x1),Y(r.z1)); mm.lineTo(X(r.x2),Y(r.z2)); mm.stroke(); }
+  mm.strokeStyle='#5b636c'; mm.lineCap='round';
+  for(const sg of FABRIC_SEGMENTS){ mm.lineWidth=sg.main?2:1; mm.beginPath();
+    mm.moveTo(X(sg.x1),Y(sg.z1)); mm.lineTo(X(sg.x2),Y(sg.z2)); mm.stroke(); }
   mm.fillStyle='#565d64';
   for(const p of ALLEYS_V) mm.fillRect(X(p)-1,0,2,S);
   for(const p of ALLEYS_H) mm.fillRect(0,Y(p)-1,S,2);
@@ -2500,6 +3361,9 @@ function drawMinimap(px,pz){
   mm.fillText('والفجر',X(62),Y(50)); mm.fillText('شهرچای',X(8),Y(98));
   mm.shadowBlur=0;
   mm.fillStyle='#fff'; mm.font='bold 11px Tahoma'; mm.fillText('شمال ↑',S-28,14);
+  mm.strokeStyle='rgba(77,255,136,.75)'; mm.lineWidth=2; mm.setLineDash([5,4]);
+  mm.beginPath(); mm.moveTo(X(px),Y(pz)); mm.lineTo(X(target.position.x),Y(target.position.z)); mm.stroke();
+  mm.setLineDash([]);
   mm.fillStyle='#4dff88';
   mm.beginPath(); mm.arc(X(target.position.x),Y(target.position.z),7,0,7); mm.fill();
   if(taxiState!=='idle'){ mm.fillStyle='#ffd60a';
@@ -2911,7 +3775,16 @@ function updatePoliceFightTalk(dt,t){
 renderStars(); renderHp();
 
 const camPos=new THREE.Vector3(0,9,30), camLook=new THREE.Vector3();
-let started=false, currentZone=null, steerSmooth=0;
+let started=false, currentZone=null, steerSmooth=0, camMode=0, driftScoreT=0;
+const smokeSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,
+  opacity:0,color:0x555555,depthWrite:false}));
+smokeSprite.scale.set(2.6,2.2,1); scene.add(smokeSprite);
+function cycleCamera(){
+  camMode=(camMode+1)%3;
+  toast(['📷 دوربین نزدیک','📷 دوربین دور','📷 دوربین راننده'][camMode]);
+}
+document.getElementById('minimapWrap').addEventListener('click',cycleCamera);
+addEventListener('keydown',e=>{ if(e.code==='KeyC'&&!e.repeat) cycleCamera(); });
 document.getElementById('playBtn').addEventListener('click',()=>{
   document.getElementById('start').style.display='none';
   started=true; initAudio(); beep(880,.15); connectOnline();
@@ -2934,7 +3807,11 @@ const motionBlurPass=new ShaderPass({
       c+=texture2D(tDiffuse,vUv-dir*.7)*.18;
       c+=texture2D(tDiffuse,vUv-dir)*.14;
       c+=texture2D(tDiffuse,vUv+dir*.35)*.12;
-      gl_FragColor=c;
+      float lum=dot(c.rgb, vec3(.299,.587,.114));
+      c.rgb=mix(vec3(lum), c.rgb, 1.14);
+      c.rgb=(c.rgb-.5)*1.05+.5;
+      float vig=1.-dot(vUv-.5,vUv-.5)*.55;
+      gl_FragColor=vec4(c.rgb*vig, c.a);
     }`});
 composer.addPass(motionBlurPass);
 composer.addPass(new OutputPass());
@@ -2945,7 +3822,7 @@ const clock=new THREE.Clock();
 /* ============ آنلاین با دوستان (Supabase Realtime) ============ */
 const remotePlayers=new Map();
 let onlineChan=null, onlineId=Math.random().toString(36).slice(2,10), onlineName='', onlineSendT=0;
-const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+/* faNum در بخش مراحل تعریف شده */
 function cleanChat(t){ return String(t).slice(0,90)
   .replace(/(کیر|کص|جنده|حرومزاده|مادرجنده|کسکش|بیناموس)/g,'***').trim(); }
 function onlineMsg(name,text,mine=false){
@@ -3073,6 +3950,230 @@ document.getElementById('onlineInput').addEventListener('keydown',e=>{
   if(e.key==='Enter') sendOnlineChat(); e.stopPropagation(); });
 document.getElementById('playerName').value=localStorage.getItem('arsinGtaName')||'';
 
+
+/* ============ شهر زنده: روز و شب، باران، چراغ راهنمایی، پرنده و حیوان ============ */
+let gameHour=10, clockMinuteShown=-1;
+const sunDirVec=new THREE.Vector3(.55,.75,.35).normalize();
+const stars=(()=>{ 
+  const n=700,pos=new Float32Array(n*3);
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, e=Math.acos(Math.random()*.92);
+    pos[i*3]=Math.cos(a)*Math.sin(e)*820;
+    pos[i*3+1]=Math.cos(e)*820+20;
+    pos[i*3+2]=Math.sin(a)*Math.sin(e)*820;
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xdfeaff,size:1.7,
+    sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));
+  pts.frustumCulled=false; scene.add(pts); return pts;
+})();
+const moonSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,
+  opacity:0,color:0xe8efff,depthWrite:false,fog:false}));
+moonSprite.scale.set(90,90,1); scene.add(moonSprite);
+// باران دوره‌ای ارومیه
+const RAIN_N=IS_MOBILE?900:1500;
+const rainGeo=new THREE.BufferGeometry();
+const rainPos=new Float32Array(RAIN_N*3);
+for(let i=0;i<RAIN_N;i++){
+  rainPos[i*3]=(Math.random()-.5)*115;
+  rainPos[i*3+1]=Math.random()*46;
+  rainPos[i*3+2]=(Math.random()-.5)*115;
+}
+rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
+const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xbcd8ff,size:.16,
+  transparent:true,opacity:0,depthWrite:false}));
+rain.frustumCulled=false; rain.visible=false; scene.add(rain);
+let weather='clear', weatherT=rr(120,220), rainAmt=0;
+// چراغ‌های راهنمایی تقاطع‌های اصلی
+const trafficHeads=[];
+{
+  const poleList=[],headList=[];
+  for(const rv of ROADS_V) for(const rh of ROADS_H){
+    const spots=[
+      {x:rv.p+rv.w/2+1.3,z:rh.p+rh.w/2+1.3,axis:'V'},
+      {x:rv.p-rv.w/2-1.3,z:rh.p-rh.w/2-1.3,axis:'H'}];
+    for(const sp of spots){
+      poleList.push(sp); headList.push(sp); trafficHeads.push(sp);
+    }
+  }
+  const dummyM=new THREE.Matrix4();
+  const poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.11,4.8,10),poleMat,poleList.length);
+  poleList.forEach((sp,i)=>{ dummyM.makeTranslation(sp.x,2.4,sp.z); poles.setMatrixAt(i,dummyM); });
+  poles.castShadow=true; poles.frustumCulled=false; scene.add(poles);
+  var trafficHeadMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.58,1.35,.58),
+    new THREE.MeshBasicMaterial({color:0xffffff}),headList.length);
+  headList.forEach((sp,i)=>{ dummyM.makeTranslation(sp.x,5.1,sp.z);
+    trafficHeadMesh.setMatrixAt(i,dummyM);
+    trafficHeadMesh.setColorAt(i,new THREE.Color(0x22c55e)); });
+  trafficHeadMesh.frustumCulled=false; scene.add(trafficHeadMesh);
+}
+let trafficPhaseIdx=-1;
+function trafficPhase(t){
+  const c=t%14;
+  if(c<6) return {V:'green',H:'red',idx:0};
+  if(c<7) return {V:'yellow',H:'red',idx:1};
+  if(c<13) return {V:'red',H:'green',idx:2};
+  return {V:'red',H:'yellow',idx:3};
+}
+function updateTrafficLights(t){
+  const ph=trafficPhase(t);
+  if(ph.idx===trafficPhaseIdx) return ph;
+  trafficPhaseIdx=ph.idx;
+  const cols={green:new THREE.Color(0x22c55e),yellow:new THREE.Color(0xfacc15),red:new THREE.Color(0xef4444)};
+  trafficHeads.forEach((sp,i)=>trafficHeadMesh.setColorAt(i,cols[ph[sp.axis]]));
+  if(trafficHeadMesh.instanceColor) trafficHeadMesh.instanceColor.needsUpdate=true;
+  return ph;
+}
+// ترافیک خیابان‌های قطری شهر
+for(let i=0;i<10;i++){
+  const r=pick(DIAG_ROADS);
+  const car=addCar(0,0,0,true);
+  const L=Math.hypot(r.x2-r.x1,r.z2-r.z1);
+  Object.assign(car,{diag:r,ux:(r.x2-r.x1)/L,uz:(r.z2-r.z1)/L,len:L,
+    dir:rnd()<.5?1:-1,t:rr(8,L-8),speed:rr(7,12),cruise:rr(7,12)});
+}
+// پرنده‌های دور پارک و دریاچه
+const BIRD_N=14;
+const birdMesh=new THREE.InstancedMesh(new THREE.ConeGeometry(.32,1.5,6),
+  new THREE.MeshStandardMaterial({color:0x334155,roughness:.9,flatShading:true}),BIRD_N);
+birdMesh.frustumCulled=false; scene.add(birdMesh);
+const birds=Array.from({length:BIRD_N},(_,i)=>({
+  cx:i%2?PARK.x:190,cz:i%2?PARK.z:20,r:rr(24,58),h:rr(26,44),
+  a:rr(0,6.3),sp:rr(.14,.3)*(rnd()<.5?1:-1),ph:rr(0,9)}));
+// گربه و سگ‌های محله
+const animals=[];
+{
+  const spots=[[PARK.x+8,PARK.z+6],[-70,122],[-116,100],[30,70],[-52,34],[64,120],[-128,60],[90,44]];
+  const cols=[0xd97706,0x78716c,0xf5f5f4,0x44403c,0xb45309,0xa8a29e,0x292524,0xe7e5e4];
+  spots.forEach(([ax,az],i)=>{
+    const g=new THREE.Group();
+    const mat=new THREE.MeshStandardMaterial({color:cols[i%cols.length],roughness:.95});
+    const body=new THREE.Mesh(new THREE.BoxGeometry(.42,.4,1.05),mat);
+    body.position.y=.48; body.castShadow=true; g.add(body);
+    const head=new THREE.Mesh(new THREE.BoxGeometry(.4,.38,.42),mat);
+    head.position.set(0,.72,.68); head.castShadow=true; g.add(head);
+    for(const sx of [-1,1]){
+      const ear=new THREE.Mesh(new THREE.ConeGeometry(.1,.24,4),mat);
+      ear.position.set(sx*.13,1,.62); g.add(ear);
+      for(const sz of [-1,1]){
+        const leg=new THREE.Mesh(new THREE.BoxGeometry(.11,.42,.11),mat);
+        leg.position.set(sx*.14,.21,sz*.36); g.add(leg);
+      }
+    }
+    const tail=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,.62),mat);
+    tail.position.set(0,.68,-.72); tail.rotation.x=-.7; g.add(tail);
+    g.position.set(ax,0,az); scene.add(g);
+    animals.push({mesh:g,tail,homeX:ax,homeZ:az,tx:ax,tz:az,heading:rr(0,6.3),
+      speed:rr(.7,1.5),ph:rr(0,9),wait:rr(0,3)});
+  });
+}
+const _c1=new THREE.Color(),_c2=new THREE.Color();
+function lerpCol(target,day,dusk,night,dayF,duskF){
+  _c1.setHex(day); _c2.setHex(dusk);
+  target.copy(_c2).lerp(_c1,dayF);
+  if(duskF<1){ _c2.setHex(night); target.lerp(_c2,1-duskF); }
+}
+function updateLiving(dt,t,focus){
+  // چرخه روز و شب: یک ساعت بازی ≈ ۷۵ ثانیه واقعی
+  gameHour=(gameHour+dt/75)%24;
+  const sunA=(gameHour-6)/12*Math.PI;
+  const elev=Math.sin(sunA);
+  sunDirVec.set(Math.cos(sunA)*.85,Math.max(elev,-.35),.38).normalize();
+  const dayF=THREE.MathUtils.clamp(elev*1.9+.25,0,1);
+  const duskF=THREE.MathUtils.clamp(elev*2.6+.75,0,1);
+  const nightF=1-duskF;
+  skyUniforms.uSunDir.value.copy(sunDirVec);
+  skyUniforms.uNight.value=nightF;
+  lerpCol(skyUniforms.uTop.value,0x3d85db,0x7a5a8c,0x0a1430,dayF,duskF);
+  lerpCol(skyUniforms.uHorizon.value,0xeef5fa,0xffb37a,0x16233f,dayF,duskF);
+  lerpCol(skyUniforms.uSunCol.value,0xfff2cc,0xff8c42,0x223355,dayF,duskF);
+  lerpCol(scene.fog.color,0xd7e7f2,0xf2c49b,0x101c33,dayF,duskF);
+  sun.intensity=.22+3.4*dayF;
+  sun.color.setHex(dayF>.55?0xffe9c4:0xffb37a);
+  hemi.intensity=.3+.68*dayF;
+  renderer.toneMappingExposure=1.04+.18*dayF;
+  lampHead.emissiveIntensity=.65+2.1*nightF;
+  bloom.strength=.26+.3*nightF;
+  stars.material.opacity=nightF*.95;
+  stars.position.set(focus.x,0,focus.z);
+  moonSprite.material.opacity=nightF*.9;
+  moonSprite.position.set(focus.x-sunDirVec.x*760,Math.max(120,-sunDirVec.y*760+260),focus.z-290);
+  sunGlow.material.opacity=.12+.45*dayF;
+  const minute=Math.floor(gameHour*60);
+  if(minute!==clockMinuteShown){
+    clockMinuteShown=minute;
+    const hh=Math.floor(gameHour),mm=minute%60;
+    const el=document.getElementById('clock');
+    if(el) el.textContent=faNum(String(hh).padStart(2,'0'))+':'+faNum(String(mm).padStart(2,'0'));
+  }
+  // هوا
+  if(started){
+    weatherT-=dt;
+    if(weatherT<=0){
+      if(weather==='clear'){ weather='rain'; weatherT=rr(45,85); toast('🌧️ باران گرفت! جاده‌ها خیس شدن'); }
+      else { weather='clear'; weatherT=rr(150,260); toast('☀️ باران قطع شد'); }
+    }
+  }
+  rainAmt=THREE.MathUtils.clamp(rainAmt+(weather==='rain'?dt*.5:-dt*.35),0,1);
+  rain.visible=rainAmt>.02;
+  if(rain.visible){
+    rain.material.opacity=rainAmt*.75;
+    rain.position.set(focus.x,0,focus.z);
+    const arr=rainGeo.attributes.position.array;
+    for(let i=0;i<RAIN_N;i++){
+      arr[i*3+1]-=52*dt;
+      arr[i*3]+=7*dt;
+      if(arr[i*3+1]<0){ arr[i*3+1]=46; arr[i*3]=(Math.random()-.5)*115; arr[i*3+2]=(Math.random()-.5)*115; }
+    }
+    rainGeo.attributes.position.needsUpdate=true;
+  }
+  scene.fog.density=.00085+rainAmt*.00075+nightF*.00025;
+  roadMat.roughness=.85-rainAmt*.5;
+  roadMat.envMapIntensity=.8+rainAmt*.9;
+  updateTrafficLights(t);
+  // پرنده‌ها
+  const dummyM=new THREE.Matrix4(),dummyQ=new THREE.Quaternion(),
+        dummyE=new THREE.Euler(),dummyS=new THREE.Vector3(1,1,1),dummyP=new THREE.Vector3();
+  birds.forEach((b,i)=>{
+    b.a+=b.sp*dt;
+    const x=b.cx+Math.cos(b.a)*b.r, z=b.cz+Math.sin(b.a)*b.r;
+    const y=b.h+Math.sin(t*1.7+b.ph)*1.6;
+    dummyE.set(Math.PI/2,0,-b.a+(b.sp>0?0:Math.PI));
+    dummyQ.setFromEuler(dummyE);
+    dummyP.set(x,y,z);
+    dummyS.set(1,1,.55+Math.abs(Math.sin(t*9+b.ph))*.7);
+    dummyM.compose(dummyP,dummyQ,dummyS);
+    birdMesh.setMatrixAt(i,dummyM);
+  });
+  birdMesh.instanceMatrix.needsUpdate=true;
+  // حیوان‌ها
+  for(const a of animals){
+    a.tail.rotation.z=Math.sin(t*7+a.ph)*.55;
+    if(a.wait>0){ a.wait-=dt; continue; }
+    const dx=a.tx-a.mesh.position.x,dz=a.tz-a.mesh.position.z,d=Math.hypot(dx,dz);
+    if(d<1.2){
+      a.wait=rr(.5,3.5);
+      a.tx=a.homeX+rr(-16,16); a.tz=a.homeZ+rr(-16,16);
+      continue;
+    }
+    const want=Math.atan2(dx,dz);
+    let dh=want-a.heading;
+    while(dh>Math.PI)dh-=Math.PI*2;
+    while(dh<-Math.PI)dh+=Math.PI*2;
+    a.heading+=THREE.MathUtils.clamp(dh,-3*dt,3*dt);
+    a.mesh.position.x+=Math.sin(a.heading)*a.speed*dt;
+    a.mesh.position.z+=Math.cos(a.heading)*a.speed*dt;
+    a.mesh.position.y=Math.abs(Math.sin(t*9+a.ph))*.06;
+    a.mesh.rotation.y=a.heading;
+    collide(a.mesh.position,.45);
+  }
+  spray.scale.set(1+Math.sin(t*3.2)*.12,1+Math.sin(t*4.1)*.16,1+Math.cos(t*3.2)*.12);
+}
+window.ARSIN_RENDERER=renderer;
+window.ARSIN_LIVING={get hour(){return gameHour;},get weather(){return weather;},
+  trafficLights:trafficHeads.length,animals:animals.length,birds:BIRD_N};
+
 function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
@@ -3082,7 +4183,9 @@ function animate(){
   ring.rotation.z+=dt*1.4; ring.position.y=.5+Math.sin(t*2.4)*.18;
   beam.material.opacity=.13+Math.sin(t*3)*.05;
 
+  const cullFocus=driving?driving.mesh.position:player.position;
   for(const p of peds){
+    p.mesh.visible=p.mesh.position.distanceTo(cullFocus)<190;
     p.cool=Math.max(0,p.cool-dt);
     if(p.fall>0){
       p.fall-=dt;
@@ -3115,6 +4218,7 @@ function animate(){
     animateWalk(p.mesh,t+p.phase,p.dodge>0?1.9:1);
   }
   for(const c of cars){
+    c.mesh.visible=c===driving||c.mesh.position.distanceTo(cullFocus)<215;
     c.cool=Math.max(0,(c.cool||0)-dt);
     if(!c.traffic || c===driving) continue;
     // ترمز برای ماشین/عابر جلو
@@ -3123,12 +4227,31 @@ function animate(){
     for(const o of cars){ if(o!==c && Math.hypot(o.mesh.position.x-aheadX,o.mesh.position.z-aheadZ)<5) want=0; }
     if(driving && Math.hypot(driving.mesh.position.x-aheadX,driving.mesh.position.z-aheadZ)<5) want=0;
     for(const p of peds){ if(p.fall<=0 && Math.hypot(p.mesh.position.x-aheadX,p.mesh.position.z-aheadZ)<3.4) want=Math.min(want,2); }
+    if(!c.diag){ // چراغ قرمز تقاطع جلو
+      const ph=trafficPhase(t);
+      const axis=c.vertical?'V':'H';
+      if(ph[axis]!=='green'){
+        for(const cr of (c.vertical?ROADS_H:ROADS_V)){
+          const ahead=(cr.p-c.t)*c.dir;
+          if(ahead>7&&ahead<16) want=0;
+        }
+      }
+    }
     c.speed+=THREE.MathUtils.clamp(want-c.speed,-14*dt,6*dt);
     c.t+=c.dir*c.speed*dt;
-    if(c.t>HALF-12||c.t<-HALF+12) c.dir*=-1;
-    const lane=c.road+(c.dir>0?-3.8:3.8);
-    if(c.vertical){ c.mesh.position.set(lane,0,c.t); c.heading=c.dir>0?0:Math.PI; }
-    else { c.mesh.position.set(c.t,0,lane); c.heading=c.dir>0?Math.PI/2:-Math.PI/2; }
+    if(c.diag){
+      if(c.t>c.len-8||c.t<8) c.dir*=-1;
+      const laneOff=c.dir>0?-3.6:3.6;
+      c.mesh.position.set(
+        c.diag.x1+c.ux*c.t-c.uz*laneOff,0,
+        c.diag.z1+c.uz*c.t+c.ux*laneOff);
+      c.heading=Math.atan2(c.ux*c.dir,c.uz*c.dir);
+    } else {
+      if(c.t>HALF-12||c.t<-HALF+12) c.dir*=-1;
+      const lane=c.road+(c.dir>0?-3.8:3.8);
+      if(c.vertical){ c.mesh.position.set(lane,0,c.t); c.heading=c.dir>0?0:Math.PI; }
+      else { c.mesh.position.set(c.t,0,lane); c.heading=c.dir>0?Math.PI/2:-Math.PI/2; }
+    }
     c.mesh.rotation.y=c.heading;
     for(const w of c.mesh.userData.wheels) w.rotation.x+=c.speed*dt/.37;
     for(const p of peds){
@@ -3140,6 +4263,7 @@ function animate(){
   nearPerson=null;
   for(const npc of npcs){
     const d=npc.mesh.position.distanceTo(player.position);
+    npc.mesh.visible=d<190;
     npc.mesh.position.y=Math.abs(Math.sin(t*2+npc.phase))*.03;
     if(d<7 && !driving){
       const want=Math.atan2(player.position.x-npc.mesh.position.x,player.position.z-npc.mesh.position.z);
@@ -3151,8 +4275,40 @@ function animate(){
     if(pd.fall<=0 && pd.mesh.position.distanceTo(player.position)<3.2){ nearPerson=pd; break; }
   }
   const talkBtn=document.getElementById('talkBtn');
-  talkBtn.style.display=(nearPerson&&started)?'flex':'none';
+  contextAction=null;
+  if(started && !driving && currentZone){
+    const shopActions={
+      'کبابی':['🍲','کباب بخور',120000,()=>{ playerHp=Math.min(100,playerHp+55); renderHp(); }],
+      'میوه‌فروشی':['🍎','میوه بخر',80000,()=>{ playerHp=Math.min(100,playerHp+30); renderHp(); }],
+      'نانوایی':['🍞','نان بخر',30000,()=>{ playerHp=Math.min(100,playerHp+20); renderHp(); }],
+      'داروخانه':['💊','دارو بخر',90000,()=>{ playerHp=100; renderHp(); }],
+      'چایخانه':['☕','چای بخور',40000,()=>{ addHearts(3); }],
+      'کلاب':['🎵','برقص',0,()=>{ addScore(20,'🎵 رقصیدی! +۲۰ امتیاز'); }],
+    };
+    for(const key in shopActions) if(currentZone.includes(key)){
+      const [icon,label,cost,fn]=shopActions[key];
+      contextAction={label:icon+'<small>'+label+'</small>',run(){
+        if(money<cost){ toast('پولت کمه! مرحله برو پول دربیار 💵'); beep(220,.2,'square',.08); return; }
+        if(cost) addMoney(-cost);
+        fn(); beep(990,.14);
+        toast(icon+' '+label+' انجام شد'+(cost?' • -'+faMoney(cost):''));
+      }};
+      break;
+    }
+  }
+  if(started && driving && driving.damage>0 &&
+     Math.hypot(driving.mesh.position.x-HOME.x,driving.mesh.position.z-HOME.z)<16 &&
+     Math.abs(speed)<2){
+    contextAction={label:'🔧<small>تعمیر ماشین</small>',run(){
+      const cost=driving.damage*60000;
+      if(money<cost){ toast('تعمیر '+faMoney(cost)+' می‌خواد، پولت کمه 💵'); return; }
+      addMoney(-cost); driving.damage=0; driving.mesh.rotation.z=0;
+      toast('🔧 ماشین تعمیر شد! -'+faMoney(cost)); beep(880,.18);
+    }};
+  }
+  talkBtn.style.display=((nearPerson||contextAction)&&started)?'flex':'none';
   if(nearPerson) talkBtn.innerHTML='💬<small>'+nearPerson.name+'</small>';
+  else if(contextAction) talkBtn.innerHTML=contextAction.label;
   if(started) updateTaxi(dt);
   const focus=taxiState==='riding'?taxiMesh.position:(driving?driving.mesh.position:player.position);
   if(started){
@@ -3162,12 +4318,18 @@ function animate(){
     if(taxiState==='riding'||taxiState==='boarding'){
       speed=taxi.speed; heading=taxi.heading;
     } else if(driving){
-      const maxF=input.nitro?46:31;
+      const maxF=(input.nitro?46:31)*(driving.damage>=4?.62:driving.damage>=2?.82:1);
       if(input.gas) speed+=(input.nitro?26:17)*dt;
       else if(input.brake) speed-=(speed>1?30:11)*dt;
       else speed-=speed*.55*dt;
       speed=THREE.MathUtils.clamp(speed,-11,maxF);
-      if(Math.abs(speed)>.4) heading+=steer*dt*1.55*Math.sign(speed)*Math.min(1,Math.abs(speed)/9);
+      const drifting=input.brake&&Math.abs(steer)>.55&&Math.abs(speed)>13;
+      if(Math.abs(speed)>.4) heading+=steer*dt*(drifting?2.35:1.55)*Math.sign(speed)*Math.min(1,Math.abs(speed)/9);
+      if(drifting){
+        speed-=speed*.32*dt; shake=Math.max(shake,.14);
+        driftScoreT-=dt;
+        if(driftScoreT<=0){ driftScoreT=.8; addScore(15,'🏎️ دریفت! +۱۵ امتیاز'); beep(1250,.09,'sawtooth',.035); }
+      }
       driving.heading=heading;
       driving.mesh.position.x+=Math.sin(heading)*speed*dt;
       driving.mesh.position.z+=Math.cos(heading)*speed*dt;
@@ -3228,14 +4390,7 @@ function animate(){
       speed=mv*6.4*run;
     }
     updatePoliceFightTalk(dt,t);
-    if(Math.hypot(focus.x-target.position.x,focus.z-target.position.z)<4.6){
-      missionsDone++; const gain=driving?150:100; score+=gain;
-      document.getElementById('score').textContent=score;
-      document.getElementById('done').textContent=missionsDone;
-      toast('آفرین! +'+gain+' امتیاز 🎉');
-      beep(880,.14); setTimeout(()=>beep(1175,.2),130);
-      newMission();
-    }
+    updateMission(dt,focus);
   }
 
   // درهای بازشونده و نور داخل ساختمان‌ها
@@ -3244,6 +4399,8 @@ function animate(){
     d.angle=THREE.MathUtils.lerp(d.angle,near?-1.85:0,1-Math.pow(.002,dt));
     d.pivot.rotation.y=d.angle;
   }
+  for(const inn of enterableInners)
+    inn.g.visible=Math.hypot(focus.x-inn.x,focus.z-inn.z)<75;
   for(const il of interiorLights)
     il.light.intensity=Math.hypot(focus.x-il.x,focus.z-il.z)<42?55:0;
   const zone=!driving?enterableZones.find(z=>
@@ -3253,7 +4410,9 @@ function animate(){
   const inside=!!zone;
   if(started && zone && currentZone!==zone.name){ currentZone=zone.name; toast('وارد '+zone.name+' شدی 🏠'); beep(740,.12); }
   if(started && !zone && currentZone){ currentZone=null; toast('از ساختمان اومدی بیرون 🚶'); }
-  const dist=(driving||taxiState==='riding')?13.5:(inside?4.4:9.5), height=(driving||taxiState==='riding')?5.6:(inside?3.1:4.6);
+  const camBase=(driving||taxiState==='riding')?[13.5,5.6]:(inside?[4.4,3.1]:[9.5,4.6]);
+  const dist=camMode===1?camBase[0]*1.75:camMode===2?2.2:camBase[0];
+  const height=camMode===1?camBase[1]*1.8:camMode===2?2.1:camBase[1];
   const desired=new THREE.Vector3(
     focus.x-Math.sin(heading)*dist, height, focus.z-Math.cos(heading)*dist);
   camPos.lerp(desired,1-Math.pow(.0018,dt));
@@ -3265,7 +4424,14 @@ function animate(){
   }
   camLook.lerp(new THREE.Vector3(focus.x,1.7,focus.z),1-Math.pow(.0005,dt));
   camera.lookAt(camLook);
-  sun.position.set(focus.x+180,260,focus.z+120);
+  sun.position.set(focus.x+sunDirVec.x*330,Math.max(46,sunDirVec.y*330),focus.z+sunDirVec.z*330);
+  updateLiving(dt,t,focus);
+  if(driving&&driving.damage>=2){
+    smokeSprite.position.set(driving.mesh.position.x,1.35,driving.mesh.position.z);
+    smokeSprite.material.opacity=Math.min(.62,.2+driving.damage*.09+Math.sin(t*7)*.07);
+    const ss=2.2+driving.damage*.35+Math.sin(t*5)*.3;
+    smokeSprite.scale.set(ss,ss*.82,1);
+  } else smokeSprite.material.opacity=0;
   sun.target.position.copy(focus);
 
   document.getElementById('kmh').textContent=Math.round(Math.abs(speed)*3.6);
@@ -3285,7 +4451,7 @@ function animate(){
     adaptTimer=0;
     if(frameEMA>.024 && qualityStep<2){
       qualityStep++;
-      const pr=[Math.min(devicePixelRatio,IS_MOBILE?1.6:2),1.3,1.05][qualityStep];
+      const pr=[Math.min(devicePixelRatio,IS_MOBILE?1.45:2),1.2,1][qualityStep];
       renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
       composer.setSize(innerWidth,innerHeight);
       if(qualityStep===2) bloom.enabled=false;
