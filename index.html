@@ -28,7 +28,7 @@
   .cluster{position:absolute;display:flex;gap:8px;align-items:flex-end}
   .steer{left:calc(10px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))}
   .pedals{right:calc(10px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
-  .actions{right:calc(10px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));gap:6px}
+  .actions{right:calc(10px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));gap:6px;flex-wrap:wrap;justify-content:flex-end;width:274px}
   .actions .btn{width:50px;height:50px;font-size:19px}
   .actions .btn small{font-size:8px}
   .btn{pointer-events:auto;width:58px;height:58px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.35);
@@ -76,6 +76,8 @@
   #callBtn{background:#1f9d55;color:#fff}
   #talkBtn{display:none;background:rgba(31,157,85,.75)}
   #taxiBtn{background:rgba(180,140,0,.75)}
+  #camBtn{background:rgba(70,40,140,.7)}
+  #seasonBtn{background:rgba(20,110,140,.7)}
   #taxiPanel{position:fixed;z-index:45;inset:auto 12px calc(104px + env(safe-area-inset-bottom)) 12px;max-width:460px;margin:auto;
     background:rgba(10,16,32,.95);border:1px solid rgba(255,209,102,.45);border-radius:20px;padding:12px;display:none;flex-direction:column;gap:9px;
     box-shadow:0 18px 50px rgba(0,0,0,.55)}
@@ -110,7 +112,7 @@
     .btn{width:56px;height:56px;font-size:21px}
     .btn.big{width:68px;height:68px;font-size:25px}
     .actions{bottom:calc(94px + env(safe-area-inset-bottom))}
-    .actions{gap:4px} .actions .btn{width:42px;height:42px;font-size:16px} .actions .btn small{font-size:7px}
+    .actions{gap:4px;width:226px} .actions .btn{width:42px;height:42px;font-size:16px} .actions .btn small{font-size:7px}
     #speed{bottom:calc(158px + env(safe-area-inset-bottom));left:10px;padding:5px 8px;font-size:11px}
     #speed b{font-size:21px}
     #toast{white-space:normal;width:92vw;font-size:15px}
@@ -130,7 +132,7 @@
     .btn.big{width:62px;height:62px;font-size:23px}
     .steer,.pedals{bottom:calc(10px + env(safe-area-inset-bottom))}
     .actions{bottom:calc(84px + env(safe-area-inset-bottom))}
-    .actions{gap:4px} .actions .btn{width:40px;height:40px;font-size:15px} .actions .btn small{font-size:7px}
+    .actions{gap:4px;width:216px} .actions .btn{width:40px;height:40px;font-size:15px} .actions .btn small{font-size:7px}
     #speed{bottom:calc(140px + env(safe-area-inset-bottom));left:10px;padding:4px 7px;font-size:11px}
     #speed b{font-size:19px}
     #social{bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -148,7 +150,7 @@
 
 <div class="hud" id="topbar">
   <div class="panel" id="title">ARSIN GTA<small>جهان‌باز ارومیه 🇮🇷 ساخته آرسین اکبری</small></div>
-  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️<br>پول <b id="money">۰ تومان</b> 💵<br>ساعت <b id="clock">۱۰:۰۰</b> 🕐</div>
+  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️<br>پول <b id="money">۰ تومان</b> 💵<br>ساعت <b id="clock">۱۰:۰۰</b> 🕐<br>فصل <b id="season">زمستان ❄️</b> <span id="temp"></span></div>
 </div>
 <div class="hud" id="wanted">★★★★★</div>
 <div class="hud panel" id="mission">🎯 <b>مأموریت:</b> <span id="missionText">به حلقه سبز برس!</span></div>
@@ -162,6 +164,8 @@
     <button class="btn" id="btnRight">▶<small>راست</small></button>
   </div>
   <div class="cluster actions">
+    <button class="btn" id="camBtn">👁️<small>دید چشم</small></button>
+    <button class="btn" id="seasonBtn">🌦️<small>فصل</small></button>
     <button class="btn" id="fightBtn">👊<small>دعوا</small></button>
     <button class="btn" id="voiceBtn">🔊<small>صدا</small></button>
     <button class="btn" id="taxiBtn">🚕<small>تاکسی</small></button>
@@ -211,7 +215,7 @@
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
-  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • X تاکسی<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
+  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
 </div>
 
 <script type="module">
@@ -2054,6 +2058,7 @@ const trunkMat=new THREE.MeshStandardMaterial({color:0x5d4230,roughness:1});
 const leafMats=[0x3e7a34,0x4c8a3a,0x356b2e,0x5d9a44].map(c=>
   new THREE.MeshStandardMaterial({color:c,roughness:1,flatShading:true}));
 const treeList=[];
+let leafMesh=null; const leafBaseCols=[];
 function tree(x,z,s=1){
   const blobs=[];
   for(let i=0;i<4;i++) blobs.push({dx:rr(-.9,.9)*s,y:(3.1+i*.75)*s,dz:rr(-.9,.9)*s,
@@ -2081,10 +2086,12 @@ function buildTrees(){
         new THREE.Vector3(b.r,b.r*1.12,b.r));
       leaves.setMatrixAt(bi,m4);
       leaves.setColorAt(bi,new THREE.Color(b.col));
+      leafBaseCols.push(b.col);
       bi++;
     }
   });
   trunks.castShadow=true; leaves.castShadow=true;
+  leafMesh=leaves;
   for(const m of [trunks,leaves,shadows]){ m.frustumCulled=false; scene.add(m); }
 }
 for(const rv of ROADS_V) for(let t=-HALF+18;t<HALF-10;t+=24){
@@ -3918,10 +3925,12 @@ const smokeSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transp
   opacity:0,color:0x555555,depthWrite:false}));
 smokeSprite.scale.set(2.6,2.2,1); scene.add(smokeSprite);
 function cycleCamera(){
-  camMode=(camMode+1)%3;
-  toast(['📷 دوربین نزدیک','📷 دوربین دور','📷 دوربین راننده'][camMode]);
+  camMode=(camMode+1)%4;
+  toast(['📷 دوربین نزدیک','📷 دوربین دور','📷 دوربین راننده','👁️ دید چشم — از چشم خودت ببین!'][camMode]);
+  beep(660,.08);
 }
 document.getElementById('minimapWrap').addEventListener('click',cycleCamera);
+document.getElementById('camBtn').addEventListener('click',cycleCamera);
 addEventListener('keydown',e=>{ if(e.code==='KeyC'&&!e.repeat) cycleCamera(); });
 document.getElementById('playBtn').addEventListener('click',()=>{
   document.getElementById('start').style.display='none';
@@ -4122,7 +4131,79 @@ rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
 const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xbcd8ff,size:.16,
   transparent:true,opacity:0,depthWrite:false}));
 rain.frustumCulled=false; rain.visible=false; scene.add(rain);
-let weather='clear', weatherT=rr(120,220), rainAmt=0;
+let weather='clear', weatherT=rr(50,100), rainAmt=0;
+/* ============ فصل‌ها: بهار، تابستان، پاییز، زمستان ============ */
+const SEASONS=[
+  {name:'بهار',icon:'🌸',temp:16,sun:1,exp:0,fog:.00045,ground:0xeaffea,
+   leaves:[0x58b368,0x7ac74f,0x3e9a4c,0x9bd16a],blossom:0xf4a9c8},
+  {name:'تابستان',icon:'☀️',temp:34,sun:1.16,exp:.08,fog:.00034,ground:0xf5e9b0,
+   leaves:[0x2f7a33,0x3e8a3a,0x27632c,0x4c9a44]},
+  {name:'پاییز',icon:'🍂',temp:12,sun:.9,exp:-.02,fog:.00062,ground:0xe0aa6e,
+   leaves:[0xd97706,0xb45309,0xdc2626,0xeab308,0xc2611c]},
+  {name:'زمستان',icon:'❄️',temp:-2,sun:.74,exp:-.04,fog:.00072,ground:0xdfeaf5,
+   leaves:[0x9fb4a8,0xc7d8dc,0x8aa39a,0xe6f0f2]}];
+function realSeason(){ const m=new Date().getMonth();
+  return m>=2&&m<=4?0:m>=5&&m<=7?1:m>=8&&m<=10?2:3; }
+let seasonIdx=realSeason(), seasonAuto=true, seasonT=240;
+try{ const saved=localStorage.getItem('arsinSeason');
+  if(saved!==null&&saved!=='auto'){ seasonIdx=+saved; seasonAuto=false; } }catch(e){}
+// برف زمستان
+const SNOW_N=IS_MOBILE?700:1100;
+const snowGeo=new THREE.BufferGeometry();
+const snowPos=new Float32Array(SNOW_N*3);
+for(let i=0;i<SNOW_N;i++){ snowPos[i*3]=(Math.random()-.5)*115;
+  snowPos[i*3+1]=Math.random()*44; snowPos[i*3+2]=(Math.random()-.5)*115; }
+snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.3,
+  transparent:true,opacity:0,depthWrite:false}));
+snow.frustumCulled=false; snow.visible=false; scene.add(snow);
+// برگ پاییز و شکوفه بهار
+const LEAF_N=IS_MOBILE?240:380;
+const leafGeo=new THREE.BufferGeometry();
+const leafPos=new Float32Array(LEAF_N*3);
+for(let i=0;i<LEAF_N;i++){ leafPos[i*3]=(Math.random()-.5)*95;
+  leafPos[i*3+1]=Math.random()*26; leafPos[i*3+2]=(Math.random()-.5)*95; }
+leafGeo.setAttribute('position',new THREE.BufferAttribute(leafPos,3));
+const fallingLeaves=new THREE.Points(leafGeo,new THREE.PointsMaterial({color:0xe07b2a,size:.26,
+  transparent:true,opacity:0,depthWrite:false}));
+fallingLeaves.frustumCulled=false; fallingLeaves.visible=false; scene.add(fallingLeaves);
+function applySeason(announce){
+  const S=SEASONS[seasonIdx];
+  if(leafMesh){ const c=new THREE.Color();
+    for(let i=0;i<leafBaseCols.length;i++){
+      const col=(S.blossom&&i%6===0)?S.blossom:S.leaves[(i*7+((i/6)|0))%S.leaves.length];
+      leafMesh.setColorAt(i,c.setHex(col)); }
+    if(leafMesh.instanceColor) leafMesh.instanceColor.needsUpdate=true; }
+  ground.material.color.setHex(S.ground);
+  fallingLeaves.material.color.setHex(seasonIdx===0?0xf7b8d0:0xe07b2a);
+  fallingLeaves.material.size=seasonIdx===0?.2:.27;
+  if(seasonIdx===3&&weather==='rain') weather='snow';
+  if(seasonIdx!==3&&weather==='snow') weather='rain';
+  const el=document.getElementById('season');
+  if(el) el.textContent=S.name+' '+S.icon+(seasonAuto?' (خودکار)':'');
+  if(announce&&started) toast(S.icon+' فصل '+S.name+' شد!'+
+    (seasonIdx===3?' برف میاد ❄️':seasonIdx===1?' هوا گرمه ☀️':
+     seasonIdx===2?' برگ‌ها می‌ریزن 🍂':' شکوفه‌ها اومدن 🌸'));
+}
+function cycleSeasonMode(){
+  // خودکار ← بهار ← تابستان ← پاییز ← زمستان ← خودکار
+  if(seasonAuto){ seasonAuto=false; seasonIdx=0; }
+  else if(seasonIdx<3) seasonIdx++;
+  else { seasonAuto=true; seasonIdx=realSeason(); seasonT=240; }
+  try{ localStorage.setItem('arsinSeason',seasonAuto?'auto':String(seasonIdx)); }catch(e){}
+  weatherT=Math.min(weatherT,rr(18,40));
+  applySeason(false);
+  toast(seasonAuto?'🌦️ فصل خودکار شد':'🌦️ فصل: '+SEASONS[seasonIdx].name+' '+SEASONS[seasonIdx].icon);
+  beep(740,.09);
+}
+document.getElementById('seasonBtn').addEventListener('click',cycleSeasonMode);
+addEventListener('keydown',e=>{ if(e.code==='KeyB'&&!e.repeat) cycleSeasonMode(); });
+if(seasonIdx===3){ weather='snow'; rainAmt=.55; weatherT=rr(70,120); }
+applySeason(false);
+window.ARSIN_SEASON={get idx(){return seasonIdx;},get auto(){return seasonAuto;},
+  get name(){return SEASONS[seasonIdx].name;},
+  set(i){ seasonAuto=false; seasonIdx=i; applySeason(false); },
+  cycle:cycleSeasonMode};
 // چراغ‌های راهنمایی تقاطع‌های اصلی
 const trafficHeads=[];
 {
@@ -4227,10 +4308,10 @@ function updateLiving(dt,t,focus){
   lerpCol(skyUniforms.uHorizon.value,0xeef5fa,0xffb37a,0x16233f,dayF,duskF);
   lerpCol(skyUniforms.uSunCol.value,0xfff2cc,0xff8c42,0x223355,dayF,duskF);
   lerpCol(scene.fog.color,0xd7e7f2,0xf2c49b,0x101c33,dayF,duskF);
-  sun.intensity=.22+3.4*dayF;
+  sun.intensity=(.22+3.4*dayF)*SEASONS[seasonIdx].sun;
   sun.color.setHex(dayF>.55?0xffe9c4:0xffb37a);
   hemi.intensity=.3+.68*dayF;
-  renderer.toneMappingExposure=1.04+.18*dayF;
+  renderer.toneMappingExposure=1.04+.18*dayF+SEASONS[seasonIdx].exp;
   lampHead.emissiveIntensity=.65+2.1*nightF;
   bloom.strength=.26+.3*nightF;
   stars.material.opacity=nightF*.95;
@@ -4244,17 +4325,31 @@ function updateLiving(dt,t,focus){
     const hh=Math.floor(gameHour),mm=minute%60;
     const el=document.getElementById('clock');
     if(el) el.textContent=faNum(String(hh).padStart(2,'0'))+':'+faNum(String(mm).padStart(2,'0'));
+    const te=document.getElementById('temp');
+    if(te){ const tp=Math.round(SEASONS[seasonIdx].temp+dayF*6-3);
+      te.textContent=faNum(tp)+'°'; }
   }
-  // هوا
+  // هوا و تغییر خودکار فصل
   if(started){
+    if(seasonAuto){ seasonT-=dt;
+      if(seasonT<=0){ seasonIdx=(seasonIdx+1)%4; seasonT=240;
+        weatherT=Math.min(weatherT,rr(15,35)); applySeason(true); } }
     weatherT-=dt;
     if(weatherT<=0){
-      if(weather==='clear'){ weather='rain'; weatherT=rr(45,85); toast('🌧️ باران گرفت! جاده‌ها خیس شدن'); }
-      else { weather='clear'; weatherT=rr(150,260); toast('☀️ باران قطع شد'); }
+      if(weather!=='clear'){ weather='clear';
+        weatherT=seasonIdx===1?rr(200,340):rr(110,220);
+        toast(seasonIdx===3?'❄️ برف قطع شد':'☀️ باران قطع شد'); }
+      else if(seasonIdx===3){ weather='snow'; weatherT=rr(60,115);
+        toast('❄️ برف گرفت! ارومیه سفید شد'); }
+      else if(Math.random()<(seasonIdx===1?.25:seasonIdx===2?.85:.8)){
+        weather='rain'; weatherT=rr(45,90);
+        toast('🌧️ باران گرفت! جاده‌ها خیس شدن'); }
+      else { weatherT=rr(60,120);
+        if(seasonIdx===1) toast('☀️ هوای تابستان گرمه!'); }
     }
   }
-  rainAmt=THREE.MathUtils.clamp(rainAmt+(weather==='rain'?dt*.5:-dt*.35),0,1);
-  rain.visible=rainAmt>.02;
+  rainAmt=THREE.MathUtils.clamp(rainAmt+(weather!=='clear'?dt*.5:-dt*.35),0,1);
+  rain.visible=weather==='rain'&&rainAmt>.02;
   if(rain.visible){
     rain.material.opacity=rainAmt*.75;
     rain.position.set(focus.x,0,focus.z);
@@ -4266,7 +4361,32 @@ function updateLiving(dt,t,focus){
     }
     rainGeo.attributes.position.needsUpdate=true;
   }
-  scene.fog.density=.00048+rainAmt*.0006+nightF*.0002;
+  snow.visible=weather==='snow'&&rainAmt>.02;
+  if(snow.visible){
+    snow.material.opacity=rainAmt*.95;
+    snow.position.set(focus.x,0,focus.z);
+    const arr=snowGeo.attributes.position.array;
+    for(let i=0;i<SNOW_N;i++){
+      arr[i*3+1]-=3.4*dt;
+      arr[i*3]+=Math.sin(t*1.4+i*1.7)*2.1*dt+1.1*dt;
+      if(arr[i*3+1]<0){ arr[i*3+1]=44; arr[i*3]=(Math.random()-.5)*115; arr[i*3+2]=(Math.random()-.5)*115; }
+    }
+    snowGeo.attributes.position.needsUpdate=true;
+  }
+  fallingLeaves.visible=seasonIdx===0||seasonIdx===2;
+  if(fallingLeaves.visible){
+    fallingLeaves.material.opacity=seasonIdx===2?.9:.65;
+    fallingLeaves.position.set(focus.x,0,focus.z);
+    const arr=leafGeo.attributes.position.array;
+    for(let i=0;i<LEAF_N;i++){
+      arr[i*3+1]-=1.7*dt;
+      arr[i*3]+=Math.sin(t*2+i*2.3)*2.6*dt+1.6*dt;
+      arr[i*3+2]+=Math.cos(t*1.6+i)*1.4*dt;
+      if(arr[i*3+1]<0){ arr[i*3+1]=rr(14,26); arr[i*3]=(Math.random()-.5)*95; arr[i*3+2]=(Math.random()-.5)*95; }
+    }
+    leafGeo.attributes.position.needsUpdate=true;
+  }
+  scene.fog.density=SEASONS[seasonIdx].fog+rainAmt*.0006+nightF*.0002;
   roadMat.roughness=.85-rainAmt*.5;
   roadMat.envMapIntensity=.8+rainAmt*.9;
   updateTrafficLights(t);
@@ -4309,7 +4429,7 @@ function updateLiving(dt,t,focus){
   spray.scale.set(1+Math.sin(t*3.2)*.12,1+Math.sin(t*4.1)*.16,1+Math.cos(t*3.2)*.12);
 }
 window.ARSIN_RENDERER=renderer;
-window.ARSIN_LIVING={get hour(){return gameHour;},get weather(){return weather;},
+window.ARSIN_LIVING={get hour(){return gameHour;},get weather(){return weather;},get season(){return SEASONS[seasonIdx].name;},get seasonAuto(){return seasonAuto;},get camMode(){return camMode;},
   trafficLights:trafficHeads.length,animals:animals.length,birds:BIRD_N};
 
 function animate(){
@@ -4552,20 +4672,38 @@ function animate(){
   const inside=!!zone;
   if(started && zone && currentZone!==zone.name){ currentZone=zone.name; toast('وارد '+zone.name+' شدی 🏠'); beep(740,.12); }
   if(started && !zone && currentZone){ currentZone=null; toast('از ساختمان اومدی بیرون 🚶'); }
-  const camBase=(driving||taxiState==='riding')?[13.5,5.6]:(inside?[4.4,3.1]:[9.5,4.6]);
-  const dist=camMode===1?camBase[0]*1.75:camMode===2?2.2:camBase[0];
-  const height=camMode===1?camBase[1]*1.8:camMode===2?2.1:camBase[1];
-  const desired=new THREE.Vector3(
-    focus.x-Math.sin(heading)*dist, height, focus.z-Math.cos(heading)*dist);
-  camPos.lerp(desired,1-Math.pow(.0018,dt));
-  camera.position.copy(camPos);
-  if(shake>0){
-    shake=Math.max(0,shake-dt*1.7);
-    camera.position.x+=(Math.random()-.5)*shake*1.1;
-    camera.position.y+=(Math.random()-.5)*shake*.8;
+  player.visible=camMode!==3&&!driving&&taxiState!=='riding';
+  if(camMode===3){
+    // 👁️ دید چشم: دوربین دقیقاً جای چشم بازیکن/راننده است
+    const inCar=driving||taxiState==='riding';
+    const bob=inCar?0:Math.abs(Math.sin(walkPhase*2.7))*.07*(Math.abs(speed)>.5?1:0);
+    const eyeY=(inCar?1.38:1.62)+bob;
+    const fx=Math.sin(heading),fz=Math.cos(heading);
+    camera.position.set(focus.x+fx*.14,eyeY,focus.z+fz*.14);
+    if(shake>0){
+      shake=Math.max(0,shake-dt*1.7);
+      camera.position.x+=(Math.random()-.5)*shake*.5;
+      camera.position.y+=(Math.random()-.5)*shake*.4;
+    }
+    camPos.copy(camera.position);
+    camLook.set(focus.x+fx*20,eyeY-.55,focus.z+fz*20);
+    camera.lookAt(camLook);
+  } else {
+    const camBase=(driving||taxiState==='riding')?[13.5,5.6]:(inside?[4.4,3.1]:[9.5,4.6]);
+    const dist=camMode===1?camBase[0]*1.75:camMode===2?2.2:camBase[0];
+    const height=camMode===1?camBase[1]*1.8:camMode===2?2.1:camBase[1];
+    const desired=new THREE.Vector3(
+      focus.x-Math.sin(heading)*dist, height, focus.z-Math.cos(heading)*dist);
+    camPos.lerp(desired,1-Math.pow(.0018,dt));
+    camera.position.copy(camPos);
+    if(shake>0){
+      shake=Math.max(0,shake-dt*1.7);
+      camera.position.x+=(Math.random()-.5)*shake*1.1;
+      camera.position.y+=(Math.random()-.5)*shake*.8;
+    }
+    camLook.lerp(new THREE.Vector3(focus.x,1.7,focus.z),1-Math.pow(.0005,dt));
+    camera.lookAt(camLook);
   }
-  camLook.lerp(new THREE.Vector3(focus.x,1.7,focus.z),1-Math.pow(.0005,dt));
-  camera.lookAt(camLook);
   sun.position.set(focus.x+sunDirVec.x*330,Math.max(46,sunDirVec.y*330),focus.z+sunDirVec.z*330);
   updateLiving(dt,t,focus);
   if(driving&&driving.damage>=2){
@@ -4585,7 +4723,7 @@ function animate(){
   const spdN=THREE.MathUtils.clamp((Math.abs(speed)-9)/34,0,1);
   motionBlurPass.uniforms.uAmount.value=spdN*.055;
   speedFx.style.opacity=(spdN*.9).toFixed(2);
-  const targetFov=62+spdN*9;
+  const targetFov=(camMode===3?72:62)+spdN*9;
   if(Math.abs(camera.fov-targetFov)>.05){ camera.fov+=(targetFov-camera.fov)*Math.min(1,dt*4); camera.updateProjectionMatrix(); }
   // کیفیت تطبیقی موبایل: اگر فریم کند شد، رزولوشن و بلوم کم می‌شود تا بازی روان بماند
   frameEMA=frameEMA*.95+dt*.05; adaptTimer+=dt;
@@ -4604,7 +4742,7 @@ function animate(){
 window.ARSIN_TEST={NEIGHBORHOODS,ROADS_V,ROADS_H,DIAG_ROADS,CITY,HALF,HOME,SQUARE,PARK,
   taxiRouteTo,taxiStep,snapToRoad,isSeriousCrime,addWanted,
   getWanted:()=>wanted,getCops:()=>cops.map(c=>({mode:c.mode,visible:c.mesh.visible})),
-  getStarted:()=>started,updatePolice:(dt,t)=>updatePoliceFightTalk(dt,t),fabric:()=>window.ARSIN_FABRIC,
+  getStarted:()=>started,getCamMode:()=>camMode,cycleCamera,season:()=>window.ARSIN_SEASON,updatePolice:(dt,t)=>updatePoliceFightTalk(dt,t),fabric:()=>window.ARSIN_FABRIC,
   signBoards:()=>SIGN_BOARDS.length,segments:()=>FABRIC_SEGMENTS};
 animate();
 
