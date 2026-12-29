@@ -198,7 +198,7 @@
 
 <div class="hud" id="topbar">
   <div class="panel" id="title">ARSIN GTA<small>جهان‌باز ارومیه 🇮🇷 ساخته آرسین اکبری</small></div>
-  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️ <b id="hearts">❤️❤️❤️</b><br>پول <b id="money">۰ تومان</b> 💵<br>ساعت <b id="clock">۱۰:۰۰</b> 🕐<br>فصل <b id="season">زمستان ❄️</b> <span id="temp"></span></div>
+  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️ <b id="hearts">❤️❤️❤️</b><br>پول <b id="money">∞ بی‌نهایت تومان</b> 💵<br>ساعت <b id="clock">۱۰:۰۰</b> 🕐<br>فصل <b id="season">زمستان ❄️</b> <span id="temp"></span></div>
 </div>
 <div class="hud" id="wanted">★★★★★</div>
 <div class="hud panel" id="mission">🎯 <b>مأموریت:</b> <span id="missionText">به حلقه سبز برس!</span></div>
@@ -297,7 +297,7 @@
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
   <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه؛ هر محله کوچه‌های خودش را دارد با خانه در دو طرف کوچه و مغازه‌های تابلودار بر خیابان اصلی محله.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
-     ۲۴ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پول دربیار و مثل بازار واقعی خرید کن: موبایل‌فروشی سرداران (آیفون هم هست 📱)، بوتیک و کفش خیام، نمایشگاه ماشین آزادگان و املاک درستکار؛ گوشی و ماشین و خانه و کفش و لباس و استایل بخر و استفاده کن، با دوربین گوشی تو شهر عکس بگیر و شهر را با روز و شب و ترافیک زنده بگرد!</p>
+     ۲۴ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پولت ∞ بی‌نهایت است، هرچه خواستی مثل بازار واقعی خرید کن: موبایل‌فروشی سرداران (آیفون هم هست 📱)، بوتیک و کفش خیام، نمایشگاه ماشین آزادگان و املاک درستکار؛ گوشی و ماشین و خانه و کفش و لباس و استایل بخر و استفاده کن، با دوربین گوشی تو شهر عکس بگیر و شهر را با روز و شب و ترافیک زنده بگرد!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
@@ -4589,9 +4589,10 @@ window.ARSIN_ACTIVITIES={spots:ACTIVITY_SPOTS,
 const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 let score=+(localStorage.getItem('arsinGtaScore')||0);
 let missionsDone=+(localStorage.getItem('arsinGtaMissions')||0);
-let money=+(localStorage.getItem('arsinGtaMoney')||500000);
+let money=Infinity; // 💵 پول بی‌نهایت: خرید و تعمیر هیچ‌وقت موجودی را کم نمی‌کند
 let storyIdx=+(localStorage.getItem('arsinGtaStory')||0);
-const faMoney=n=>faNum(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬')+' تومان';
+const faMoney=n=>!Number.isFinite(n)?'∞ بی‌نهایت تومان':
+  faNum(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬')+' تومان';
 function saveProgress(){
   localStorage.setItem('arsinGtaScore',score);
   localStorage.setItem('arsinGtaMissions',missionsDone);
@@ -4604,7 +4605,7 @@ function renderMoney(){
   const dn=document.getElementById('done'); if(dn) dn.textContent=faNum(missionsDone);
 }
 function addMoney(n,msg){
-  money=Math.max(0,money+n); saveProgress(); renderMoney();
+  money=Infinity; saveProgress(); renderMoney();
   if(msg) toast(msg);
 }
 const HOME={x:-128.7,z:230.4};
