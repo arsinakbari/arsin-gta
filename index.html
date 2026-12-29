@@ -93,6 +93,48 @@
   .taxiDest:active{background:rgba(255,209,102,.75);color:#111}
   #taxiStatus{font-size:13px;color:#ffd166;text-align:center;min-height:18px}
   #fightBtn{background:rgba(160,40,40,.65)}
+  #shopPanel{position:fixed;z-index:46;inset:auto 12px calc(104px + env(safe-area-inset-bottom)) 12px;max-width:480px;margin:auto;
+    background:rgba(10,16,32,.96);border:1px solid rgba(255,209,102,.5);border-radius:20px;padding:12px;display:none;flex-direction:column;gap:9px;
+    box-shadow:0 18px 50px rgba(0,0,0,.55);max-height:72dvh}
+  #shopPanel.open{display:flex}
+  #shopHead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px}
+  #shopHead button{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+  #shopMoney{color:#ffd166;font-weight:800;font-size:14px;text-align:center}
+  #shopList{display:flex;flex-direction:column;gap:7px;overflow-y:auto;padding:2px}
+  .shopItem{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+    border-radius:14px;padding:9px 11px;text-align:right}
+  .shopItem .ic{font-size:27px}
+  .shopItem .inf{flex:1;line-height:1.6}
+  .shopItem .inf b{font-size:15px}
+  .shopItem .inf small{display:block;opacity:.85;font-size:12px}
+  .shopItem button{font-family:inherit;font-weight:900;border:0;border-radius:11px;padding:10px 13px;background:#ffb703;color:#111;cursor:pointer;white-space:nowrap}
+  .shopItem button.owned{background:#1f9d55;color:#fff}
+  .shopItem button:disabled{opacity:.45}
+  /* سیستم‌عامل گوشی داخل بازی: آیفون iOS و بقیه اندروید */
+  #phoneStatus{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;padding:2px 6px}
+  #phoneIsland{width:92px;height:20px;background:#000;border-radius:999px;margin:0 auto}
+  #social.ios{border-radius:42px;border:3px solid #222;background:linear-gradient(160deg,rgba(28,28,38,.97),rgba(10,14,28,.97))}
+  #social.android{border-radius:26px;border:3px solid #111;background:linear-gradient(160deg,rgba(13,42,38,.97),rgba(8,16,30,.97))}
+  #phoneApps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .appBtn{border:0;cursor:pointer;font-family:inherit;color:#fff;background:rgba(255,255,255,.1);border-radius:16px;
+    padding:9px 2px 7px;font-size:12px;font-weight:800;line-height:1.5}
+  .appBtn span{display:block;font-size:24px}
+  #social.ios .appBtn{border-radius:19px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+  #social.android .appBtn{border-radius:12px;background:rgba(255,255,255,.08)}
+  #phoneNav{text-align:center;font-size:13px;opacity:.9;letter-spacing:14px}
+  #social.ios #phoneNav{letter-spacing:0}
+  #phoneHomeBar{width:120px;height:5px;border-radius:99px;background:#fff;margin:2px auto 0}
+  #camView{display:none;flex-direction:column;gap:8px}
+  #camView.open{display:flex}
+  #camCanvas{width:100%;height:230px;border-radius:18px;background:#000;object-fit:cover}
+  #camRow{display:flex;gap:8px;align-items:center;justify-content:center}
+  #shutter{width:58px;height:58px;border-radius:50%;border:4px solid #fff;background:#ff4757;cursor:pointer;font-size:20px}
+  .camBtn{font-family:inherit;font-weight:900;border:0;border-radius:11px;padding:10px 12px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+  #gallery{display:none;gap:7px;overflow-x:auto}
+  #gallery.open{display:flex}
+  #gallery img{width:86px;height:64px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.4)}
+  #phoneInfo{display:none;background:rgba(255,255,255,.1);border-radius:14px;padding:10px;line-height:2;font-size:14px}
+  #phoneInfo.open{display:block}
   .groupBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;
     padding:9px 5px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
   .groupBtn:active{background:rgba(255,209,102,.8);color:#111}
@@ -213,8 +255,29 @@
   <div id="taxiList"></div>
   <div id="taxiStatus"></div>
 </div>
-<div id="social">
+<div id="social" class="android">
+  <div id="phoneStatus"><span id="phoneClock">۱۰:۰۰</span><span id="phoneIsland"></span><span id="phoneOsTag">اندروید 📶 🔋</span></div>
   <div id="socialHead"><span id="socialTitle">📱 گوشی آرسین</span><button id="socialClose">✕</button></div>
+  <div id="phoneApps">
+    <button class="appBtn" data-app="msgs"><span>💬</span>پیام‌ها</button>
+    <button class="appBtn" data-app="camera"><span>📷</span>دوربین</button>
+    <button class="appBtn" data-app="gallery"><span>🖼️</span>گالری</button>
+    <button class="appBtn" data-app="bank"><span>🏦</span>بانک</button>
+    <button class="appBtn" data-app="map"><span>🗺️</span>نقشه و تاکسی</button>
+    <button class="appBtn" data-app="shop"><span>🛍️</span>خریدهای من</button>
+    <button class="appBtn" data-app="games"><span>🎮</span>بازی گروهی</button>
+    <button class="appBtn" data-app="settings"><span>⚙️</span>تنظیمات</button>
+  </div>
+  <div id="camView">
+    <canvas id="camCanvas" width="480" height="300"></canvas>
+    <div id="camRow">
+      <button class="camBtn" id="camFlip">🔄 سلفی</button>
+      <button id="shutter" title="عکس بگیر">📸</button>
+      <button class="camBtn" id="camZoom">🔍 زوم</button>
+    </div>
+    <div id="gallery"></div>
+  </div>
+  <div id="phoneInfo"></div>
   <div id="contacts"></div>
   <div id="msgs"></div>
   <div id="quick"></div>
@@ -223,12 +286,18 @@
     <input id="chatInput" placeholder="پیام بنویس...">
     <button id="sendBtn">بفرست</button>
   </div>
+  <div id="phoneNav">◀ ● ■</div>
+</div>
+<div id="shopPanel">
+  <div id="shopHead"><span id="shopTitle">🛍️ مغازه</span><button id="shopClose">✕</button></div>
+  <div id="shopMoney"></div>
+  <div id="shopList"></div>
 </div>
 
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
   <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه؛ هر محله کوچه‌های خودش را دارد با خانه در دو طرف کوچه و مغازه‌های تابلودار بر خیابان اصلی محله.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
-     ۲۱ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پول دربیار، از مغازه‌ها خرید کن و شهر را با روز و شب و ترافیک زنده بگرد!</p>
+     ۲۴ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پول دربیار و مثل بازار واقعی خرید کن: موبایل‌فروشی سرداران (آیفون هم هست 📱)، بوتیک و کفش خیام، نمایشگاه ماشین آزادگان و املاک درستکار؛ گوشی و ماشین و خانه و کفش و لباس و استایل بخر و استفاده کن، با دوربین گوشی تو شهر عکس بگیر و شهر را با روز و شب و ترافیک زنده بگرد!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
@@ -823,6 +892,11 @@ const ENTERABLE_SPOTS=[
   {name:'کلاب رقص آزادگان',type:'club',x:63,z:273.6,face:-1,col:'#6d28d9'},
   {name:'اتاق فرار شهریاری',type:'escape',x:-108,z:-28,face:1,col:'#7c2d12'},
   {name:'گیم‌نت شهریاری سرداران',type:'gamenet',x:16,z:-58,face:1,col:'#1d4ed8'},
+  {name:'موبایل‌فروشی سرداران',type:'phoneshop',x:36,z:-58,face:-1,col:'#0f766e'},
+  {name:'بوتیک لباس خیام',type:'clothes',x:-108,z:6,face:1,col:'#831843'},
+  {name:'کفش‌فروشی خیام',type:'shoes',x:-108,z:-12,face:1,col:'#9a3412'},
+  {name:'نمایشگاه ماشین آزادگان',type:'carshop',x:100,z:298,face:-1,col:'#1e3a8a'},
+  {name:'املاک درستکار',type:'realestate',x:-118.8,z:250,face:-1,col:'#14532d'},
 ];
 const doors=[], interiorLights=[], enterableZones=[], enterableInners=[];
 const escapeClueMats=[], gamenetScreenMats=[];
@@ -1148,6 +1222,109 @@ function furnishInterior(g,type,addCol){
       new THREE.MeshStandardMaterial({map:signTex('🏆 مسابقه واکنش','#831843','#fff',true),
         emissive:0x831843,emissiveIntensity:.65,side:THREE.DoubleSide}));
     poster.position.set(-5.4,2.35,4.95); poster.rotation.y=Math.PI; g.add(poster);
+  }
+  if(type==='phoneshop'||type==='clothes'||type==='shoes'||type==='carshop'||type==='realestate'){
+    const banner=(text,col,fg='#fff')=>{
+      const m=new THREE.Mesh(new THREE.PlaneGeometry(8.6,1.5),
+        new THREE.MeshStandardMaterial({map:signTex(text,col,fg),emissive:0x333333}));
+      m.position.set(-.6,2.95,-5.18); g.add(m); };
+    if(type==='phoneshop'){
+      banner('📱 آیفون و گوشی‌های روز','#0f172a','#7dd3fc');
+      // ویترین شیشه‌ای گوشی‌ها: آیفون جدا و بزرگ‌تر وسط
+      for(let i=0;i<3;i++){
+        const x=-5+i*3.6;
+        box(g,3.0,.95,1.0,darkWoodMat,x,.48,-3.2); addCol(x,-3.2,1.6,.6);
+        box(g,3.0,.08,1.05,houseGlassMat,x,1.0,-3.2);
+        for(let j=0;j<4;j++){
+          const ph=box(g,.42,.72,.07,new THREE.MeshStandardMaterial(
+            {color:[0x111827,0xf5f5f4,0x2563eb,0xe06a9a][j],roughness:.3,metalness:.4}),x-1.05+j*.7,1.42,-3.2);
+          ph.rotation.x=-.18;
+          box(g,.34,.6,.02,new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0284c7,emissiveIntensity:1.1}),
+            x-1.05+j*.7,1.43,-3.15);
+        }
+      }
+      shelfUnit(g,-6.9,.8,Math.PI/2,[0x111827,0xf5f5f4,0x38bdf8,0xf2b134]); addCol(-6.9,.8,.5,2.4);
+      box(g,1.5,2.1,.18,new THREE.MeshStandardMaterial({color:0xf5f5f4,roughness:.4}),5.9,1.35,-4.6);
+      const appleSign=new THREE.Mesh(new THREE.PlaneGeometry(1.35,1.9),
+        new THREE.MeshStandardMaterial({map:signTex('آیفون 🍎','#111827','#fff',true),emissive:0x222222}));
+      appleSign.position.set(5.9,1.4,-4.48); g.add(appleSign);
+    }
+    if(type==='clothes'){
+      banner('👕 بوتیک خیام ـ استایل روز','#831843','#fbcfe8');
+      const cols=[0x2563eb,0xd64545,0x111827,0x16a34a,0xf2b134,0xe06a9a,0xf5f5f4,0x7c3aed];
+      for(let r=0;r<2;r++){
+        const z=-3.4+r*3.4;
+        box(g,9.6,.09,.09,steelMat,-1.4,1.95,z); addCol(-1.4,z,4.9,.4);
+        for(const sx of [-6.1,3.3]) box(g,.1,1.95,.1,steelMat,sx,.98,z);
+        for(let i=0;i<9;i++){
+          const c=cols[(i+r*3)%cols.length];
+          box(g,.72,1.05,.16,new THREE.MeshStandardMaterial({color:c,roughness:.9}),-5.6+i*1.05,1.32,z);
+          box(g,.5,.75,.13,new THREE.MeshStandardMaterial({color:0x2b3a55,roughness:.95}),-5.6+i*1.05,.55,z);
+        }
+      }
+      // مانکن استایل و آینه
+      box(g,.62,1.15,.4,new THREE.MeshStandardMaterial({color:0xf2b134,roughness:.85}),5.6,1.25,-2.6);
+      const mHead=new THREE.Mesh(new THREE.SphereGeometry(.27,18,14),
+        new THREE.MeshStandardMaterial({color:0xe8c39a,roughness:.8}));
+      mHead.position.set(5.6,2.1,-2.6); g.add(mHead); addCol(5.6,-2.6,.45,.35);
+      box(g,1.5,2.4,.1,houseGlassMat,6.7,1.35,.8);
+    }
+    if(type==='shoes'){
+      banner('👟 کفش‌فروشی خیام','#9a3412','#ffedd5');
+      const cols=[0xf5f5f4,0xd64545,0x111827,0xf2b134,0x2563eb,0x16a34a];
+      for(let lvl=0;lvl<3;lvl++){
+        box(g,10.5,.1,.85,whiteMat,-.8,.55+lvl*.72,-4.35);
+        for(let i=0;i<8;i++){
+          const x=-5.4+i*1.32, c=cols[(i+lvl*2)%cols.length];
+          box(g,.78,.3,.36,new THREE.MeshStandardMaterial({color:c,roughness:.75}),x,.78+lvl*.72,-4.3);
+          box(g,.82,.1,.4,whiteMat,x,.62+lvl*.72,-4.3);
+        }
+      }
+      addCol(-.8,-4.35,5.4,.55);
+      box(g,3.6,.45,1.0,woodMat,-2.5,.23,.4); addCol(-2.5,.4,1.9,.6); // نیمکت پرو
+      shelfUnit(g,5.9,-2.6,0,[0xd64545,0xf5f5f4,0x111827,0xf2b134]); addCol(5.9,-2.6,2.4,.5);
+    }
+    if(type==='carshop'){
+      banner('🚗 نمایشگاه ماشین آزادگان','#1e3a8a','#bfdbfe');
+      box(g,15.4,.06,10.4,new THREE.MeshStandardMaterial({color:0x1f2937,roughness:.35,metalness:.25}),0,.08,0);
+      const showCar=(x,z,col,ry)=>{
+        const cg=new THREE.Group(); cg.position.set(x,0,z); cg.rotation.y=ry; g.add(cg);
+        const paint=new THREE.MeshPhysicalMaterial({color:col,roughness:.25,metalness:.35,clearcoat:1});
+        box(cg,1.85,.55,4.4,paint,0,.55,0);
+        box(cg,1.65,.5,2.2,houseGlassMat,0,1.05,-.2);
+        box(cg,1.7,.1,2.0,paint,0,1.33,-.2);
+        for(const [wx,wz] of [[-.85,1.45],[.85,1.45],[-.85,-1.45],[.85,-1.45]]){
+          const w=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.24,18),
+            new THREE.MeshStandardMaterial({color:0x111827,roughness:.9}));
+          w.rotation.z=Math.PI/2; w.position.set(wx,.36,wz); cg.add(w);
+        }
+        box(cg,1.5,.16,.08,new THREE.MeshStandardMaterial({color:0xfff7cc,emissive:0xffdf8a,emissiveIntensity:1.4}),0,.68,2.22);
+        addCol(x,z,1.15,2.35);
+      };
+      showCar(-4.6,-2.2,0xd64545,.25); showCar(.4,-2.5,0xf5f5f4,-.15); showCar(5.2,-2.2,0x2563eb,.2);
+      const priceSign=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.0),
+        new THREE.MeshStandardMaterial({map:signTex('ماشین خودت رو بخر 🚗','#7c2d12','#fff',true),emissive:0x331111,side:THREE.DoubleSide}));
+      priceSign.position.set(0,2.5,3.6); priceSign.rotation.y=Math.PI; g.add(priceSign);
+    }
+    if(type==='realestate'){
+      banner('🏠 املاک درستکار ـ خانه بخر','#14532d','#bbf7d0');
+      // ماکت خانه‌ها روی میز
+      for(let i=0;i<3;i++){
+        const x=-5+i*3.8;
+        box(g,3.2,.85,1.4,woodMat,x,.43,-3.4); addCol(x,-3.4,1.7,.8);
+        box(g,1.7,1.15,1.5,new THREE.MeshStandardMaterial({color:[0xf3e5cf,0xdfe8ee,0xe8dcc4][i],roughness:.9}),x,1.45,-3.4);
+        const roof=new THREE.Mesh(new THREE.ConeGeometry(1.45,.85,4),
+          new THREE.MeshStandardMaterial({color:0x8a4a32,roughness:.95,flatShading:true}));
+        roof.position.set(x,2.45,-3.4); roof.rotation.y=Math.PI/4; g.add(roof);
+        box(g,.45,.7,.06,darkWoodMat,x,1.25,-2.62);
+        box(g,.5,.45,.06,houseGlassMat,x+.55,1.65,-2.62);
+      }
+      const mapBoard=new THREE.Mesh(new THREE.PlaneGeometry(5.4,2.0),
+        new THREE.MeshStandardMaterial({map:signTex('🗺️ آپارتمان • ویلا • پنت‌هاوس','#0f766e','#fff',true),emissive:0x123c36}));
+      mapBoard.position.set(4.9,2.2,-5.16); g.add(mapBoard);
+      tableSet(g,-3.6,1.2); addCol(-3.6,1.2,1.1,.7);
+      box(g,2.6,1.5,.8,whiteMat,5.6,.75,.8); addCol(5.6,.8,1.4,.5); // میز قرارداد
+    }
   }
   for(const lx of [-4,0,4]){
     const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,22,16),
@@ -2383,29 +2560,29 @@ function person(shirt,pants){
     if(style===4){ const brim=new THREE.Mesh(PG.capBrim,sm);
       brim.position.set(0,.13,.13); brim.scale.set(1,1,1.25); headG.add(brim); }
   }
-  const limbs={};
+  const limbs={}, parts={torso,arms:[],legs:[],shoes:[]};
   for(const side of [-1,1]){
     const key=side<0?'L':'R';
     const shoulder=new THREE.Group(); shoulder.position.set(side*.4,1.42,0);
     shoulder.rotation.z=side*.07;
-    const upper=new THREE.Mesh(PG.upperArm,sm); upper.position.y=-.17; shoulder.add(upper);
+    const upper=new THREE.Mesh(PG.upperArm,sm); upper.position.y=-.17; shoulder.add(upper); parts.arms.push(upper);
     const elbow=new THREE.Group(); elbow.position.y=-.35; elbow.rotation.x=-.2; shoulder.add(elbow);
     const fore=new THREE.Mesh(PG.foreArm,rnd()<.5?sm:skin); fore.position.y=-.15; elbow.add(fore);
     const hand=new THREE.Mesh(PG.hand,skin); hand.position.y=-.34; hand.scale.set(.85,1.15,.9); elbow.add(hand);
     body.add(shoulder);
     const hip=new THREE.Group(); hip.position.set(side*.16,.84,0);
-    const thigh=new THREE.Mesh(PG.thigh,pm); thigh.position.y=-.2; hip.add(thigh);
+    const thigh=new THREE.Mesh(PG.thigh,pm); thigh.position.y=-.2; hip.add(thigh); parts.legs.push(thigh);
     const knee=new THREE.Group(); knee.position.y=-.41; hip.add(knee);
-    const shin=new THREE.Mesh(PG.shin,pm); shin.position.y=-.19; knee.add(shin);
+    const shin=new THREE.Mesh(PG.shin,pm); shin.position.y=-.19; knee.add(shin); parts.legs.push(shin);
     const ankle=new THREE.Group(); ankle.position.y=-.4; knee.add(ankle);
     const shoe=new THREE.Mesh(PG.shoe,pick(shoeMats));
-    shoe.rotation.x=Math.PI/2; shoe.position.set(0,-.035,.07); shoe.scale.set(1,1,.55); ankle.add(shoe);
+    shoe.rotation.x=Math.PI/2; shoe.position.set(0,-.035,.07); shoe.scale.set(1,1,.55); ankle.add(shoe); parts.shoes.push(shoe);
     body.add(hip);
     limbs['arm'+key]={shoulder,elbow}; limbs['leg'+key]={hip,knee,ankle};
   }
   contactShadow(g,1.15,1.15,.025);
   g.scale.set(rr(.94,1.06),rr(.93,1.07),rr(.94,1.05)); // قد و هیکل متفاوت
-  g.userData.limbs=limbs; g.userData.body=body; g.userData.head=headG; g.userData.amt=0;
+  g.userData.limbs=limbs; g.userData.body=body; g.userData.head=headG; g.userData.amt=0; g.userData.parts=parts;
   return g;
 }
 function animateWalk(p,t,amt=1){
@@ -2804,6 +2981,11 @@ function renderQuick(){
     b.onclick=fn; quickEl.appendChild(b); };
   if(!currentChat) return;
   add('سلام! 👋',()=>sendChat('سلام! 👋'));
+  if(currentChat.role==='dm'){
+    add('کجایی؟ 📍',()=>sendChat('کجایی؟ بیا پیشم 📍'));
+    add('بیا بازی گروهی 🎮',()=>sendChat('بیا پارک آزادگان بازی گروهی 🎮'));
+    add('بیا خونمون 🏠',()=>sendChat('بیا خونمون تو درستکار 🏠'));
+  }
   add('چطوری؟',()=>sendChat('چطوری؟'));
   if(currentChat.role==='sara'){
     add('گل بدم 🌹',()=>saraAction('flower'));
@@ -2863,6 +3045,14 @@ function addHearts(n){
 }
 function sendChat(text){
   if(!currentChat||!text.trim()) return;
+  if(currentChat.role==='dm'){
+    const clean=typeof cleanChat==='function'?cleanChat(text):text.trim().slice(0,90);
+    if(!clean) return;
+    pushMsg('me',clean); beep(920,.07,'sine',.06);
+    if(window.__sendDm) window.__sendDm(currentChat.id,clean);
+    else toast('آنلاین وصل نیست؛ پیام خصوصی نرفت 🌐');
+    return;
+  }
   pushMsg('me',text); beep(920,.07,'sine',.06);
   const npc=currentChat;
   setTimeout(()=>{ const keep=currentChat; currentChat=npc;
@@ -2921,8 +3111,12 @@ for(const npc of [mama,baba,sara,ali]){
   b.onclick=()=>openChat(npc); contactsEl.appendChild(b);
 }
 function openPhone(){
-  document.getElementById('socialTitle').textContent='📱 گوشی آرسین — مخاطب‌ها';
+  if(typeof applyPhoneOS==='function') applyPhoneOS();
+  document.getElementById('socialTitle').textContent=
+    (typeof phoneOS==='function'&&phoneOS()==='ios'?'🍎 آیفون آرسین':'📱 گوشی آرسین')+' — مخاطب‌ها';
   socialEl.classList.add('open');
+  if(typeof phoneShow==='function') phoneShow('msgs');
+  if(typeof renderDmContacts==='function') renderDmContacts();
   if(!currentChat){ currentChat=mama; if(!mama.msgs.length) mama.msgs.push({who:'them',text:greeting(mama)}); }
   renderMsgs(); renderQuick();
 }
@@ -4477,6 +4671,15 @@ const STORY=[
   {title:'❤️ دفاع از قلب',reward:700,money:1400000,steps:[
     {text:'به میدان بازی‌های گروهی برو',type:'goto',x:ACTIVITY_SPOTS.defend.doorX,z:ACTIVITY_SPOTS.defend.doorZ},
     {text:'از برج قلب آبی در برابر بمب‌های فومی دفاع کن',type:'activity',activity:'defend',x:ACTIVITY_SPOTS.defend.x,z:ACTIVITY_SPOTS.defend.z}]},
+  {title:'📱 خرید گوشی',reward:500,money:1600000,steps:[
+    {text:'به موبایل‌فروشی سرداران برو',type:'goto',x:30.5,z:-58},
+    {text:'وارد مغازه شو و یک گوشی بخر (آیفون هم هست 🍎)',type:'buy',buy:'phone',x:36,z:-58}]},
+  {title:'👟 استایل جدید',reward:500,money:1600000,steps:[
+    {text:'به بوتیک و کفش‌فروشی خیام برو',type:'goto',x:-102.5,z:-3},
+    {text:'یک دست لباس و یک کفش بخر و بپوش',type:'buy',buy:'style',x:-108,z:-3}]},
+  {title:'🚗 ماشین خودم',reward:800,money:2500000,steps:[
+    {text:'به نمایشگاه ماشین آزادگان برو',type:'goto',x:94.5,z:298},
+    {text:'ماشین خودت را بخر',type:'buy',buy:'car',x:100,z:298}]},
 ];
 let mission=null, missionStep=0, missionTimer=0, missionPoint=0, missionTaxiFlag=false, missionTextT=0, missionActivityBase=0;
 let contextAction=null;
@@ -4545,6 +4748,8 @@ function startMission(){
 function completeMission(){
   missionsDone++;
   score+=mission.reward; money+=mission.money;
+  if(owned.house){ const rent=shopItemById(owned.house).rent; money+=rent;
+    setTimeout(()=>toast('🏠 اجاره خانه‌ات رسید: +'+faMoney(rent)),1800); }
   if(storyIdx<STORY.length) storyIdx++;
   saveProgress(); renderMoney();
   toast('✅ مرحله تمام شد! +'+faNum(mission.reward)+' امتیاز و '+faMoney(mission.money)+' 🎉');
@@ -4603,6 +4808,11 @@ function updateMission(dt,focus){
     if(missionTaxiFlag&&taxiState==='idle'&&dist<24) advanceStep();
   } else if(step.type==='activity'){
     if(activityWins[step.activity]>missionActivityBase) advanceStep();
+  } else if(step.type==='buy'){
+    const ok=step.buy==='phone'?!!owned.phone:
+             step.buy==='style'?!!(owned.outfit&&owned.shoe):
+             step.buy==='car'?!!owned.car:false;
+    if(ok) advanceStep();
   }
 }
 function newMission(){ // سازگاری با سوار/پیاده شدن: مرحله داستانی ریست نمی‌شود
@@ -4621,6 +4831,220 @@ scene.add(target);
 startMission();
 window.ARSIN_MISSIONS={story:STORY.length,get idx(){return storyIdx;},
   get title(){return mission?mission.title:null;},get money(){return money;}};
+/* ============ خرید مثل بازار واقعی: گوشی، ماشین، خانه، کفش، لباس و استایل ============ */
+const SHOP_SPOTS={
+  phoneshop:{name:'موبایل‌فروشی سرداران',icon:'📱',x:36,z:-58,doorX:30.5,doorZ:-58},
+  clothes:{name:'بوتیک لباس خیام',icon:'👕',x:-108,z:6,doorX:-102.5,doorZ:6},
+  shoes:{name:'کفش‌فروشی خیام',icon:'👟',x:-108,z:-12,doorX:-102.5,doorZ:-12},
+  carshop:{name:'نمایشگاه ماشین آزادگان',icon:'🚗',x:100,z:298,doorX:94.5,doorZ:298},
+  realestate:{name:'املاک درستکار',icon:'🏠',x:-118.8,z:250,doorX:-124.3,doorZ:250},
+};
+const SHOP_CATALOG={
+  phoneshop:[
+    {id:'iphone',kind:'phone',icon:'🍎',name:'آیفون ۱۶ پرو',price:3500000,os:'ios',desc:'سیستم‌عامل iOS ـ دوربین حرفه‌ای و جزیره پویا'},
+    {id:'galaxy',kind:'phone',icon:'📱',name:'گلکسی اس۲۴',price:2800000,os:'android',desc:'اندروید ـ دوربین قوی و صفحه روشن'},
+    {id:'xiaomi',kind:'phone',icon:'📱',name:'شیائومی ردمی',price:1200000,os:'android',desc:'اندروید ـ خوش‌قیمت و سریع'},
+    {id:'simplephone',kind:'phone',icon:'📲',name:'گوشی ساده',price:450000,os:'android',desc:'اندروید سبک برای شروع'},
+  ],
+  clothes:[
+    {id:'outfit-blue',kind:'outfit',icon:'👕',name:'ست آبی خیام',price:350000,shirt:0x2563eb,pants:0x1f3a5f,desc:'تی‌شرت آبی و شلوار جین'},
+    {id:'outfit-red',kind:'outfit',icon:'🧥',name:'ست قرمز',price:420000,shirt:0xd64545,pants:0x222831,desc:'هودی قرمز و شلوار مشکی'},
+    {id:'outfit-black',kind:'outfit',icon:'🖤',name:'ست مشکی خفن',price:550000,shirt:0x111827,pants:0x111827,desc:'استایل مشکی کامل'},
+    {id:'outfit-green',kind:'outfit',icon:'👚',name:'ست سبز',price:380000,shirt:0x16a34a,pants:0x3c5a44,desc:'ست سبز تازه'},
+    {id:'outfit-gold',kind:'outfit',icon:'✨',name:'ست طلایی',price:900000,shirt:0xf2b134,pants:0x5b4636,desc:'استایل طلایی مخصوص آرسین'},
+    {id:'sunglasses',kind:'accessory',icon:'🕶️',name:'عینک آفتابی',price:250000,desc:'عینک خفن روی صورتت'},
+    {id:'goldwatch',kind:'accessory',icon:'⌚',name:'ساعت طلایی',price:700000,desc:'ساعت طلایی روی دستت'},
+    {id:'cap',kind:'accessory',icon:'🧢',name:'کلاه اسپرت',price:180000,desc:'کلاه قرمز اسپرت'},
+  ],
+  shoes:[
+    {id:'shoe-white',kind:'shoes',icon:'👟',name:'کتونی سفید',price:300000,color:0xf5f5f4,boost:1.1,desc:'۱۰٪ تندتر می‌دوی'},
+    {id:'shoe-red',kind:'shoes',icon:'🏃',name:'رانینگ قرمز',price:550000,color:0xd64545,boost:1.22,desc:'۲۲٪ تندتر می‌دوی'},
+    {id:'shoe-black',kind:'shoes',icon:'🥾',name:'بوت مشکی',price:480000,color:0x111827,boost:1.15,desc:'بوت محکم و خفن'},
+    {id:'shoe-gold',kind:'shoes',icon:'✨',name:'کفش طلایی',price:1100000,color:0xf2b134,boost:1.35,desc:'۳۵٪ تندتر می‌دوی ـ سریع‌ترین کفش شهر'},
+  ],
+  carshop:[
+    {id:'car-pride',kind:'car',icon:'🚗',name:'پراید سفید',price:4000000,color:0xf5f5f4,variant:1,speedMul:1.0,desc:'ماشین خودت ـ پلیس کاریت نداره'},
+    {id:'car-peugeot',kind:'car',icon:'🚙',name:'پژو پارس',price:6500000,color:0x9aa5b1,variant:0,speedMul:1.12,desc:'سریع‌تر از ماشین‌های شهر'},
+    {id:'car-suv',kind:'car',icon:'🚘',name:'شاسی‌بلند',price:12000000,color:0x2563eb,variant:2,speedMul:1.25,desc:'بزرگ و قوی و سریع'},
+    {id:'car-sport',kind:'car',icon:'🏎️',name:'ماشین اسپرت قرمز',price:18000000,color:0xd64545,variant:0,speedMul:1.45,desc:'سریع‌ترین ماشین ارومیه'},
+  ],
+  realestate:[
+    {id:'house-apt',kind:'house',icon:'🏢',name:'آپارتمان درستکار',price:15000000,x:-140,z:214,rent:150000,desc:'نزدیک خانه مامان ـ هر مرحله اجاره می‌گیری'},
+    {id:'house-villa',kind:'house',icon:'🏡',name:'ویلای شیخ‌تپه',price:25000000,x:-25,z:216,rent:280000,desc:'ویلای حیاط‌دار ـ اجاره بیشتر'},
+    {id:'house-pent',kind:'house',icon:'🌆',name:'پنت‌هاوس استادان',price:40000000,x:-230,z:122,rent:500000,desc:'بالای شهر ـ بیشترین اجاره'},
+  ],
+};
+let owned={phone:null,outfits:[],outfit:null,shoes:[],shoe:null,accessories:[],car:null,house:null};
+try{ Object.assign(owned,JSON.parse(localStorage.getItem('arsinGtaOwned')||'{}')); }catch(e){}
+function saveOwned(){ localStorage.setItem('arsinGtaOwned',JSON.stringify(owned)); }
+function shopItemById(id){
+  for(const k in SHOP_CATALOG){ const it=SHOP_CATALOG[k].find(i=>i.id===id); if(it) return it; }
+  return null;
+}
+function isOwned(it){
+  if(it.kind==='phone') return owned.phone===it.id;
+  if(it.kind==='outfit') return owned.outfits.includes(it.id);
+  if(it.kind==='shoes') return owned.shoes.includes(it.id);
+  if(it.kind==='accessory') return owned.accessories.includes(it.id);
+  if(it.kind==='car') return owned.car===it.id;
+  if(it.kind==='house') return owned.house===it.id;
+  return false;
+}
+let shoeBoost=1, ownedCarObj=null, houseMarker=null;
+const accessoryMeshes={};
+function applyOutfit(it){
+  if(!it) return;
+  const parts=player.userData.parts; if(!parts) return;
+  const sm=new THREE.MeshStandardMaterial({color:it.shirt,roughness:.85});
+  const pm=new THREE.MeshStandardMaterial({color:it.pants,roughness:.92});
+  parts.torso.material=sm;
+  for(const a of parts.arms) a.material=sm;
+  for(const l of parts.legs) l.material=pm;
+  owned.outfit=it.id; saveOwned();
+}
+function applyShoes(it){
+  if(!it) return;
+  const parts=player.userData.parts; if(!parts) return;
+  const m=new THREE.MeshStandardMaterial({color:it.color,roughness:.6});
+  for(const sh of parts.shoes) sh.material=m;
+  shoeBoost=it.boost||1;
+  owned.shoe=it.id; saveOwned();
+}
+function applyAccessory(it){
+  if(accessoryMeshes[it.id]) return;
+  let mesh=null;
+  if(it.id==='sunglasses'){
+    mesh=new THREE.Group();
+    const gm=new THREE.MeshStandardMaterial({color:0x0b0f16,roughness:.25,metalness:.4});
+    for(const sx of [-1,1]){
+      const lens=new THREE.Mesh(new THREE.BoxGeometry(.17,.11,.04),gm);
+      lens.position.set(sx*.1,0,0); mesh.add(lens);
+    }
+    const bridge=new THREE.Mesh(new THREE.BoxGeometry(.08,.03,.04),gm); mesh.add(bridge);
+    mesh.position.set(0,.06,.235);
+    player.userData.head.add(mesh);
+  } else if(it.id==='cap'){
+    mesh=new THREE.Group();
+    const cm=new THREE.MeshStandardMaterial({color:0xd64545,roughness:.85});
+    const top=new THREE.Mesh(new THREE.SphereGeometry(.27,20,12,0,Math.PI*2,0,1.25),cm);
+    mesh.add(top);
+    const brim=new THREE.Mesh(new THREE.CylinderGeometry(.2,.24,.035,18),cm);
+    brim.position.set(0,.02,.3); brim.scale.set(1,1,1.3); mesh.add(brim);
+    mesh.position.set(0,.1,-.01);
+    player.userData.head.add(mesh);
+  } else if(it.id==='goldwatch'){
+    mesh=new THREE.Mesh(new THREE.TorusGeometry(.11,.035,10,22),
+      new THREE.MeshStandardMaterial({color:0xf2b134,roughness:.3,metalness:.8}));
+    mesh.position.set(.52,.78,.05); mesh.rotation.x=Math.PI/2.4;
+    player.userData.body.add(mesh);
+  }
+  if(mesh) accessoryMeshes[it.id]=mesh;
+}
+function spawnOwnedCar(it,nearPlayer=false){
+  if(ownedCarObj){
+    ownedCarObj.name=it.name; ownedCarObj.ownedSpeed=it.speedMul;
+    ownedCarObj.mesh.visible=true;
+  } else {
+    const mesh=makeCar(it.color,it.variant);
+    mesh.position.set(86,0,290); mesh.rotation.y=0; scene.add(mesh);
+    mesh.add(nameLabel('🚗 ماشین آرسین','#7dd3fc'));
+    ownedCarObj={mesh,heading:0,speed:0,name:it.name,traffic:false,lane:0,dir:1,t:0,
+      damage:0,cool:0,vx:0,vz:0,owned:true,ownedSpeed:it.speedMul};
+    cars.push(ownedCarObj);
+  }
+  if(nearPlayer && !driving){
+    ownedCarObj.mesh.position.set(player.position.x+Math.sin(heading)*7,0,
+      player.position.z+Math.cos(heading)*7);
+    ownedCarObj.heading=heading; ownedCarObj.mesh.rotation.y=heading;
+    ownedCarObj.damage=0;
+  }
+  return ownedCarObj;
+}
+function markOwnedHouse(it){
+  if(houseMarker){ scene.remove(houseMarker); houseMarker=null; }
+  if(!it) return;
+  houseMarker=new THREE.Group();
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(7,1.9),
+    new THREE.MeshStandardMaterial({map:signTex('🏠 خانه من ـ '+it.name,'#14532d','#fff'),emissive:0x14532d,side:THREE.DoubleSide}));
+  sign.position.y=4.6; houseMarker.add(sign);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,4.4,10),steelMat);
+  pole.position.y=2.2; houseMarker.add(pole);
+  houseMarker.position.set(it.x,0,it.z);
+  scene.add(houseMarker);
+}
+function applyOwnedAll(){
+  if(owned.outfit) applyOutfit(shopItemById(owned.outfit));
+  if(owned.shoe) applyShoes(shopItemById(owned.shoe));
+  for(const id of owned.accessories){ const it=shopItemById(id); if(it) applyAccessory(it); }
+  if(owned.car){ const it=shopItemById(owned.car); if(it) spawnOwnedCar(it); }
+  if(owned.house) markOwnedHouse(shopItemById(owned.house));
+  applyPhoneOS();
+}
+function buyItem(it){
+  const already=isOwned(it);
+  if(already){
+    if(it.kind==='outfit'){ applyOutfit(it); toast('👕 پوشیدی: '+it.name); }
+    else if(it.kind==='shoes'){ applyShoes(it); toast('👟 پوشیدی: '+it.name+' ـ سرعتت بیشتر شد'); }
+    else if(it.kind==='phone'){ applyPhoneOS(); toast('📱 گوشی تو: '+it.name); }
+    else if(it.kind==='car'){ spawnOwnedCar(it,true); toast('🚗 ماشینت اومد کنارت: '+it.name); }
+    else if(it.kind==='house'){ toast('🏠 خانه تو: '+it.name+' ـ با تاکسی برو «خانه من»'); }
+    else toast('✅ داریش: '+it.name);
+    beep(990,.12); renderShop(currentShop); return;
+  }
+  if(money<it.price){
+    toast('پولت کمه! '+it.name+' '+faMoney(it.price)+' می‌خواد، تو '+faMoney(money)+' داری 💵');
+    beep(220,.2,'square',.08); return;
+  }
+  addMoney(-it.price);
+  if(it.kind==='phone'){ owned.phone=it.id; applyPhoneOS(); }
+  else if(it.kind==='outfit'){ owned.outfits.push(it.id); applyOutfit(it); }
+  else if(it.kind==='shoes'){ owned.shoes.push(it.id); applyShoes(it); }
+  else if(it.kind==='accessory'){ owned.accessories.push(it.id); applyAccessory(it); }
+  else if(it.kind==='car'){ owned.car=it.id; spawnOwnedCar(it,true); }
+  else if(it.kind==='house'){ owned.house=it.id; markOwnedHouse(it); }
+  saveOwned();
+  beep(880,.15); setTimeout(()=>beep(1318,.22),130);
+  toast('🎉 خریدی: '+it.icon+' '+it.name+' • -'+faMoney(it.price));
+  addScore(60);
+  renderShop(currentShop);
+}
+let currentShop=null;
+const shopPanel=document.getElementById('shopPanel');
+function renderShop(type){
+  currentShop=type;
+  const spot=SHOP_SPOTS[type]; if(!spot) return;
+  document.getElementById('shopTitle').textContent=spot.icon+' '+spot.name;
+  document.getElementById('shopMoney').textContent='💵 پول تو: '+faMoney(money);
+  const list=document.getElementById('shopList'); list.innerHTML='';
+  for(const it of SHOP_CATALOG[type]){
+    const row=document.createElement('div'); row.className='shopItem';
+    const equipped=(it.kind==='outfit'&&owned.outfit===it.id)||(it.kind==='shoes'&&owned.shoe===it.id)||
+      (it.kind==='phone'&&owned.phone===it.id);
+    row.innerHTML='<div class="ic">'+it.icon+'</div><div class="inf"><b>'+it.name+'</b><small>'+
+      it.desc+'</small><small>'+faMoney(it.price)+'</small></div>';
+    const b=document.createElement('button');
+    if(isOwned(it)){ b.textContent=equipped?'✅ داریش':'استفاده کن'; b.className='owned'; }
+    else b.textContent='بخر 🛍️';
+    b.onclick=()=>{ initAudio(); buyItem(it); };
+    row.appendChild(b); list.appendChild(row);
+  }
+}
+function openShop(type){
+  renderShop(type);
+  shopPanel.classList.add('open');
+  beep(740,.12);
+}
+document.getElementById('shopClose').addEventListener('click',()=>shopPanel.classList.remove('open'));
+function shopTypeForZone(zoneName){
+  if(!zoneName) return null;
+  for(const k in SHOP_SPOTS) if(zoneName.includes(SHOP_SPOTS[k].name)) return k;
+  return null;
+}
+window.ARSIN_SHOP={spots:SHOP_SPOTS,catalog:SHOP_CATALOG,get owned(){return owned;},
+  buy:id=>{ const it=shopItemById(id); if(it) buyItem(it); return owned; },
+  open:openShop,get shoeBoost(){return shoeBoost;},
+  ownedCar:()=>ownedCarObj?{name:ownedCarObj.name,x:ownedCarObj.mesh.position.x,z:ownedCarObj.mesh.position.z}:null};
+
 
 /* ============ صدا ============ */
 let audio=null, engineOsc=null, engineGain=null;
@@ -4670,6 +5094,205 @@ function addScore(n,msg){
 
 /* ============ ورودی ============ */
 const input={gas:false,brake:false,left:false,right:false,nitro:false};
+/* ============ سیستم‌عامل گوشی، دوربین داخل بازی و پیام خصوصی ============ */
+function currentPhoneItem(){ return owned.phone?shopItemById(owned.phone):null; }
+function phoneOS(){ const it=currentPhoneItem(); return it&&it.os==='ios'?'ios':'android'; }
+function applyPhoneOS(){
+  const os=phoneOS(), it=currentPhoneItem();
+  socialEl.classList.toggle('ios',os==='ios');
+  socialEl.classList.toggle('android',os!=='ios');
+  const island=document.getElementById('phoneIsland');
+  if(island) island.style.display=os==='ios'?'block':'none';
+  const tag=document.getElementById('phoneOsTag');
+  if(tag) tag.textContent=os==='ios'?'iOS 📶 🔋':'اندروید 📶 🔋';
+  const nav=document.getElementById('phoneNav');
+  if(nav) nav.innerHTML=os==='ios'?'<div id="phoneHomeBar"></div>':'◀ ● ■';
+  const clk=document.getElementById('phoneClock');
+  const hud=document.getElementById('clock');
+  if(clk&&hud) clk.textContent=hud.textContent;
+  if(!currentChat||currentChat.role==='mama')
+    document.getElementById('socialTitle').textContent=
+      (os==='ios'?'🍎 آیفون آرسین':'📱 '+(it?it.name:'گوشی آرسین'));
+}
+function phoneShow(view){
+  const chatParts=['contacts','msgs','quick','chatRow'];
+  for(const id of chatParts){
+    const el=document.getElementById(id); if(el) el.style.display=view==='msgs'?'':'none';
+  }
+  document.getElementById('camView').classList.toggle('open',view==='camera'||view==='gallery');
+  document.getElementById('gallery').classList.toggle('open',view==='gallery'||galleryPhotos.length>0);
+  document.getElementById('phoneInfo').classList.toggle('open',view==='info');
+  if(view==='camera'||view==='gallery') startCamView();
+}
+const galleryPhotos=[];
+let camRenderer=null, camCam=null, camSelfie=false, camZoomIdx=0, camTimer=null;
+const CAM_FOVS=[62,45,32];
+function renderCamFrame(){
+  if(!camRenderer||!camCam) return;
+  const focus=driving?driving.mesh.position:player.position;
+  const fx=Math.sin(heading), fz=Math.cos(heading);
+  if(camSelfie){
+    camCam.position.set(focus.x+fx*3.4,1.75,focus.z+fz*3.4);
+    camCam.lookAt(focus.x,1.35,focus.z);
+  }else{
+    camCam.position.set(focus.x+fx*.25,driving?1.45:1.66,focus.z+fz*.25);
+    camCam.lookAt(focus.x+fx*30,1.25,focus.z+fz*30);
+  }
+  camCam.fov=CAM_FOVS[camZoomIdx]; camCam.updateProjectionMatrix();
+  const wasVisible=player.visible;
+  if(!camSelfie) player.visible=false;
+  camRenderer.render(scene,camCam);
+  player.visible=wasVisible;
+}
+function startCamView(){
+  if(!camRenderer){
+    const cv=document.getElementById('camCanvas');
+    camRenderer=new THREE.WebGLRenderer({canvas:cv,antialias:false,preserveDrawingBuffer:true});
+    camRenderer.setSize(480,300,false);
+    camCam=new THREE.PerspectiveCamera(62,480/300,.1,900);
+  }
+  renderCamFrame();
+  if(camTimer) clearInterval(camTimer);
+  camTimer=setInterval(()=>{
+    if(!socialEl.classList.contains('open')||
+       !document.getElementById('camView').classList.contains('open')){
+      clearInterval(camTimer); camTimer=null; return;
+    }
+    renderCamFrame();
+  },150);
+}
+function takePhoto(){
+  startCamView(); renderCamFrame();
+  const cv=document.getElementById('camCanvas');
+  let url=''; try{ url=cv.toDataURL('image/jpeg',.74); }catch(e){}
+  if(!url){ toast('عکس گرفته نشد 📷'); return; }
+  galleryPhotos.unshift(url);
+  if(galleryPhotos.length>12) galleryPhotos.pop();
+  const gal=document.getElementById('gallery'); gal.innerHTML='';
+  for(const u of galleryPhotos){
+    const img=document.createElement('img'); img.src=u; img.title='برای دانلود کلیک کن';
+    img.onclick=()=>{ const a=document.createElement('a'); a.href=u;
+      a.download='arsin-gta-photo.jpg'; a.click(); };
+    gal.appendChild(img);
+  }
+  gal.classList.add('open');
+  beep(1568,.09); setTimeout(()=>beep(1046,.12),90);
+  toast('📸 عکس گرفته شد! تو گالری گوشی هست');
+}
+document.getElementById('shutter').addEventListener('click',()=>{ initAudio(); takePhoto(); });
+document.getElementById('camFlip').addEventListener('click',e=>{
+  camSelfie=!camSelfie;
+  e.target.textContent=camSelfie?'🔄 دوربین جلو':'🔄 سلفی';
+  renderCamFrame();
+});
+document.getElementById('camZoom').addEventListener('click',()=>{
+  camZoomIdx=(camZoomIdx+1)%CAM_FOVS.length; renderCamFrame();
+  toast('🔍 زوم دوربین: '+faNum(camZoomIdx+1)+' برابر');
+});
+function phoneInfo(html){
+  document.getElementById('phoneInfo').innerHTML=html;
+  phoneShow('info');
+}
+document.querySelectorAll('.appBtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    initAudio(); applyPhoneOS();
+    const app=b.dataset.app;
+    if(app==='msgs'){ phoneShow('msgs'); renderDmContacts(); }
+    else if(app==='camera'){ phoneShow('camera'); }
+    else if(app==='gallery'){
+      phoneShow('gallery');
+      if(!galleryPhotos.length) toast('🖼️ گالری خالیه؛ با دوربین عکس بگیر');
+    }
+    else if(app==='bank'){
+      phoneInfo('🏦 <b>بانک آرسین</b><br>💵 موجودی: <b>'+faMoney(money)+'</b><br>⭐ امتیاز: '+
+        faNum(score)+'<br>✅ مرحله‌های تمام‌شده: '+faNum(missionsDone)+
+        (owned.house?'<br>🏠 اجاره خانه هر مرحله: '+faMoney(shopItemById(owned.house).rent):''));
+    }
+    else if(app==='shop'){
+      const names=[];
+      if(owned.phone) names.push(shopItemById(owned.phone).icon+' '+shopItemById(owned.phone).name);
+      if(owned.car) names.push('🚗 '+shopItemById(owned.car).name);
+      if(owned.house) names.push('🏠 '+shopItemById(owned.house).name);
+      if(owned.outfit) names.push('👕 '+shopItemById(owned.outfit).name);
+      if(owned.shoe) names.push('👟 '+shopItemById(owned.shoe).name);
+      for(const id of owned.accessories) names.push(shopItemById(id).icon+' '+shopItemById(id).name);
+      phoneInfo('🛍️ <b>خریدهای من</b><br>'+(names.length?names.join('<br>'):
+        'هنوز چیزی نخریدی؛ برو موبایل‌فروشی سرداران، بوتیک خیام، نمایشگاه ماشین یا املاک درستکار'));
+    }
+    else if(app==='settings'){
+      const it=currentPhoneItem();
+      phoneInfo('⚙️ <b>تنظیمات گوشی</b><br>📱 مدل: '+(it?it.name:'گوشی آرسین')+
+        '<br>💿 سیستم‌عامل: '+(phoneOS()==='ios'?'iOS 🍎':'اندروید 🤖')+
+        '<br>'+(phoneOS()==='ios'?'جزیره پویا و نوار خانه داری؛ آیفون با بقیه فرق می‌کند 🍎':
+          'دکمه‌های پایین اندروید را داری؛ آیفون از موبایل‌فروشی سرداران بخر تا iOS شود'));
+    }
+    else if(app==='map'){
+      socialEl.classList.remove('open');
+      document.getElementById('taxiBtn').click();
+    }
+    else if(app==='games'){
+      socialEl.classList.remove('open');
+      document.getElementById('onlineBtn').click();
+    }
+  });
+});
+/* پیام خصوصی به هر بازیکن آنلاین (از جمله عسل 🌸 خواهر آرسین) */
+const dmThreads=new Map();
+function dmThread(id,name){
+  let th=dmThreads.get(id);
+  if(!th){ th={role:'dm',id,name,msgs:[],unread:0}; dmThreads.set(id,th); }
+  th.name=name;
+  return th;
+}
+function renderDmContacts(){
+  let box=document.getElementById('dmContacts');
+  if(!box){
+    box=document.createElement('div'); box.id='dmContacts';
+    box.style.cssText='display:flex;gap:7px;flex-wrap:wrap;width:100%';
+    contactsEl.appendChild(box);
+  }
+  box.innerHTML='';
+  if(typeof remotePlayers==='undefined'||!remotePlayers.size){
+    const d=document.createElement('div');
+    d.style.cssText='font-size:12px;opacity:.85;width:100%';
+    d.textContent='🟢 دوست آنلاین نیست؛ هرکی وارد بازی شود اینجا می‌آید و پیام خصوصی می‌دهی';
+    box.appendChild(d); return;
+  }
+  for(const [id,rp] of remotePlayers){
+    const th=dmThreads.get(id);
+    const b=document.createElement('button'); b.className='contact';
+    b.textContent='🟢 '+rp.name+(th&&th.unread?' ('+faNum(th.unread)+' پیام)':'')+' 🔒';
+    b.onclick=()=>openDm(id,rp.name);
+    box.appendChild(b);
+  }
+}
+function openDm(id,name){
+  const th=dmThread(id,name);
+  th.unread=0;
+  currentChat=th;
+  document.getElementById('socialTitle').textContent='🔒 پیام خصوصی با '+name;
+  socialEl.classList.add('open');
+  phoneShow('msgs');
+  if(!th.msgs.length) th.msgs.push({who:'sys',text:'🔒 این گفت‌وگو فقط بین تو و '+name+' است'});
+  renderMsgs(); renderQuick(); renderDmContacts();
+}
+window.__refreshDmContacts=()=>{ if(socialEl.classList.contains('open')) renderDmContacts(); };
+window.__receiveDm=(payload)=>{
+  const name=displayName(payload.name);
+  const th=dmThread(payload.id,name);
+  th.msgs.push({who:'them',text:cleanChat(payload.text)});
+  if(currentChat===th&&socialEl.classList.contains('open')) renderMsgs();
+  else{
+    th.unread++;
+    toast('🔒 پیام خصوصی از '+name+': '+cleanChat(payload.text));
+    beep(1175,.16); setTimeout(()=>beep(1568,.14),150);
+  }
+  renderDmContacts();
+};
+window.ARSIN_PHONE={os:phoneOS,apply:applyPhoneOS,photo:takePhoto,
+  get photos(){return galleryPhotos.length;},openDm,dmThreads,
+  dmContacts:()=>[...remotePlayers.entries()].map(([id,rp])=>({id,name:rp.name}))};
+
 const keyMap={KeyW:'gas',ArrowUp:'gas',KeyS:'brake',ArrowDown:'brake',
               KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',ShiftLeft:'nitro',ShiftRight:'nitro'};
 addEventListener('keydown',e=>{
@@ -4729,7 +5352,8 @@ function toggleCar(){
   if(best){
     const wasTraffic=best.traffic;
     driving=best; driving.traffic=false; heading=best.heading; speed=0;
-    if(wasTraffic) addWanted(1,'ماشین مردم رو برداشتی 🚗',isSeriousCrime('steal'));
+    if(wasTraffic&&!best.owned) addWanted(1,'ماشین مردم رو برداشتی 🚗',isSeriousCrime('steal'));
+    if(best.owned) toast('🚗 ماشین خودت رو سوار شدی');
     player.visible=false; toast('سوار '+best.name+' شدی 🚗');
     beep(660,.12); newMission();
   } else toast('ماشینی نزدیکت نیست! کنار یه ماشین وایسا 🚗');
@@ -5015,11 +5639,19 @@ const taxiDests=[{name:'🏠 خانه ما ـ درستکار',x:-118.8,z:230.4},
   {name:'🚩 پرچم تیمی',x:ACTIVITY_SPOTS.flag.doorX,z:ACTIVITY_SPOTS.flag.doorZ},
   {name:'⭐ گنج گروهی',x:ACTIVITY_SPOTS.treasure.doorX,z:ACTIVITY_SPOTS.treasure.doorZ},
   {name:'❤️ دفاع از قلب',x:ACTIVITY_SPOTS.defend.doorX,z:ACTIVITY_SPOTS.defend.doorZ},
+  {name:'📱 موبایل‌فروشی سرداران',x:SHOP_SPOTS.phoneshop.doorX,z:SHOP_SPOTS.phoneshop.doorZ},
+  {name:'👕 بوتیک لباس خیام',x:SHOP_SPOTS.clothes.doorX,z:SHOP_SPOTS.clothes.doorZ},
+  {name:'👟 کفش‌فروشی خیام',x:SHOP_SPOTS.shoes.doorX,z:SHOP_SPOTS.shoes.doorZ},
+  {name:'🚗 نمایشگاه ماشین آزادگان',x:SHOP_SPOTS.carshop.doorX,z:SHOP_SPOTS.carshop.doorZ},
+  {name:'🏠 املاک درستکار',x:SHOP_SPOTS.realestate.doorX,z:SHOP_SPOTS.realestate.doorZ},
   {name:'پارک ائللر باغی',x:PARK.x,z:PARK.z},{name:'بازار تاریخی',x:-81,z:-3.6},
   {name:'دریاچه ارومیه',x:410.4,z:75.6}];
 function renderTaxiList(q=''){
   taxiList.innerHTML='';
-  for(const dest of taxiDests){
+  const dests=[...taxiDests];
+  if(owned.house){ const h=shopItemById(owned.house);
+    dests.unshift({name:'🏠 خانه من ـ '+h.name,x:h.x,z:h.z}); }
+  for(const dest of dests){
     if(q && !dest.name.includes(q)) continue;
     const b=document.createElement('button');
     b.className='taxiDest'; b.textContent=dest.name;
@@ -5100,6 +5732,10 @@ function drawMinimap(px,pz){
   mm.fillStyle='#fdba74'; mm.fillText('🎯 جنگ فومی',X(ACTIVITY_SPOTS.war.x),Y(ACTIVITY_SPOTS.war.z+17));
   mm.fillStyle='#f9a8d4'; mm.fillText('🎮 بازی گروهی',X(ACTIVITY_SPOTS.bomb.x+12),Y(ACTIVITY_SPOTS.bomb.z-13));
   mm.fillStyle='#86efac'; mm.fillText('🏁 مسابقه',X(ACTIVITY_SPOTS.race.x),Y(ACTIVITY_SPOTS.race.z+22));
+  mm.fillStyle='#5eead4'; mm.fillText('📱 موبایل',X(SHOP_SPOTS.phoneshop.x),Y(SHOP_SPOTS.phoneshop.z-13));
+  mm.fillStyle='#f9a8d4'; mm.fillText('👕👟 خیام',X(SHOP_SPOTS.clothes.x),Y(SHOP_SPOTS.clothes.z-16));
+  mm.fillStyle='#93c5fd'; mm.fillText('🚗 نمایشگاه',X(SHOP_SPOTS.carshop.x),Y(SHOP_SPOTS.carshop.z-13));
+  mm.fillStyle='#86efac'; mm.fillText('🏠 املاک',X(SHOP_SPOTS.realestate.x),Y(SHOP_SPOTS.realestate.z+17));
   mm.shadowBlur=0;
   mm.fillStyle='#fff'; mm.font='bold 11px Tahoma'; mm.fillText('شمال ↑',S-28,14);
   mm.strokeStyle='rgba(77,255,136,.75)'; mm.lineWidth=2; mm.setLineDash([5,4]);
@@ -5621,7 +6257,8 @@ function remoteAvatar(id,name){
     rp={mesh,name:displayName(name),team:'blue',hearts:3,groupKind:null,tx:SQUARE.x+14,tz:SQUARE.z+26,heading:0,phase:Math.random()*9,last:performance.now()};
     remotePlayers.set(id,rp);
     toast('👥 '+rp.name+' وارد شهر شد!');
-    onlineMsg('بازی',rp.name+' وارد شهر شد');
+    onlineMsg('بازی',rp.name+' وارد شهر شد ـ از گوشی پیام خصوصی بده 🔒');
+    if(window.__refreshDmContacts) window.__refreshDmContacts();
   }
   return rp;
 }
@@ -5675,6 +6312,8 @@ function connectOnline(){
         document.getElementById('onlineCount').textContent=faNum(remotePlayers.size+1)+' نفر';
       }else if(m.payload.event==='group'){
         receiveGroupOnline(payload);
+      }else if(m.payload.event==='dm'){
+        if(payload.to===onlineId&&window.__receiveDm) window.__receiveDm(payload);
       }else if(m.payload.event==='chat'){
         const rp=remoteAvatar(payload.id,payload.name);
         onlineMsg(displayName(payload.name),cleanChat(payload.text));
@@ -5688,7 +6327,7 @@ function connectOnline(){
     if(m.event==='presence_diff'&&m.payload&&m.payload.leaves){
       for(const key of Object.keys(m.payload.leaves)){
         const rp=remotePlayers.get(key);
-        if(rp){ scene.remove(rp.mesh); remotePlayers.delete(key); onlineMsg('بازی',rp.name+' رفت'); }
+        if(rp){ scene.remove(rp.mesh); remotePlayers.delete(key); onlineMsg('بازی',rp.name+' رفت'); if(window.__refreshDmContacts) window.__refreshDmContacts(); }
       }
     }
   };
@@ -5717,6 +6356,12 @@ function updateOnline(dt,t){
         gs:groupGame.score,gr:groupGame.rivalScore,gh:groupGame.hearts,gi:groupGame.raceIdx}});
   }
 }
+window.__sendDm=(to,text)=>{
+  if(onlineChan&&window.__arsinOnlineJoined)
+    onlineChan.send({type:'broadcast',event:'dm',
+      payload:{id:onlineId,name:onlineName,to,text}});
+  else { connectOnline(); toast('دارم آنلاین وصل می‌شم؛ دوباره بفرست 🌐'); }
+};
 window.__arsinGroupSend=payload=>{
   if(onlineChan&&window.__arsinOnlineJoined) onlineChan.send({type:'broadcast',event:'group',
     payload:{id:onlineId,name:onlineName,...payload}});
@@ -6212,6 +6857,9 @@ function animate(){
   if(started && !driving){
     const actCtx=activityContext(currentZone);
     if(actCtx) contextAction=actCtx;
+    const shopType=shopTypeForZone(currentZone);
+    if(shopType) contextAction={priority:true,
+      label:'🛍️<small>خرید کن</small>',run:()=>openShop(shopType)};
   }
   talkBtn.style.display=((nearPerson||contextAction)&&started)?'flex':'none';
   if(contextAction&&contextAction.priority) talkBtn.innerHTML=contextAction.label;
@@ -6226,7 +6874,7 @@ function animate(){
     if(taxiState==='riding'||taxiState==='boarding'){
       speed=taxi.speed; heading=taxi.heading;
     } else if(driving){
-      const maxF=(input.nitro?56:38)*(driving.damage>=4?.62:driving.damage>=2?.82:1);
+      const maxF=(input.nitro?56:38)*(driving.ownedSpeed||1)*(driving.damage>=4?.62:driving.damage>=2?.82:1);
       if(input.gas) speed+=(input.nitro?26:17)*dt;
       else if(input.brake) speed-=(speed>1?30:11)*dt;
       else speed-=speed*.55*dt;
@@ -6288,8 +6936,8 @@ function animate(){
       const mv=(input.gas?1:0)-(input.brake?.65:0);
       const run=input.nitro?1.7:1;
       if(mv!==0){
-        player.position.x+=Math.sin(heading)*mv*6.4*run*dt;
-        player.position.z+=Math.cos(heading)*mv*6.4*run*dt;
+        player.position.x+=Math.sin(heading)*mv*6.4*run*shoeBoost*dt;
+        player.position.z+=Math.cos(heading)*mv*6.4*run*shoeBoost*dt;
         walkPhase+=dt*run*Math.sign(mv);
         animateWalk(player,walkPhase*1.35,1);
       } else animateWalk(player,walkPhase*1.35,0);
@@ -6299,7 +6947,7 @@ function animate(){
         if(p.fall>0) continue;
         if(player.position.distanceTo(p.mesh.position)<1.05) hitPed(p,Math.abs(speed),false);
       }
-      speed=mv*6.4*run;
+      speed=mv*6.4*run*shoeBoost;
     }
     updatePoliceFightTalk(dt,t);
     updateMission(dt,focus);
@@ -6398,6 +7046,7 @@ window.ARSIN_TEST={NEIGHBORHOODS,ROADS_V,ROADS_H,DIAG_ROADS,CITY,HALF,HOME,SQUAR
   playerPos:()=>({x:player.position.x,z:player.position.z,heading}),
   setPlayer:(x,z,h)=>{player.position.set(x,0,z); if(h!==undefined){heading=h; player.rotation.y=h;}},
   groupBots:()=>warBots.map(b=>({team:b.team,x:b.mesh.position.x,z:b.mesh.position.z,downT:b.downT,raceIdx:b.raceIdx}))};
+applyOwnedAll();
 animate();
 
 function onResize(){
