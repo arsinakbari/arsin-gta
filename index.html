@@ -1676,19 +1676,33 @@ function hitPed(p,hitSpeed,byCar){
 }
 
 /* ============ حباب حرف، صدای فارسی، دعوا و پلیس ============ */
-// صدای فارسی مردم (اگر گوشی صدای فارسی داشته باشد) + دکمه قطع صدا
+// صدای مردم: فقط با صدای فارسی گوشی؛ اگر صدای فارسی نیست، هیچ صدایی پخش نمی‌شود و فقط حباب فارسی می‌ماند
 let voiceOn=localStorage.getItem('arsinVoice')!=='0';
 let faVoice=null;
-function pickFaVoice(){ try{ faVoice=speechSynthesis.getVoices().find(v=>/^fa/i.test(v.lang))||null; }catch(e){} }
+function isFaVoice(v){
+  const lang=String(v&&v.lang||'').toLowerCase().replace('_','-');
+  const name=String(v&&v.name||'').toLowerCase();
+  return lang==='fa'||lang.startsWith('fa-')||name.includes('persian')||name.includes('farsi')||name.includes('فارسی');
+}
+function pickFaVoice(){
+  try{ faVoice=speechSynthesis.getVoices().find(isFaVoice)||null; }catch(e){ faVoice=null; }
+  return faVoice;
+}
 if('speechSynthesis' in window){ pickFaVoice(); speechSynthesis.onvoiceschanged=pickFaVoice; }
 function speakFa(text,pitch=1){
   if(!voiceOn||!('speechSynthesis' in window)) return;
-  const clean=String(text).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').trim();
-  if(!clean) return;
+  // هر بار دوباره بررسی کن؛ صداها ممکن است دیر لود شوند
+  if(!pickFaVoice()) return; // صدای فارسی نیست => سکوت، فقط حباب
+  // ایموجی و هر حرف انگلیسی/لاتین حذف می‌شود تا هیچ جمله انگلیسی گفته نشود
+  const clean=String(text)
+    .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'')
+    .replace(/[A-Za-z]+/g,' ')
+    .replace(/\s+/g,' ').trim();
+  if(!clean||!/[؀-ۿ]/.test(clean)) return;
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(clean);
-    u.lang='fa-IR'; if(faVoice) u.voice=faVoice;
+    u.voice=faVoice; u.lang=faVoice.lang||'fa-IR';
     u.rate=1.02; u.pitch=pitch; u.volume=.9;
     speechSynthesis.speak(u);
   }catch(e){}
@@ -1698,7 +1712,8 @@ function renderVoiceBtn(){ voiceBtn.innerHTML=(voiceOn?'🔊':'🔇')+'<small>ص
 voiceBtn.addEventListener('click',()=>{
   voiceOn=!voiceOn; localStorage.setItem('arsinVoice',voiceOn?'1':'0');
   if(!voiceOn&&'speechSynthesis' in window) speechSynthesis.cancel();
-  renderVoiceBtn(); toast(voiceOn?'🔊 صدای مردم روشن شد':'🔇 صدای مردم قطع شد');
+  renderVoiceBtn();
+  toast(!voiceOn?'🔇 صدای مردم قطع شد':(pickFaVoice()?'🔊 صدای فارسی مردم روشن شد':'💬 صدای فارسی تو گوشی نیست؛ فقط حباب حرف می‌بینی'));
 });
 renderVoiceBtn();
 const femaleNames=['مریم','زهرا','فاطمه','نگار','لیلا','مامان','سارا'];
