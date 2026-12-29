@@ -78,6 +78,7 @@
   #taxiBtn{background:rgba(180,140,0,.75)}
   #camBtn{background:rgba(70,40,140,.7)}
   #seasonBtn{background:rgba(20,110,140,.7)}
+  #funBtn{background:rgba(190,40,120,.72)}
   #taxiPanel{position:fixed;z-index:45;inset:auto 12px calc(104px + env(safe-area-inset-bottom)) 12px;max-width:460px;margin:auto;
     background:rgba(10,16,32,.95);border:1px solid rgba(255,209,102,.45);border-radius:20px;padding:12px;display:none;flex-direction:column;gap:9px;
     box-shadow:0 18px 50px rgba(0,0,0,.55)}
@@ -167,6 +168,7 @@
     <button class="btn" id="camBtn">👁️<small>دید چشم</small></button>
     <button class="btn" id="seasonBtn">🌦️<small>فصل</small></button>
     <button class="btn" id="fightBtn">👊<small>دعوا</small></button>
+    <button class="btn" id="funBtn">🎯<small>بازی</small></button>
     <button class="btn" id="voiceBtn">🔊<small>صدا</small></button>
     <button class="btn" id="taxiBtn">🚕<small>تاکسی</small></button>
     <button class="btn" id="phoneBtn">📱<small>گوشی</small></button>
@@ -211,11 +213,11 @@
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
   <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه؛ هر محله کوچه‌های خودش را دارد با خانه در دو طرف کوچه و مغازه‌های تابلودار بر خیابان اصلی محله.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
-     ۱۲ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی و دریاچه؛ پول دربیار، از مغازه‌ها خرید کن و شهر را با روز و شب و ترافیک زنده بگرد!</p>
+     ۱۵ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار شهریاری کنار خیام، گیم‌نت شهریاری سرداران و جنگ فومی شهریاری در پارک آزادگان؛ پول دربیار، از مغازه‌ها خرید کن و شهر را با روز و شب و ترافیک زنده بگرد!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
-  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
+  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • G بازی هیجانی 🎯 • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
 </div>
 
 <script type="module">
@@ -804,8 +806,11 @@ const ENTERABLE_SPOTS=[
   {name:'چایخانه بازار',type:'tea',x:-32.4,z:32.4,face:-1,col:'#581c87'},
   {name:'خانه ما ـ درستکار',type:'home',x:-118.8,z:230.4,face:-1,col:'#0f766e'},
   {name:'کلاب رقص آزادگان',type:'club',x:63,z:273.6,face:-1,col:'#6d28d9'},
+  {name:'اتاق فرار شهریاری',type:'escape',x:-108,z:-28,face:1,col:'#7c2d12'},
+  {name:'گیم‌نت شهریاری سرداران',type:'gamenet',x:16,z:-58,face:1,col:'#1d4ed8'},
 ];
 const doors=[], interiorLights=[], enterableZones=[], enterableInners=[];
+const escapeClueMats=[], gamenetScreenMats=[];
 let clubDisco=null; const clubLights=[];
 const houseMats=[0xf3e5cf,0xe8dcc4,0xdcc7a8,0xf0e7d8,0xd8cfc0,0xe6d3b3].map(c=>
   new THREE.MeshStandardMaterial({color:c,roughness:.92}));
@@ -944,7 +949,7 @@ function tableSet(parent,x,z){
 }
 function furnishInterior(g,type,addCol){
   const goods=[0xd64545,0xf2b134,0x3aa655,0x2e7fc2,0xe8e3d8,0x8e5bb5,0xe06a9a];
-  if(type!=='home'&&type!=='club'){
+  if(type!=='home'&&type!=='club'&&type!=='escape'&&type!=='gamenet'){
     box(g,4.6,1.05,.9,woodMat,3.6,.53,2.6);
     box(g,4.8,.09,1.05,darkWoodMat,3.6,1.1,2.6);
     addCol(3.6,2.6,2.4,.55);
@@ -1028,6 +1033,106 @@ function furnishInterior(g,type,addCol){
         emissive:0x86198f,emissiveIntensity:.9}));
     neon.position.set(-1.6,2.75,-5.22); g.add(neon);
     for(let i=0;i<5;i++) tableSet(g,-6.2+i*2.9,3.4);
+  }
+  if(type==='escape'){
+    const dark=new THREE.MeshStandardMaterial({color:0x241631,roughness:.92});
+    const purple=new THREE.MeshStandardMaterial({color:0x4c1d95,roughness:.8});
+    const gold=new THREE.MeshStandardMaterial({color:0xf2b134,roughness:.35,metalness:.65});
+    box(g,15.4,.07,10.4,dark,0,.09,0);
+    box(g,15.4,3.55,.16,purple,0,1.78,-5.28);
+    const neon=new THREE.Mesh(new THREE.PlaneGeometry(7.6,1.55),
+      new THREE.MeshStandardMaterial({map:signTex('🔐 اتاق فرار شهریاری','#3b0764','#fde68a'),
+        emissive:0x7c2d12,emissiveIntensity:.75}));
+    neon.position.set(0,2.92,-5.16); g.add(neon);
+    const clueLight=(x,y,z)=>{
+      const m=new THREE.MeshStandardMaterial({color:0xff3040,emissive:0xff3040,emissiveIntensity:1.8});
+      const s=new THREE.Mesh(new THREE.SphereGeometry(.24,18,14),m);
+      s.position.set(x,y,z); g.add(s); escapeClueMats.push(m); return s;
+    };
+    // سرنخ ۱: کتابخانه و کتاب قرمز
+    shelfUnit(g,-5,-3.85,0,[0xd64545,0x2e7fc2,0xf2b134,0x3aa655,0x8e5bb5]);
+    addCol(-5,-3.85,2.45,.55); clueLight(-5,2.72,-3.55);
+    box(g,.55,.78,.22,new THREE.MeshStandardMaterial({color:0xd64545,roughness:.65}),-3.15,1.25,-3.35);
+    // سرنخ ۲: صفحه کلید رمز
+    box(g,1.9,2.25,.22,darkWoodMat,0,1.45,-5.05); addCol(0,-5.05,1.05,.3);
+    const keyMat=new THREE.MeshStandardMaterial({color:0x22d3ee,emissive:0x0891b2,emissiveIntensity:1.15});
+    for(let r=0;r<3;r++) for(let c=0;c<3;c++)
+      box(g,.34,.3,.08,keyMat,-.52+c*.52,1.82-r*.48,-4.9);
+    clueLight(0,2.82,-4.82);
+    // سرنخ ۳: گاوصندوق
+    box(g,2.15,2.15,1.15,steelMat,5,1.1,-4.05); addCol(5,-4.05,1.2,.68);
+    const dial=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.14,28),gold);
+    dial.rotation.x=Math.PI/2; dial.position.set(5,1.25,-3.42); dial.castShadow=true; g.add(dial);
+    box(g,.14,.62,.1,gold,5,1.25,-3.3);
+    clueLight(5,2.62,-3.65);
+    // میز معما، جعبه‌ها و ساعت دیواری
+    tableSet(g,-3.2,.9); addCol(-3.2,.9,1.15,.72);
+    box(g,1.15,.8,.8,purple,-3.2,1.05,.9);
+    for(const [cx,cz,cs] of [[3.4,1.4,1.15],[4.65,1.25,.9],[3.9,2.65,.8]]){
+      box(g,cs,cs,cs,woodMat,cx,cs/2,cz); addCol(cx,cz,cs/2+.08,cs/2+.08);
+    }
+    const clockFace=new THREE.Mesh(new THREE.CircleGeometry(.72,36),whiteMat);
+    clockFace.position.set(-6.55,2.65,-5.14); g.add(clockFace);
+    box(g,.08,.55,.06,dark,-6.55,2.82,-5.08);
+    const hand=box(g,.07,.48,.06,dark,-6.38,2.58,-5.08); hand.rotation.z=-.8;
+    // پرتوهای لیزری نمایشی (بدون خطر؛ فقط هیجان اتاق فرار)
+    const laserMat=new THREE.MeshBasicMaterial({color:0xff3040,transparent:true,opacity:.72});
+    for(const [ly,lz] of [[.75,-1.25],[1.25,-.65],[.95,2.15]]){
+      const beam=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,13.6,8),laserMat);
+      beam.rotation.z=Math.PI/2; beam.position.set(0,ly,lz); g.add(beam);
+      box(g,.28,.5,.28,dark,-6.9,ly,lz); box(g,.28,.5,.28,dark,6.9,ly,lz);
+    }
+    const exitSign=new THREE.Mesh(new THREE.PlaneGeometry(2.5,.78),
+      new THREE.MeshStandardMaterial({map:signTex('خروج 🔐','#14532d','#fff',true),
+        emissive:0x14532d,emissiveIntensity:.9,side:THREE.DoubleSide}));
+    exitSign.position.set(0,3.32,5.12); g.add(exitSign);
+  }
+  if(type==='gamenet'){
+    const dark=new THREE.MeshStandardMaterial({color:0x111827,roughness:.9});
+    const deskMat=new THREE.MeshStandardMaterial({color:0x273449,roughness:.72});
+    const chairMat=new THREE.MeshStandardMaterial({color:0x7c3aed,roughness:.78});
+    box(g,15.4,.07,10.4,dark,0,.09,0);
+    box(g,15.4,3.55,.16,new THREE.MeshStandardMaterial({color:0x172554,roughness:.88}),0,1.78,-5.28);
+    const neon=new THREE.Mesh(new THREE.PlaneGeometry(8.2,1.55),
+      new THREE.MeshStandardMaterial({map:signTex('🎮 گیم‌نت شهریاری','#1e3a8a','#bfdbfe'),
+        emissive:0x1d4ed8,emissiveIntensity:.8}));
+    neon.position.set(0,2.92,-5.16); g.add(neon);
+    const frameMat=new THREE.MeshStandardMaterial({color:0x090d16,roughness:.55,metalness:.25});
+    const stripCols=[0x22d3ee,0xe06a9a,0xfacc15,0x7c3aed];
+    for(const rz of [-3.15,.35]){
+      addCol(0,rz,6.7,.72);
+      for(let i=0;i<4;i++){
+        const x=-5.1+i*3.4;
+        box(g,2.75,.13,1.05,deskMat,x,.78,rz);
+        box(g,2.45,.72,.12,dark,x,.4,rz+.42);
+        box(g,1.32,.82,.09,frameMat,x,1.38,rz-.34);
+        const sm=new THREE.MeshStandardMaterial({color:0x2563eb,emissive:0x2563eb,emissiveIntensity:1.25});
+        const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.16,.66),sm);
+        screen.position.set(x,1.38,rz-.285); g.add(screen); gamenetScreenMats.push(sm);
+        box(g,.12,.5,.12,frameMat,x,1.0,rz-.36);
+        box(g,1.15,.07,.38,frameMat,x,.88,rz+.08); // کیبورد
+        const mouse=new THREE.Mesh(new THREE.SphereGeometry(.11,14,10),frameMat);
+        mouse.scale.set(1,.55,1.45); mouse.position.set(x+.82,.88,rz+.08); g.add(mouse);
+        box(g,.42,1.05,.78,frameMat,x+1.18,.55,rz-.12); // کیس
+        box(g,.06,.78,.08,new THREE.MeshStandardMaterial({color:stripCols[i],emissive:stripCols[i],emissiveIntensity:1.6}),
+          x+.96,.58,rz+.28);
+        // صندلی گیمینگ
+        box(g,.72,.12,.68,chairMat,x,.52,rz+1.02);
+        box(g,.72,1.05,.13,chairMat,x,1.12,rz+1.34);
+        box(g,.12,.52,.12,steelMat,x,.26,rz+1.02);
+      }
+    }
+    // کنسول و تلویزیون بزرگ گوشه گیم‌نت
+    const tvMat=new THREE.MeshStandardMaterial({color:0x0ea5e9,emissive:0x0284c7,emissiveIntensity:1.1});
+    box(g,3.2,1.75,.14,frameMat,5.2,1.75,4.35);
+    const tv=new THREE.Mesh(new THREE.PlaneGeometry(2.95,1.5),tvMat);
+    tv.position.set(5.2,1.75,4.27); tv.rotation.y=Math.PI; g.add(tv); gamenetScreenMats.push(tvMat);
+    box(g,2.6,.55,.8,chairMat,5.2,.38,3.15); addCol(5.2,3.5,1.45,.75);
+    box(g,.85,.22,.5,whiteMat,3.65,.28,4.15);
+    const poster=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.25),
+      new THREE.MeshStandardMaterial({map:signTex('🏆 مسابقه واکنش','#831843','#fff',true),
+        emissive:0x831843,emissiveIntensity:.65,side:THREE.DoubleSide}));
+    poster.position.set(-5.4,2.35,4.95); poster.rotation.y=Math.PI; g.add(poster);
   }
   for(const lx of [-4,0,4]){
     const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,22,16),
@@ -2825,10 +2930,533 @@ document.getElementById('callBtn').addEventListener('click',()=>{
 });
 let nearPerson=null;
 document.getElementById('talkBtn').addEventListener('click',()=>{
-  if(contextAction && !nearPerson){ contextAction.run(); return; }
+  if(contextAction && (contextAction.priority||!nearPerson)){ contextAction.run(); return; }
   if(nearPerson) openChat(nearPerson);
 });
 
+
+/* ============ هیجان شهریاری: اتاق فرار، گیم‌نت و جنگ فومی ============ */
+const ACTIVITY_SPOTS={
+  escape:{name:'اتاق فرار شهریاری',x:-108,z:-28,doorX:-100.5,doorZ:-28,icon:'🔐'},
+  gamenet:{name:'گیم‌نت شهریاری سرداران',x:16,z:-58,doorX:24,doorZ:-58,icon:'🎮'},
+  war:{name:'جنگ فومی شهریاری ـ پارک آزادگان',x:-14.4,z:295.2,doorX:-14.4,doorZ:306,icon:'🎯'},
+};
+let activityWins={escape:0,gamenet:0,war:0};
+try{ activityWins={...activityWins,...JSON.parse(localStorage.getItem('arsinGtaActivityWins')||'{}')}; }catch(e){}
+function saveActivityWins(){ localStorage.setItem('arsinGtaActivityWins',JSON.stringify(activityWins)); }
+function awardActivity(kind,points,amount,msg){
+  activityWins[kind]++; saveActivityWins();
+  addScore(points); addMoney(amount); toast(msg);
+  beep(880,.16); setTimeout(()=>beep(1175,.2),140); setTimeout(()=>beep(1568,.28),300);
+}
+function activityZoneName(){
+  if(driving) return null;
+  const z=enterableZones.find(z=>Math.abs(player.position.x-z.x)<z.hw&&Math.abs(player.position.z-z.z)<z.hd);
+  return z?z.name:null;
+}
+
+/* --- اتاق فرار: سه سرنخ، تایمر و خروج --- */
+const escapeClues=[
+  {x:-111.85,z:-23,label:'کتاب قرمز کتابخانه',hint:'سرنخ ۱: کتاب قرمز کتابخانه را پیدا کن 📕'},
+  {x:-113.05,z:-28,label:'صفحه کلید رمز',hint:'سرنخ ۲: رمز کتاب‌ها ۳-۱-۴ است؛ صفحه کلید را بزن 🔢'},
+  {x:-112.05,z:-33,label:'گاوصندوق',hint:'سرنخ ۳: کلید داخل گاوصندوق است؛ بازش کن 🔐'},
+];
+const escapeGame={mode:'idle',step:0,timer:0,toastT:0};
+function paintEscapeLights(t=0){
+  escapeClueMats.forEach((m,i)=>{
+    const done=escapeGame.mode==='idle'?false:i<escapeGame.step;
+    const current=escapeGame.mode==='active'&&i===escapeGame.step;
+    const col=done?0x2ee66b:current?0xffd60a:0xff3040;
+    m.color.setHex(col); m.emissive.setHex(col);
+    m.emissiveIntensity=current?2.1+Math.sin(t*7)*.8:done?1.7:1.15;
+  });
+}
+function startEscape(){
+  escapeGame.mode='active'; escapeGame.step=0; escapeGame.timer=90; escapeGame.toastT=15;
+  paintEscapeLights();
+  toast('🔐 اتاق فرار شروع شد! ۹۰ ثانیه وقت داری؛ '+escapeClues[0].hint);
+  beep(660,.14,'square',.09);
+}
+function escapePress(){
+  if(escapeGame.mode!=='active'){ startEscape(); return; }
+  if(escapeGame.step>=escapeClues.length){
+    toast('🚪 کلید را داری! از در اتاق فرار بیرون برو'); return;
+  }
+  const clue=escapeClues[escapeGame.step];
+  const d=Math.hypot(player.position.x-clue.x,player.position.z-clue.z);
+  if(d<3.6){
+    escapeGame.step++; paintEscapeLights(); beep(1046,.16);
+    if(escapeGame.step<escapeClues.length)
+      toast('✅ سرنخ پیدا شد! '+escapeClues[escapeGame.step].hint);
+    else toast('🗝️ کلید پیدا شد! حالا سریع از اتاق فرار بیرون برو 🚪');
+    return;
+  }
+  const wrong=escapeClues.findIndex((c,i)=>i!==escapeGame.step&&
+    Math.hypot(player.position.x-c.x,player.position.z-c.z)<3.6);
+  if(wrong>=0){
+    escapeGame.timer=Math.max(1,escapeGame.timer-5);
+    toast('❌ این سرنخ الان نیست! ۵ ثانیه کم شد؛ '+clue.hint);
+    beep(220,.2,'square',.09); return;
+  }
+  toast('🔎 '+clue.hint+' • '+faNum(Math.round(d))+' متر مانده');
+}
+
+/* --- گیم‌نت: مسابقه واکنش پنج‌مرحله‌ای --- */
+const gamenetGame={mode:'idle',round:0,hits:0,misses:0,timer:0,best:9};
+function paintGamenetScreens(col,intensity=1.25){
+  for(const m of gamenetScreenMats){ m.color.setHex(col); m.emissive.setHex(col); m.emissiveIntensity=intensity; }
+}
+function nextGamenetRound(){
+  gamenetGame.round++;
+  if(gamenetGame.round>5){ finishGamenet(); return; }
+  gamenetGame.mode='wait';
+  gamenetGame.timer=.75+Math.random()*1.15;
+  paintGamenetScreens(0xdc2626,1.15);
+  toast('🎮 مرحله '+faNum(gamenetGame.round)+'/۵؛ صبر کن تا صفحه‌ها سبز شوند...');
+}
+function startGamenet(){
+  gamenetGame.round=0; gamenetGame.hits=0; gamenetGame.misses=0; gamenetGame.best=9;
+  nextGamenetRound(); beep(740,.12);
+}
+function finishGamenet(){
+  const hits=gamenetGame.hits;
+  gamenetGame.mode='idle'; paintGamenetScreens(0x2563eb,1.25);
+  if(hits>=4){
+    awardActivity('gamenet',220+hits*30,420000+hits*70000,
+      '🏆 مسابقه گیم‌نت را بردی! '+faNum(hits)+'/۵ واکنش سریع 🎮');
+  }else{
+    toast('🎮 '+faNum(hits)+'/۵ شد؛ برای برد حداقل ۴ تا لازم است، دوباره بزن!');
+    beep(330,.25,'square',.09);
+  }
+}
+function gamenetPress(){
+  if(gamenetGame.mode==='idle'){ startGamenet(); return; }
+  if(gamenetGame.mode==='wait'){
+    gamenetGame.misses++; beep(220,.18,'square',.09);
+    toast('⏳ زود زدی! این مرحله سوخت؛ صبر کن سبز شود');
+    nextGamenetRound(); return;
+  }
+  if(gamenetGame.mode==='go'){
+    const reaction=.72-gamenetGame.timer;
+    gamenetGame.hits++; gamenetGame.best=Math.min(gamenetGame.best,reaction);
+    paintGamenetScreens(0x22c55e,2.2); beep(1250,.13);
+    toast('⚡ گرفتی! واکنش '+faNum(Math.round(reaction*1000))+' میلی‌ثانیه');
+    nextGamenetRound();
+  }
+}
+
+/* --- میدان جنگ فومی پارک آزادگان: تیمی، بدون خون و بدون خشونت واقعی --- */
+const ARENA={x:ACTIVITY_SPOTS.war.x,z:ACTIVITY_SPOTS.war.z,hw:12,hd:8};
+const arenaBarriers=[];
+{
+  const groundTex=makeTex(512,384,(g,w,h)=>{
+    for(let y=0;y<8;y++) for(let x=0;x<10;x++){
+      g.fillStyle=(x+y)%2?'#1d4ed8':'#f97316'; g.globalAlpha=.82;
+      g.fillRect(x*w/10,y*h/8,w/10,h/8);
+    }
+    g.globalAlpha=1; g.strokeStyle='#fff'; g.lineWidth=7;
+    g.strokeRect(12,12,w-24,h-24);
+    g.beginPath(); g.moveTo(w/2,12); g.lineTo(w/2,h-12); g.stroke();
+    g.beginPath(); g.arc(w/2,h/2,58,0,7); g.stroke();
+  });
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(ARENA.hw*2+1.5,ARENA.hd*2+1.5),
+    new THREE.MeshStandardMaterial({map:groundTex,roughness:.88}));
+  ground.rotation.x=-Math.PI/2; ground.position.set(ARENA.x,.13,ARENA.z);
+  ground.receiveShadow=true; scene.add(ground);
+  const wallBlue=new THREE.MeshStandardMaterial({color:0x2563eb,roughness:.72});
+  const wallOrange=new THREE.MeshStandardMaterial({color:0xf97316,roughness:.72});
+  const wallWhite=new THREE.MeshStandardMaterial({color:0xf8fafc,roughness:.78});
+  const addBarrier=(x,z,w,d,mat,h=1.25)=>{
+    const m=box(scene,w,h,d,mat,x,h/2,z); m.castShadow=m.receiveShadow=true;
+    const c={x,z,hw:w/2,hd:d/2}; colliders.push(c); arenaBarriers.push(c); return m;
+  };
+  // دیوارهای بادی دور میدان؛ ورودی جنوب باز است
+  addBarrier(ARENA.x,ARENA.z-ARENA.hd-.45,ARENA.hw*2+1,.9,wallOrange,1.35);
+  addBarrier(ARENA.x-ARENA.hw-.45,ARENA.z,.9,ARENA.hd*2+1,wallWhite,1.35);
+  addBarrier(ARENA.x+ARENA.hw+.45,ARENA.z,.9,ARENA.hd*2+1,wallWhite,1.35);
+  addBarrier(ARENA.x-7.6,ARENA.z+ARENA.hd+.45,9.6,.9,wallBlue,1.35);
+  addBarrier(ARENA.x+7.6,ARENA.z+ARENA.hd+.45,9.6,.9,wallBlue,1.35);
+  // سنگرهای بادی و جعبه‌های پناه
+  for(const [dx,dz,w,d,mat] of [
+    [-7,-4.2,3.6,1.05,wallOrange],[0,-5.1,4.2,1.05,wallWhite],[7,-4.2,3.6,1.05,wallOrange],
+    [-7,4.2,3.6,1.05,wallBlue],[0,5.1,4.2,1.05,wallWhite],[7,4.2,3.6,1.05,wallBlue],
+    [-3.6,0,1.05,3.4,wallBlue],[3.6,0,1.05,3.4,wallOrange],
+    [-9.6,.4,1.5,1.5,wallWhite],[9.6,-.4,1.5,1.5,wallWhite]]){
+    addBarrier(ARENA.x+dx,ARENA.z+dz,w,d,mat,1.28);
+  }
+  // پرچم دو تیم و تابلوی بزرگ رو به بلوار آزادگان
+  for(const [dx,col] of [[-10.8,0x2563eb],[10.8,0xf97316]]){
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,5.6,10),poleMat);
+    pole.position.set(ARENA.x+dx,2.8,ARENA.z+ARENA.hd+1.15); pole.castShadow=true; scene.add(pole);
+    box(scene,2.15,1.15,.08,new THREE.MeshStandardMaterial({color:col,roughness:.8,side:THREE.DoubleSide}),
+      ARENA.x+dx+(dx<0?1.08:-1.08),4.85,ARENA.z+ARENA.hd+1.15);
+  }
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(15,3),
+    new THREE.MeshStandardMaterial({map:signTex('🎯 جنگ فومی شهریاری','#7c2d12','#ffedd5'),
+      emissive:0x9a3412,emissiveIntensity:.65,side:THREE.DoubleSide}));
+  sign.position.set(ARENA.x,4.35,ARENA.z+ARENA.hd+1.7); scene.add(sign);
+  for(const dx of [-6.8,6.8]){
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,4.4,10),poleMat);
+    pole.position.set(ARENA.x+dx,2.2,ARENA.z+ARENA.hd+1.7); pole.castShadow=true; scene.add(pole);
+  }
+  LANDMARKS.push({name:ACTIVITY_SPOTS.escape.name,x:ACTIVITY_SPOTS.escape.x,z:ACTIVITY_SPOTS.escape.z},
+    {name:ACTIVITY_SPOTS.gamenet.name,x:ACTIVITY_SPOTS.gamenet.x,z:ACTIVITY_SPOTS.gamenet.z},
+    {name:ACTIVITY_SPOTS.war.name,x:ARENA.x,z:ARENA.z});
+}
+function makeFoamBlaster(col){
+  const g=new THREE.Group();
+  const mat=new THREE.MeshStandardMaterial({color:col,roughness:.48});
+  box(g,.2,.28,.72,mat,0,0,.18);
+  const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.48,14),
+    new THREE.MeshStandardMaterial({color:0xfacc15,roughness:.45}));
+  barrel.rotation.x=Math.PI/2; barrel.position.set(0,.08,.72); barrel.castShadow=true; g.add(barrel);
+  box(g,.16,.34,.18,new THREE.MeshStandardMaterial({color:0x1f2937,roughness:.7}),0,-.28,-.02);
+  const tank=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),
+    new THREE.MeshStandardMaterial({color:0xf8fafc,roughness:.35}));
+  tank.position.set(0,.28,.02); tank.castShadow=true; g.add(tank);
+  return g;
+}
+const playerBlaster=makeFoamBlaster(0x2563eb);
+playerBlaster.position.set(.48,1.16,.3); playerBlaster.visible=false; player.add(playerBlaster);
+const warBots=[];
+function addWarBot(team,i){
+  const rival=team==='rival';
+  const mesh=person(rival?0xf97316:0x2563eb,rival?0x431407:0x172554);
+  const baseX=ARENA.x+(i-(rival?2.5:1))*3.4;
+  const baseZ=ARENA.z+(rival?-6.4:6.4);
+  mesh.position.set(baseX,0,baseZ);
+  mesh.rotation.y=rival?0:Math.PI;
+  mesh.add(nameLabel(rival?'حریف 🟠':'هم‌تیمی 🔵',rival?'#fdba74':'#93c5fd'));
+  const blaster=makeFoamBlaster(rival?0xf97316:0x2563eb);
+  blaster.position.set(.48,1.16,.3); mesh.add(blaster);
+  scene.add(mesh);
+  const bot={mesh,team,baseX,baseZ,heading:rival?0:Math.PI,target:{x:baseX,z:baseZ},
+    phase:Math.random()*9,shootT:1.4+Math.random()*2.2,downT:0,moveT:0};
+  warBots.push(bot); return bot;
+}
+for(let i=0;i<6;i++) addWarBot('rival',i);
+for(let i=0;i<3;i++) addWarBot('mate',i);
+const foamMats={
+  player:new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0284c7,emissiveIntensity:.55,roughness:.5}),
+  mate:new THREE.MeshStandardMaterial({color:0x60a5fa,emissive:0x2563eb,emissiveIntensity:.5,roughness:.5}),
+  rival:new THREE.MeshStandardMaterial({color:0xfb923c,emissive:0xea580c,emissiveIntensity:.55,roughness:.5}),
+};
+const foamBalls=[];
+{
+  const geo=new THREE.SphereGeometry(.19,16,12);
+  for(let i=0;i<28;i++){
+    const mesh=new THREE.Mesh(geo,foamMats.player);
+    mesh.visible=false; mesh.castShadow=true; scene.add(mesh);
+    foamBalls.push({mesh,active:false,team:'player',target:null,age:0,dur:1,
+      x0:0,y0:1.25,z0:0,x1:0,y1:1.15,z1:0});
+  }
+}
+const warGame={mode:'idle',timer:0,playerScore:0,rivalScore:0,shield:100,
+  ammo:12,reload:0,cool:0,invuln:0,toastT:0};
+function arenaCoverPoint(){
+  const pts=[[-9,-2.5],[-5,-6],[0,-3.2],[5,-6],[9,-2.5],[-9,2.5],[-5,6],[0,3.2],[5,6],[9,2.5],[-1.8,0],[1.8,0]];
+  const p=pts[Math.floor(Math.random()*pts.length)];
+  return {x:ARENA.x+p[0]+(Math.random()-.5)*1.6,z:ARENA.z+p[1]+(Math.random()-.5)*1.2};
+}
+function resetWarBots(){
+  for(const b of warBots){
+    b.mesh.position.set(b.baseX,0,b.baseZ);
+    b.mesh.rotation.set(0,b.team==='rival'?0:Math.PI,0);
+    b.heading=b.team==='rival'?0:Math.PI;
+    b.target={x:b.baseX,z:b.baseZ}; b.downT=0; b.moveT=0;
+    b.shootT=1.5+Math.random()*2.4;
+  }
+  for(const f of foamBalls){ f.active=false; f.mesh.visible=false; }
+}
+function startWar(){
+  resetWarBots();
+  warGame.mode='active'; warGame.timer=75; warGame.playerScore=0; warGame.rivalScore=0;
+  warGame.shield=100; warGame.ammo=12; warGame.reload=0; warGame.cool=0; warGame.invuln=1;
+  warGame.toastT=15; playerBlaster.visible=true;
+  toast('🎯 جنگ فومی شروع شد! تیم آبی تویی؛ اولین تیم به ۸ تگ برسد برنده است');
+  beep(660,.14,'square',.09); setTimeout(()=>beep(990,.18,'square',.09),160);
+}
+function endWar(cancelled=false){
+  if(warGame.mode!=='active') return;
+  const won=!cancelled&&warGame.playerScore>warGame.rivalScore;
+  const ps=warGame.playerScore,rs=warGame.rivalScore;
+  warGame.mode='idle'; playerBlaster.visible=false; resetWarBots();
+  if(cancelled){ toast('🎯 جنگ فومی لغو شد؛ برگرد پارک آزادگان تا دوباره شروع کنیم'); return; }
+  if(won) awardActivity('war',360+ps*25,650000+ps*60000,
+    '🏆 جنگ فومی را بردی! آبی '+faNum(ps)+' ـ نارنجی '+faNum(rs)+' 🎯');
+  else toast('🎯 جنگ فومی تمام شد؛ آبی '+faNum(ps)+' ـ نارنجی '+faNum(rs)+'؛ دوباره تلاش کن!');
+}
+function foamLOS(x1,z1,x2,z2){
+  for(let i=1;i<14;i++){
+    const t=i/14,x=x1+(x2-x1)*t,z=z1+(z2-z1)*t;
+    for(const c of arenaBarriers)
+      if(Math.abs(x-c.x)<c.hw+.12&&Math.abs(z-c.z)<c.hd+.12) return false;
+  }
+  return true;
+}
+function spawnFoam(team,fromX,fromZ,toX,toZ,target=null){
+  const f=foamBalls.find(b=>!b.active); if(!f) return false;
+  const d=Math.max(1,Math.hypot(toX-fromX,toZ-fromZ));
+  f.active=true; f.team=team; f.target=target; f.age=0; f.dur=d/25;
+  f.homing=team==='player'?1:team==='mate'?.55:0; // توپ فومی بازیکن حریف متحرک را دنبال می‌کند
+  f.x0=fromX; f.y0=1.28; f.z0=fromZ; f.x1=toX; f.y1=1.12; f.z1=toZ;
+  f.mesh.material=foamMats[team]; f.mesh.position.set(fromX,1.28,fromZ); f.mesh.visible=true;
+  return true;
+}
+function tagWarBot(bot){
+  if(bot.downT>0||warGame.mode!=='active') return;
+  bot.downT=4; bot.mesh.rotation.x=-Math.PI/2.15; bot.mesh.position.y=.35;
+  if(bot.team==='rival') warGame.playerScore++; else warGame.rivalScore++;
+  beep(bot.team==='rival'?1180:330,.16,'square',.09);
+  toast('🎯 تگ شد! آبی '+faNum(warGame.playerScore)+' ـ نارنجی '+faNum(warGame.rivalScore));
+  if(warGame.playerScore>=8||warGame.rivalScore>=8) endWar(false);
+}
+function hitWarPlayer(){
+  if(warGame.mode!=='active'||warGame.invuln>0) return;
+  warGame.shield-=34; shake=Math.max(shake,.38); beep(180,.16,'square',.1);
+  if(navigator.vibrate) navigator.vibrate(45);
+  if(warGame.shield>0){
+    toast('🛡️ توپ فومی خوردی! سپرت '+faNum(warGame.shield)+' شد');
+    return;
+  }
+  warGame.rivalScore++; warGame.shield=100; warGame.invuln=2.5;
+  player.position.set(ARENA.x,0,ARENA.z+ARENA.hd+3.2); heading=Math.PI; speed=0;
+  toast('💫 تگ شدی! از ورودی برگشتی؛ آبی '+faNum(warGame.playerScore)+' ـ نارنجی '+faNum(warGame.rivalScore));
+  if(warGame.rivalScore>=8) endWar(false);
+}
+function shootWar(){
+  if(warGame.mode!=='active'){ startWar(); return; }
+  if(warGame.reload>0){ toast('🔄 داری توپ فومی پر می‌کنی...'); return; }
+  if(warGame.cool>0) return;
+  warGame.cool=.42; warGame.ammo--;
+  const fx=Math.sin(heading),fz=Math.cos(heading);
+  let best=null,bd=31;
+  for(const b of warBots){
+    if(b.team!=='rival'||b.downT>0) continue;
+    const dx=b.mesh.position.x-player.position.x,dz=b.mesh.position.z-player.position.z;
+    const d=Math.hypot(dx,dz);
+    if(d<bd&&(dx*fx+dz*fz)/(d||1)>.86){ // توپ فومی با قوس از روی سنگر بادی رد می‌شود
+      best=b; bd=d;
+    }
+  }
+  const tx=best?best.mesh.position.x:player.position.x+fx*30;
+  const tz=best?best.mesh.position.z:player.position.z+fz*30;
+  spawnFoam('player',player.position.x+fx*.7,player.position.z+fz*.7,tx,tz,best);
+  beep(920,.07,'square',.055);
+  if(warGame.ammo<=0){ warGame.ammo=12; warGame.reload=1.25; toast('🔄 خشاب فومی خالی شد؛ پرش می‌کنم'); }
+}
+function updateWar(dt,t,focus){
+  for(const b of warBots) b.mesh.visible=b.mesh.position.distanceTo(focus)<190;
+  if(warGame.mode!=='active'){
+    for(const b of warBots){
+      b.mesh.position.y=Math.abs(Math.sin(t*2+b.phase))*.03;
+      animateWalk(b.mesh,t+b.phase,0);
+    }
+    return;
+  }
+  if(driving||taxiState==='riding'||
+     Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)>40){
+    endWar(true); return;
+  }
+  warGame.timer-=dt; warGame.cool=Math.max(0,warGame.cool-dt);
+  warGame.reload=Math.max(0,warGame.reload-dt);
+  warGame.invuln=Math.max(0,warGame.invuln-dt);
+  warGame.toastT-=dt;
+  if(warGame.toastT<=0){
+    warGame.toastT=15;
+    toast('🎯 آبی '+faNum(warGame.playerScore)+' ـ نارنجی '+faNum(warGame.rivalScore)+
+      ' • '+faNum(Math.ceil(warGame.timer))+' ثانیه • سپر '+faNum(warGame.shield));
+  }
+  if(warGame.timer<=0){ endWar(false); return; }
+  for(const b of warBots){
+    if(b.downT>0){
+      b.downT-=dt;
+      if(b.downT<=0){
+        b.mesh.position.set(b.baseX,0,b.baseZ); b.mesh.rotation.x=0;
+        b.target=arenaCoverPoint(); toast(b.team==='rival'?'🟠 حریف برگشت!':'🔵 هم‌تیمی برگشت!');
+      }
+      continue;
+    }
+    b.moveT-=dt;
+    const dx=b.target.x-b.mesh.position.x,dz=b.target.z-b.mesh.position.z;
+    const d=Math.hypot(dx,dz);
+    if(d<1.1||b.moveT<=0){ b.target=arenaCoverPoint(); b.moveT=2.5+Math.random()*3; }
+    const want=Math.atan2(dx,dz);
+    let dh=want-b.heading;
+    while(dh>Math.PI)dh-=Math.PI*2; while(dh<-Math.PI)dh+=Math.PI*2;
+    b.heading+=THREE.MathUtils.clamp(dh,-3.2*dt,3.2*dt);
+    const sp=b.team==='rival'?3.25:3.0;
+    b.mesh.position.x+=Math.sin(b.heading)*sp*dt;
+    b.mesh.position.z+=Math.cos(b.heading)*sp*dt;
+    b.mesh.position.x=THREE.MathUtils.clamp(b.mesh.position.x,ARENA.x-ARENA.hw+1,ARENA.x+ARENA.hw-1);
+    b.mesh.position.z=THREE.MathUtils.clamp(b.mesh.position.z,ARENA.z-ARENA.hd+1,ARENA.z+ARENA.hd-1);
+    collide(b.mesh.position,.5);
+    b.mesh.rotation.y=b.heading; b.mesh.position.y=0;
+    animateWalk(b.mesh,t+b.phase,1.15);
+    b.shootT-=dt;
+    if(b.shootT>0) continue;
+    if(b.team==='rival'){
+      b.shootT=1.7+Math.random()*1.5;
+      const pd=Math.hypot(player.position.x-b.mesh.position.x,player.position.z-b.mesh.position.z);
+      if(pd<31&&foamLOS(b.mesh.position.x,b.mesh.position.z,player.position.x,player.position.z)){
+        const lead=.28;
+        spawnFoam('rival',b.mesh.position.x,b.mesh.position.z,
+          player.position.x+Math.sin(heading)*speed*lead+(Math.random()-.5)*1.7,
+          player.position.z+Math.cos(heading)*speed*lead+(Math.random()-.5)*1.7,'player');
+        b.mesh.rotation.y=Math.atan2(player.position.x-b.mesh.position.x,player.position.z-b.mesh.position.z);
+      }
+    }else{
+      b.shootT=2.6+Math.random()*2.2;
+      const rivals=warBots.filter(o=>o.team==='rival'&&o.downT<=0&&
+        o.mesh.position.distanceTo(b.mesh.position)<29&&
+        foamLOS(b.mesh.position.x,b.mesh.position.z,o.mesh.position.x,o.mesh.position.z));
+      if(rivals.length){
+        const o=rivals[Math.floor(Math.random()*rivals.length)];
+        spawnFoam('mate',b.mesh.position.x,b.mesh.position.z,
+          o.mesh.position.x+(Math.random()-.5)*1.2,o.mesh.position.z+(Math.random()-.5)*1.2,o);
+        b.mesh.rotation.y=Math.atan2(o.mesh.position.x-b.mesh.position.x,o.mesh.position.z-b.mesh.position.z);
+      }
+    }
+  }
+  for(const f of foamBalls){
+    if(!f.active) continue;
+    f.age+=dt;
+    if(f.target&&typeof f.target==='object'&&f.target.downT<=0&&f.homing>0){
+      f.x1+=(f.target.mesh.position.x-f.x1)*f.homing;
+      f.z1+=(f.target.mesh.position.z-f.z1)*f.homing;
+    }
+    const k=Math.min(1,f.age/f.dur);
+    f.mesh.position.set(
+      f.x0+(f.x1-f.x0)*k,
+      f.y0+(f.y1-f.y0)*k+Math.sin(k*Math.PI)*.72,
+      f.z0+(f.z1-f.z0)*k);
+    let hit=false;
+    for(const c of arenaBarriers){
+      if(Math.abs(f.mesh.position.x-c.x)<c.hw+.15&&Math.abs(f.mesh.position.z-c.z)<c.hd+.15&&
+         f.mesh.position.y<1.45){ hit=true; break; }
+    }
+    if(!hit&&f.team==='rival'){
+      if(Math.hypot(f.mesh.position.x-player.position.x,f.mesh.position.z-player.position.z)<1.05){
+        hitWarPlayer(); hit=true;
+      }
+    }else if(!hit){
+      for(const b of warBots){
+        if(b.team!=='rival'||b.downT>0) continue;
+        if(Math.hypot(f.mesh.position.x-b.mesh.position.x,f.mesh.position.z-b.mesh.position.z)<1.05){
+          tagWarBot(b); hit=true; break;
+        }
+      }
+    }
+    if(hit||k>=1){ f.active=false; f.mesh.visible=false; }
+  }
+}
+
+/* --- دکمه هیجان و به‌روزرسانی همه بازی‌ها --- */
+function activityContext(zoneName){
+  if(zoneName&&zoneName.includes('اتاق فرار'))
+    return {priority:true,label:escapeGame.mode==='active'
+      ?(escapeGame.step>=3?'🚪<small>برو بیرون</small>':'🔐<small>بررسی سرنخ</small>')
+      :'🔐<small>شروع اتاق فرار</small>',run:funAction};
+  if(zoneName&&zoneName.includes('گیم‌نت'))
+    return {priority:true,label:gamenetGame.mode==='go'?'⚡<small>بزن!</small>'
+      :gamenetGame.mode==='wait'?'⏳<small>صبر کن</small>':'🎮<small>مسابقه واکنش</small>',run:funAction};
+  if(Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)<24)
+    return {priority:true,label:warGame.mode==='active'?'🎯<small>شلیک فومی</small>'
+      :'🎯<small>شروع جنگ فومی</small>',run:funAction};
+  return null;
+}
+function funAction(){
+  if(!started) return;
+  initAudio();
+  if(driving||taxiState==='riding'||taxiState==='boarding'){
+    toast('🎯 برای بازی هیجانی اول پیاده شو'); return;
+  }
+  const zoneName=activityZoneName();
+  if(zoneName&&zoneName.includes('اتاق فرار')){ escapePress(); return; }
+  if(zoneName&&zoneName.includes('گیم‌نت')){ gamenetPress(); return; }
+  if(Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)<24){ shootWar(); return; }
+  let best=null,bd=1e18;
+  for(const k in ACTIVITY_SPOTS){
+    const a=ACTIVITY_SPOTS[k],d=Math.hypot(player.position.x-a.x,player.position.z-a.z);
+    if(d<bd){ bd=d; best=a; }
+  }
+  toast(best.icon+' نزدیک‌ترین بازی: '+best.name+' • '+faNum(Math.round(bd))+' متر؛ با تاکسی هم می‌تونی بری 🚕');
+}
+document.getElementById('funBtn').addEventListener('click',funAction);
+addEventListener('keydown',e=>{ if(e.code==='KeyG'&&!e.repeat) funAction(); });
+let funBtnLabel='';
+function updateActivities(dt,t,focus,zoneName){
+  // اتاق فرار
+  paintEscapeLights(t);
+  if(escapeGame.mode==='active'&&started){
+    const inside=zoneName&&zoneName.includes('اتاق فرار');
+    if(!inside){
+      if(escapeGame.step>=escapeClues.length){
+        escapeGame.mode='idle'; paintEscapeLights();
+        awardActivity('escape',300,600000,'🏆 از اتاق فرار شهریاری فرار کردی! 🔐');
+      }else{
+        escapeGame.mode='idle'; paintEscapeLights();
+        toast('🔐 از اتاق فرار بیرون آمدی؛ معما از اول شروع می‌شود');
+      }
+    }else{
+      escapeGame.timer-=dt; escapeGame.toastT-=dt;
+      if(escapeGame.toastT<=0){
+        escapeGame.toastT=15;
+        toast('⏱️ اتاق فرار: '+faNum(Math.ceil(escapeGame.timer))+' ثانیه مانده');
+      }
+      if(escapeGame.timer<=0){
+        escapeGame.mode='idle'; paintEscapeLights();
+        toast('⏱️ وقت اتاق فرار تمام شد! دوباره دکمه بازی را بزن');
+        beep(220,.3,'square',.1);
+      }
+    }
+  }
+  // گیم‌نت
+  if(gamenetGame.mode!=='idle'&&started){
+    if(!(zoneName&&zoneName.includes('گیم‌نت'))){
+      gamenetGame.mode='idle'; paintGamenetScreens(0x2563eb,1.25);
+      toast('🎮 از گیم‌نت بیرون آمدی؛ مسابقه لغو شد');
+    }else{
+      gamenetGame.timer-=dt;
+      if(gamenetGame.mode==='wait'&&gamenetGame.timer<=0){
+        gamenetGame.mode='go'; gamenetGame.timer=.72;
+        paintGamenetScreens(0x22c55e,2.3); beep(1320,.12);
+        toast('⚡ سبز شد! همین حالا دکمه بازی را بزن!');
+      }else if(gamenetGame.mode==='go'&&gamenetGame.timer<=0){
+        gamenetGame.misses++; paintGamenetScreens(0xdc2626,1.4);
+        toast('🐢 دیر شد! مرحله بعد...');
+        nextGamenetRound();
+      }
+    }
+  }
+  updateWar(dt,t,focus);
+  const ctx=started&&!driving?activityContext(zoneName):null;
+  const label=ctx?ctx.label:'🎯<small>بازی</small>';
+  if(label!==funBtnLabel){
+    funBtnLabel=label;
+    document.getElementById('funBtn').innerHTML=label;
+  }
+}
+function activityObjective(kind){
+  if(kind==='escape') return escapeGame.mode==='active'
+    ?' • سرنخ '+faNum(Math.min(escapeGame.step+1,3))+'/۳ • ⏱️ '+faNum(Math.ceil(escapeGame.timer))
+    :' • دکمه 🎯 بازی را بزن';
+  if(kind==='gamenet') return gamenetGame.mode==='idle'
+    ?' • دکمه 🎯 بازی را بزن'
+    :' • مرحله '+faNum(gamenetGame.round)+'/۵ • برد '+faNum(gamenetGame.hits);
+  if(kind==='war') return warGame.mode==='active'
+    ?' • آبی '+faNum(warGame.playerScore)+' ـ نارنجی '+faNum(warGame.rivalScore)+
+     ' • سپر '+faNum(warGame.shield)+' • ⏱️ '+faNum(Math.ceil(warGame.timer))
+    :' • دکمه 🎯 بازی را بزن';
+  return '';
+}
+window.ARSIN_ACTIVITIES={spots:ACTIVITY_SPOTS,
+  get wins(){return {...activityWins};},
+  get escape(){return {...escapeGame};},
+  get gamenet(){return {...gamenetGame};},
+  get war(){return {...warGame,bots:warBots.length,rivals:warBots.filter(b=>b.team==='rival').length,
+    mates:warBots.filter(b=>b.team==='mate').length};},
+  funAction,startEscape,startGamenet,startWar,shootWar};
 
 /* ============ مراحل داستانی، پول و مأموریت‌های آزاد ============ */
 const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -2889,11 +3517,20 @@ const STORY=[
   {title:'🎉 مهمانی خانواده',reward:500,money:1000000,steps:[
     {text:'به خانه درستکار برگرد',type:'goto',x:HOME.x,z:HOME.z},
     {text:'با بابا حرف بزن',type:'talk',npc:'baba',x:-117,z:241.2}]},
+  {title:'🔐 اتاق فرار شهریاری',reward:420,money:800000,steps:[
+    {text:'به اتاق فرار شهریاری کنار خیام برو',type:'goto',x:ACTIVITY_SPOTS.escape.doorX,z:ACTIVITY_SPOTS.escape.doorZ},
+    {text:'سه سرنخ را پیدا کن و از اتاق فرار بیرون بیا',type:'activity',activity:'escape',x:ACTIVITY_SPOTS.escape.x,z:ACTIVITY_SPOTS.escape.z}]},
+  {title:'🎮 مسابقه گیم‌نت شهریاری',reward:420,money:800000,steps:[
+    {text:'به گیم‌نت شهریاری در سرداران برو',type:'goto',x:ACTIVITY_SPOTS.gamenet.doorX,z:ACTIVITY_SPOTS.gamenet.doorZ},
+    {text:'مسابقه واکنش گیم‌نت را ببر',type:'activity',activity:'gamenet',x:ACTIVITY_SPOTS.gamenet.x,z:ACTIVITY_SPOTS.gamenet.z}]},
+  {title:'🎯 جنگ فومی شهریاری',reward:550,money:1100000,steps:[
+    {text:'به میدان جنگ فومی پارک آزادگان برو',type:'goto',x:ACTIVITY_SPOTS.war.doorX,z:ACTIVITY_SPOTS.war.doorZ},
+    {text:'با تیم آبی جنگ فومی را ببر',type:'activity',activity:'war',x:ACTIVITY_SPOTS.war.x,z:ACTIVITY_SPOTS.war.z}]},
 ];
-let mission=null, missionStep=0, missionTimer=0, missionPoint=0, missionTaxiFlag=false, missionTextT=0;
+let mission=null, missionStep=0, missionTimer=0, missionPoint=0, missionTaxiFlag=false, missionTextT=0, missionActivityBase=0;
 let contextAction=null;
 function endlessMission(){
-  const kinds=['delivery','race','visit'];
+  const kinds=['delivery','race','visit','fun'];
   const kind=kinds[missionsDone%kinds.length];
   const hood=pick(NEIGHBORHOODS), hood2=pick(NEIGHBORHOODS);
   const lvl=1+Math.floor(missionsDone/6);
@@ -2902,6 +3539,14 @@ function endlessMission(){
       points:[[hood.x,hood.z],[hood2.x,hood2.z],[SQUARE.x+14,SQUARE.z+10],[PARK.x,PARK.z]]}]};
   if(kind==='visit') return {title:'🗺️ گشت '+hood.name,reward:200+40*lvl,money:300000+80000*lvl,
     steps:[{text:'به محله '+hood.name+' برو',type:'goto',x:hood.x,z:hood.z}]};
+  if(kind==='fun'){
+    const acts=['escape','gamenet','war'];
+    const act=acts[Math.floor(missionsDone/4)%acts.length], spot=ACTIVITY_SPOTS[act];
+    return {title:spot.icon+' '+spot.name,reward:380+60*lvl,money:700000+120000*lvl,steps:[
+      {text:'به '+spot.name+' برو',type:'goto',x:spot.doorX,z:spot.doorZ},
+      {text:act==='escape'?'سه سرنخ را پیدا کن و فرار کن':act==='gamenet'?'مسابقه واکنش را ببر':'جنگ فومی را با تیم آبی ببر',
+       type:'activity',activity:act,x:spot.x,z:spot.z}]};
+  }
   return {title:'📦 تحویل بار',reward:220+40*lvl,money:350000+80000*lvl,steps:[
     {text:'بار را از '+hood.name+' بردار',type:'goto',x:hood.x,z:hood.z},
     {text:'بار را به '+hood2.name+' برسان',type:'goto',x:hood2.x,z:hood2.z,time:280}]};
@@ -2917,7 +3562,7 @@ function refreshMissionMarker(){
   const pos=stepTargetPos(step);
   if(pos) target.position.set(pos[0],0,pos[1]);
   const col=step.type==='checkpoints'?0xff4757:step.type==='talk'?0x38bdf8:
-            step.type==='taxi'?0xffd60a:0x2ee66b;
+            step.type==='taxi'?0xffd60a:step.type==='activity'?0xe879f9:0x2ee66b;
   ring.material.color.setHex(col); ring.material.emissive.setHex(col);
   beam.material.color.setHex(col);
 }
@@ -2933,12 +3578,14 @@ function missionObjectiveText(focus){
     extra+=' • حلقه '+faNum(missionPoint+1)+'/'+faNum(step.points.length);
   if(missionTimer>0) extra+=' • ⏱️ '+faNum(Math.ceil(missionTimer))+' ثانیه';
   if(step.needCar&&!driving) extra+=' • اول سوار ماشین شو 🚗';
+  if(step.type==='activity') extra+=activityObjective(step.activity);
   return mission.title+' — '+step.text+extra;
 }
 function startMission(){
   mission=storyIdx<STORY.length?STORY[storyIdx]:endlessMission();
   missionStep=0; missionPoint=0; missionTaxiFlag=false;
   const step=currentStep();
+  missionActivityBase=step&&step.type==='activity'?activityWins[step.activity]:0;
   missionTimer=step&&step.time?step.time:0;
   refreshMissionMarker();
   document.getElementById('missionText').textContent=missionObjectiveText(null);
@@ -2959,6 +3606,7 @@ function advanceStep(){
   if(missionStep>=mission.steps.length){ completeMission(); return; }
   const step=currentStep();
   missionTimer=step.time||0;
+  missionActivityBase=step.type==='activity'?activityWins[step.activity]:0;
   refreshMissionMarker();
   toast('🎯 '+step.text);
   beep(990,.13);
@@ -3002,6 +3650,8 @@ function updateMission(dt,focus){
   } else if(step.type==='taxi'){
     if(taxiState==='riding') missionTaxiFlag=true;
     if(missionTaxiFlag&&taxiState==='idle'&&dist<24) advanceStep();
+  } else if(step.type==='activity'){
+    if(activityWins[step.activity]>missionActivityBase) advanceStep();
   }
 }
 function newMission(){ // سازگاری با سوار/پیاده شدن: مرحله داستانی ریست نمی‌شود
@@ -3404,6 +4054,9 @@ const taxiDests=[{name:'🏠 خانه ما ـ درستکار',x:-118.8,z:230.4},
   {name:'میدان انقلاب (ایالت)',x:SQUARE.x,z:SQUARE.z},
   ...NEIGHBORHOODS.map(n=>({name:'محله '+n.name,x:n.x,z:n.z})),
   ...EXTRA_PARKS.map(P=>({name:P.name,x:P.x,z:P.z})),
+  {name:'🔐 اتاق فرار شهریاری',x:ACTIVITY_SPOTS.escape.doorX,z:ACTIVITY_SPOTS.escape.doorZ},
+  {name:'🎮 گیم‌نت شهریاری سرداران',x:ACTIVITY_SPOTS.gamenet.doorX,z:ACTIVITY_SPOTS.gamenet.doorZ},
+  {name:'🎯 جنگ فومی شهریاری',x:ACTIVITY_SPOTS.war.doorX,z:ACTIVITY_SPOTS.war.doorZ},
   {name:'پارک ائللر باغی',x:PARK.x,z:PARK.z},{name:'بازار تاریخی',x:-81,z:-3.6},
   {name:'دریاچه ارومیه',x:410.4,z:75.6}];
 function renderTaxiList(q=''){
@@ -3458,6 +4111,12 @@ function drawMinimap(px,pz){
     mm.beginPath(); mm.arc(X(L.x),Y(L.z),13*scale,0,7); mm.fill(); }
   mm.fillStyle='#ffd166';
   for(const L of LANDMARKS){ mm.beginPath(); mm.arc(X(L.x),Y(L.z),3,0,7); mm.fill(); }
+  for(const [ax,az,acol] of [[ACTIVITY_SPOTS.escape.x,ACTIVITY_SPOTS.escape.z,'#e879f9'],
+      [ACTIVITY_SPOTS.gamenet.x,ACTIVITY_SPOTS.gamenet.z,'#38bdf8'],
+      [ACTIVITY_SPOTS.war.x,ACTIVITY_SPOTS.war.z,'#fb923c']]){
+    mm.fillStyle=acol; mm.beginPath(); mm.arc(X(ax),Y(az),5,0,7); mm.fill();
+    mm.strokeStyle='#fff'; mm.lineWidth=1.5; mm.stroke();
+  }
   mm.textAlign='center'; mm.shadowColor='rgba(0,0,0,.8)'; mm.shadowBlur=3;
   mm.fillStyle='#fff'; mm.font='bold 9px Tahoma';
   mm.fillText('میدان انقلاب',X(SQUARE.x),Y(SQUARE.z-29));
@@ -3476,6 +4135,9 @@ function drawMinimap(px,pz){
   mm.fillText('صفایی',X(PARK3.x),Y(PARK3.z+18)); mm.fillText('برج درستکار',X(-140.4),Y(172.8));
   mm.fillText('مولوی',X(-153),Y(320.4)); mm.fillText('جام‌جم',X(-338.4),Y(212.4));
   mm.fillText('والفجر',X(111.6),Y(90)); mm.fillText('شهرچای',X(14.4),Y(176.4));
+  mm.fillStyle='#f0abfc'; mm.fillText('🔐 اتاق فرار',X(ACTIVITY_SPOTS.escape.x),Y(ACTIVITY_SPOTS.escape.z-13));
+  mm.fillStyle='#7dd3fc'; mm.fillText('🎮 گیم‌نت',X(ACTIVITY_SPOTS.gamenet.x),Y(ACTIVITY_SPOTS.gamenet.z-13));
+  mm.fillStyle='#fdba74'; mm.fillText('🎯 جنگ فومی',X(ACTIVITY_SPOTS.war.x),Y(ACTIVITY_SPOTS.war.z+17));
   mm.shadowBlur=0;
   mm.fillStyle='#fff'; mm.font='bold 11px Tahoma'; mm.fillText('شمال ↑',S-28,14);
   mm.strokeStyle='rgba(77,255,136,.75)'; mm.lineWidth=2; mm.setLineDash([5,4]);
@@ -4564,8 +5226,13 @@ function animate(){
       toast('🔧 ماشین تعمیر شد! -'+faMoney(cost)); beep(880,.18);
     }};
   }
+  if(started && !driving){
+    const actCtx=activityContext(currentZone);
+    if(actCtx) contextAction=actCtx;
+  }
   talkBtn.style.display=((nearPerson||contextAction)&&started)?'flex':'none';
-  if(nearPerson) talkBtn.innerHTML='💬<small>'+nearPerson.name+'</small>';
+  if(contextAction&&contextAction.priority) talkBtn.innerHTML=contextAction.label;
+  else if(nearPerson) talkBtn.innerHTML='💬<small>'+nearPerson.name+'</small>';
   else if(contextAction) talkBtn.innerHTML=contextAction.label;
   if(started) updateTaxi(dt);
   const focus=taxiState==='riding'?taxiMesh.position:(driving?driving.mesh.position:player.position);
@@ -4672,6 +5339,7 @@ function animate(){
   const inside=!!zone;
   if(started && zone && currentZone!==zone.name){ currentZone=zone.name; toast('وارد '+zone.name+' شدی 🏠'); beep(740,.12); }
   if(started && !zone && currentZone){ currentZone=null; toast('از ساختمان اومدی بیرون 🚶'); }
+  updateActivities(dt,t,focus,zone?zone.name:null);
   player.visible=camMode!==3&&!driving&&taxiState!=='riding';
   if(camMode===3){
     // 👁️ دید چشم: دوربین دقیقاً جای چشم بازیکن/راننده است
@@ -4743,7 +5411,7 @@ window.ARSIN_TEST={NEIGHBORHOODS,ROADS_V,ROADS_H,DIAG_ROADS,CITY,HALF,HOME,SQUAR
   taxiRouteTo,taxiStep,snapToRoad,isSeriousCrime,addWanted,
   getWanted:()=>wanted,getCops:()=>cops.map(c=>({mode:c.mode,visible:c.mesh.visible})),
   getStarted:()=>started,getCamMode:()=>camMode,cycleCamera,season:()=>window.ARSIN_SEASON,updatePolice:(dt,t)=>updatePoliceFightTalk(dt,t),fabric:()=>window.ARSIN_FABRIC,
-  signBoards:()=>SIGN_BOARDS.length,segments:()=>FABRIC_SEGMENTS};
+  signBoards:()=>SIGN_BOARDS.length,segments:()=>FABRIC_SEGMENTS,activities:()=>window.ARSIN_ACTIVITIES};
 animate();
 
 function onResize(){
