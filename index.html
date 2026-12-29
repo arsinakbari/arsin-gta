@@ -24,15 +24,20 @@
   #toast{bottom:31vh;right:50%;transform:translateX(50%);font-size:17px;font-weight:800;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
   #speed{bottom:calc(118px + env(safe-area-inset-bottom));left:14px;font-size:13px;text-align:center}
   #speed b{display:block;font-size:28px;color:#ffd166;line-height:1}
-  #controls{position:fixed;inset:auto 0 calc(12px + env(safe-area-inset-bottom)) 0;z-index:20;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;pointer-events:none}
-  .cluster{display:flex;gap:10px;align-items:flex-end}
-  .btn{pointer-events:auto;width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  #controls{position:fixed;inset:0;z-index:20;pointer-events:none;direction:ltr}
+  .cluster{position:absolute;display:flex;gap:8px;align-items:flex-end}
+  .steer{left:calc(10px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))}
+  .pedals{right:calc(10px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
+  .actions{right:calc(10px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));gap:6px}
+  .actions .btn{width:50px;height:50px;font-size:19px}
+  .actions .btn small{font-size:8px}
+  .btn{pointer-events:auto;width:58px;height:58px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.35);
        touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
        background:rgba(10,16,32,.55);backdrop-filter:blur(6px);color:#fff;font-size:24px;font-family:inherit;
        display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
   .btn small{font-size:10px;opacity:.9}
   .btn:active,.btn.on{background:rgba(255,209,102,.75);color:#111}
-  .btn.big{width:90px;height:90px;font-size:30px}
+  .btn.big{width:70px;height:70px;font-size:26px}
   #btnNitro{background:rgba(190,60,10,.6)}
   #enterBtn{background:rgba(20,120,60,.65)}
   #start{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
@@ -77,32 +82,39 @@
   @media (min-width:900px){ .btn{width:62px;height:62px} .btn.big{width:76px;height:76px} #minimap{width:132px;height:132px} }
   /* گوشی عمودی: دکمه‌های بزرگ دو طرف، HUD جمع‌وجور */
   @media (orientation:portrait) and (max-width:640px){
-    #title{font-size:14px} #title small{display:none}
-    #stats{font-size:11px;min-width:86px;line-height:1.6}
-    #minimap{width:82px;height:82px}
-    #mission{top:calc(150px + env(safe-area-inset-top));max-width:56vw;font-size:11px}
-    #minimapWrap{top:calc(64px + env(safe-area-inset-top))}
-    #controls{padding:0 10px;gap:6px}
-    .cluster{gap:8px;flex-wrap:wrap;justify-content:center;max-width:52vw}
-    .btn{width:68px;height:68px;font-size:23px}
-    .btn.big{width:84px;height:84px}
-    #speed{bottom:calc(258px + env(safe-area-inset-bottom))}
+    #topbar{top:calc(8px + env(safe-area-inset-top));right:8px;left:8px;gap:6px}
+    #title{font-size:13px;padding:6px 9px} #title small{display:none}
+    #stats{font-size:11px;min-width:78px;line-height:1.55;padding:6px 9px}
+    #minimap{width:72px;height:72px}
+    #mission{top:calc(58px + env(safe-area-inset-top));right:8px;max-width:calc(100vw - 104px);font-size:11px;padding:6px 9px}
+    #minimapWrap{top:calc(58px + env(safe-area-inset-top));left:8px}
+    .btn{width:56px;height:56px;font-size:21px}
+    .btn.big{width:68px;height:68px;font-size:25px}
+    .actions{bottom:calc(94px + env(safe-area-inset-bottom))}
+    .actions .btn{width:48px;height:48px;font-size:18px}
+    #speed{bottom:calc(158px + env(safe-area-inset-bottom));left:10px;padding:5px 8px;font-size:11px}
+    #speed b{font-size:21px}
     #toast{white-space:normal;width:92vw;font-size:15px}
-    #social{bottom:calc(190px + env(safe-area-inset-bottom))}
-    #msgs{height:150px}
+    #social{bottom:calc(150px + env(safe-area-inset-bottom))}
+    #msgs{height:140px}
   }
   /* گوشی افقی: HUD کوتاه تا صفحه بازی دیده شود */
   @media (orientation:landscape) and (max-height:520px){
-    #title{font-size:13px} #title small{display:none}
-    #stats{font-size:11px;min-width:90px;line-height:1.5}
-    #minimap{width:76px;height:76px}
-    #mission{top:calc(58px + env(safe-area-inset-top));font-size:11px}
-    #minimapWrap{top:calc(98px + env(safe-area-inset-top))}
-    .btn{width:62px;height:62px;font-size:21px}
-    .btn.big{width:76px;height:76px}
-    #speed{bottom:calc(96px + env(safe-area-inset-bottom))}
-    #social{bottom:calc(92px + env(safe-area-inset-bottom))}
-    #msgs{height:110px}
+    #topbar{top:calc(6px + env(safe-area-inset-top));right:8px;left:8px;gap:6px}
+    #title{font-size:12px;padding:5px 8px} #title small{display:none}
+    #stats{font-size:11px;min-width:82px;line-height:1.45;padding:5px 8px}
+    #minimap{width:64px;height:64px}
+    #mission{top:calc(50px + env(safe-area-inset-top));right:8px;font-size:11px;padding:5px 8px;max-width:52vw}
+    #minimapWrap{top:calc(50px + env(safe-area-inset-top));left:8px}
+    .btn{width:52px;height:52px;font-size:20px}
+    .btn.big{width:62px;height:62px;font-size:23px}
+    .steer,.pedals{bottom:calc(10px + env(safe-area-inset-bottom))}
+    .actions{bottom:calc(84px + env(safe-area-inset-bottom))}
+    .actions .btn{width:44px;height:44px;font-size:17px}
+    #speed{bottom:calc(140px + env(safe-area-inset-bottom));left:10px;padding:4px 7px;font-size:11px}
+    #speed b{font-size:19px}
+    #social{bottom:calc(84px + env(safe-area-inset-bottom))}
+    #msgs{height:100px}
     #start{gap:8px} #start p{font-size:13px;line-height:1.7}
   }
 </style>
@@ -124,15 +136,17 @@
 <div class="hud panel" id="speed"><b id="kmh">0</b>کیلومتر/ساعت</div>
 
 <div id="controls">
-  <div class="cluster">
-    <button class="btn" id="btnRight">▶<small>راست</small></button>
+  <div class="cluster steer">
     <button class="btn" id="btnLeft">◀<small>چپ</small></button>
+    <button class="btn" id="btnRight">▶<small>راست</small></button>
   </div>
-  <div class="cluster">
+  <div class="cluster actions">
     <button class="btn" id="phoneBtn">📱<small>گوشی</small></button>
     <button class="btn" id="talkBtn">💬<small>حرف بزن</small></button>
     <button class="btn" id="enterBtn">🚗<small>سوار/پیاده</small></button>
-    <button class="btn" id="btnNitro">🔥<small>نیترو/دویدن</small></button>
+    <button class="btn" id="btnNitro">🔥<small>نیترو</small></button>
+  </div>
+  <div class="cluster pedals">
     <button class="btn" id="btnBrake">🛑<small>ترمز</small></button>
     <button class="btn big" id="btnGas">⬆<small>گاز</small></button>
   </div>
