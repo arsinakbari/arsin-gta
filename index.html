@@ -297,11 +297,11 @@
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
   <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه؛ هر محله کوچه‌های خودش را دارد با خانه در دو طرف کوچه و مغازه‌های تابلودار بر خیابان اصلی محله.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
-     ۲۴ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پولت ∞ بی‌نهایت است، هرچه خواستی مثل بازار واقعی خرید کن: موبایل‌فروشی سرداران (آیفون هم هست 📱)، بوتیک و کفش خیام، نمایشگاه ماشین آزادگان و املاک درستکار؛ گوشی و ماشین و خانه و کفش و لباس و استایل بخر و استفاده کن، با دوربین گوشی تو شهر عکس بگیر و شهر را با روز و شب و ترافیک زنده بگرد!</p>
+     ۲۵ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پولت ∞ بی‌نهایت است، هرچه خواستی مثل بازار واقعی خرید کن: موبایل‌فروشی سرداران (آیفون هم هست 📱)، بوتیک و کفش خیام، نمایشگاه ماشین آزادگان و املاک درستکار؛ گوشی و ماشین و خانه و کفش و لباس و استایل بخر و استفاده کن؛ پنت‌هاوس استادان را که خریدی از لابی با آسانسور 🛗 برو بالای برج، زن و خانواده‌ات آنجا زندگی می‌کنند 🌆، با دوربین گوشی تو شهر عکس بگیر؛ تو کلاب رقص آزادگان آهنگ‌های ساخته‌شده در بازی به سبک تی‌ام و شایان یو چرخه‌ای پخش می‌شود 🎵 و شهر را با روز و شب و ترافیک زنده بگرد!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
-  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • G بازی هیجانی و گروهی 🎯 • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
+  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • G بازی هیجانی و گروهی 🎯 • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️ • نسخه پنت‌هاوس 🛗<br>داده نقشه: © OpenStreetMap contributors</div>
 </div>
 
 <script type="module">
@@ -1404,6 +1404,207 @@ function enterableBuilding(spot){
   enterableZones.push({x:spot.x,z:spot.z,hw:D/2,hd:W/2,name:spot.name});
 }
 for(const spot of ENTERABLE_SPOTS) enterableBuilding(spot);
+
+/* ============ پنت‌هاوس استادان: برج، لابی، آسانسور و خانه بالای برج ============
+   برج کنار بلوار استادان است؛ از در غربی وارد لابی می‌شوی، با آسانسور شیشه‌ای
+   شرقی تا طبقه بالا می‌روی و داخل پنت‌هاوس (تراس، نشیمن، آشپزخانه) می‌شوی.
+   برخوردها بازه ارتفاع دارند تا دیوار لابی جلوی راه رفتن در پنت‌هاوس را نگیرد. */
+const PENT={x:-208,z:122,topY:36,cabinY:0,targetY:0,riding:false,moving:false,
+  doorOpen:1,owned:false,familyHome:false,cabin:null,doorL:null,doorR:null,
+  shaftDoorX:-203,shaftDoorZ:115.75,doorX:-220,doorZ:122};
+function zoneAt(x,pz,y){
+  return enterableZones.find(zn=>Math.abs(x-zn.x)<zn.hw&&Math.abs(pz-zn.z)<zn.hd&&
+    (zn.y0===undefined||(y>=zn.y0&&y<=zn.y1)))||null;
+}
+{
+  const g=new THREE.Group(); g.position.set(PENT.x,0,PENT.z); scene.add(g);
+  const fi=Math.floor(rnd()*facades.length);
+  const outer=new THREE.MeshStandardMaterial({map:facades[fi],normalMap:facadeN[fi],
+    normalScale:new THREE.Vector2(.55,.55),roughnessMap:facadeR[fi],aoMap:facadeAO[fi],
+    roughness:.9,envMapIntensity:.35,color:0xf3eadc});
+  const inner=new THREE.MeshStandardMaterial({map:innerWallTex,roughness:.95});
+  const marble=new THREE.MeshPhysicalMaterial({map:floorTex,normalMap:floorN,
+    roughnessMap:floorR,aoMap:floorAO,roughness:.45,clearcoat:.8,envMapIntensity:.8});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x9fd4e8,roughness:.08,metalness:.25,
+    transparent:true,opacity:.42,clearcoat:1,envMapIntensity:1.9,side:THREE.DoubleSide});
+  const goldMat=new THREE.MeshStandardMaterial({color:0xf2b134,roughness:.35,metalness:.7});
+  const addCol=(lx,lz,hw,hd,y0,y1)=>colliders.push({x:PENT.x+lx,z:PENT.z+lz,hw,hd,y0,y1});
+  const wallBox=(w,h,d,x,y,z,mat)=>{ const m=box(g,w,h,d,mat||outer,x,y,z); return m; };
+  // کف لابی و سقف آن (بدنه برج از بالای لابی شروع می‌شود)
+  const lobbyFloor=new THREE.Mesh(new THREE.PlaneGeometry(20,18),marble);
+  lobbyFloor.rotation.x=-Math.PI/2; lobbyFloor.position.y=.06; lobbyFloor.receiveShadow=true; g.add(lobbyFloor);
+  // دیوارهای لابی: غربی با در ورودی، بقیه بسته
+  wallBox(.5,4.4,7.4,-10,2.2,-5.3); addCol(-10,-5.3,.35,3.8,-1,4.4);
+  wallBox(.5,4.4,7.4,-10,2.2,5.3);  addCol(-10,5.3,.35,3.8,-1,4.4);
+  wallBox(.5,1.2,3.2,-10,3.8,0); // سردر بالای در
+  wallBox(20,4.4,.5,0,2.2,-9); addCol(0,-9,10.2,.35,-1,4.4);
+  wallBox(20,4.4,.5,0,2.2,9);  addCol(0,9,10.2,.35,-1,4.4);
+  wallBox(.5,4.4,13.6,10,2.2,2.2); addCol(10,2.2,.35,6.9,-1,4.4); // شرقی، کنار چاه آسانسور شیشه‌ای است
+  // بدنه اصلی برج (غربی) و دال‌های شرقی کنار چاه آسانسور
+  const tower=new THREE.Mesh(new THREE.BoxGeometry(14.6,31.6,18),
+    [outer,outer,roofMat,roofMat,outer,outer]);
+  tower.position.set(-2.7,4.4+15.8,0); tower.castShadow=tower.receiveShadow=true; g.add(tower);
+  addCol(-2.7,0,7.4,9.1,4.4,35.4);
+  for(const sy of [10,16,22,28,34]){
+    wallBox(5.4,.35,13.6,7.3,sy,2.2,inner);
+    wallBox(.18,1.0,13.6,9.9,sy+.65,2.2,glass); // نرده شیشه‌ای بالکن‌های شرقی
+  }
+  addCol(7.3,2.2,2.8,6.9,4.4,35.4);
+  wallBox(5.4,.4,18,7.3,4.4,0,inner); // سقف لابی در بخش شرقی (چاه آسانسور باز می‌ماند)
+  // چاه آسانسور شیشه‌ای شرقی: دیوار غربی با در در لابی و پنت‌هاوس، بقیه شیشه
+  wallBox(.4,40,1.1,5,20,-8.05,inner); addCol(5,-8.05,.3,.65,-1,41);
+  wallBox(.4,40,1.1,5,20,-4.55,inner); addCol(5,-4.55,.3,.65,-1,41);
+  wallBox(.4,31.6,2.4,5,20.2,-6.3,glass); addCol(5,-6.3,.3,1.3,4.4,35.4); // بین دو طبقه بسته است
+  wallBox(4.6,40,.4,7.3,20,-4,inner); addCol(7.3,-4,2.4,.3,-1,41);
+  const shaftGlass=new THREE.Mesh(new THREE.PlaneGeometry(4.5,40),glass);
+  shaftGlass.rotation.y=Math.PI/2; shaftGlass.position.set(9.85,20,-6.3); g.add(shaftGlass);
+  wallBox(.4,40,.4,9.85,20,-8.5,goldMat); wallBox(.4,40,.4,9.85,20,-4.1,goldMat);
+  addCol(9.85,-6.3,.3,2.4,-1,41);
+  // تابلوهای برج و ورودی و لابی
+  const towerSign=new THREE.Mesh(new THREE.PlaneGeometry(13,2.6),
+    new THREE.MeshStandardMaterial({map:signTex('🌆 پنت‌هاوس استادان','#581c87','#fde68a'),
+      emissive:0x3b0764,emissiveIntensity:.8}));
+  towerSign.rotation.y=-Math.PI/2; towerSign.position.set(-10.15,30,0); g.add(towerSign);
+  const entrySign=new THREE.Mesh(new THREE.PlaneGeometry(7.5,1.7),
+    new THREE.MeshStandardMaterial({map:signTex('🌆 پنت‌هاوس استادان ـ لابی','#581c87','#fff'),
+      emissive:0x3b0764,emissiveIntensity:.7}));
+  entrySign.rotation.y=-Math.PI/2; entrySign.position.set(-10.35,5.1,0); g.add(entrySign);
+  const enterSign=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.62),
+    new THREE.MeshStandardMaterial({map:signTex('ورود ➜','#16a34a'),emissive:0x1a5c2e,
+      emissiveIntensity:.7,side:THREE.DoubleSide}));
+  enterSign.rotation.y=-Math.PI/2; enterSign.position.set(-10.35,2.6,2.6); g.add(enterSign);
+  const lobbySign=new THREE.Mesh(new THREE.PlaneGeometry(8,1.6),
+    new THREE.MeshStandardMaterial({map:signTex('🛎️ لابی پنت‌هاوس استادان','#14532d','#bbf7d0'),
+      emissive:0x14532d,emissiveIntensity:.55}));
+  lobbySign.rotation.y=-Math.PI/2; lobbySign.position.set(4.55,3.4,3.5); g.add(lobbySign);
+  const liftSign=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.0),
+    new THREE.MeshStandardMaterial({map:signTex('🛗 آسانسور','#111827','#7dd3fc',true),
+      emissive:0x0e2a3a,emissiveIntensity:.9,side:THREE.DoubleSide}));
+  liftSign.rotation.y=-Math.PI/2; liftSign.position.set(4.72,3.55,-6.3); g.add(liftSign);
+  const liftSignTop=liftSign.clone(); liftSignTop.position.y=PENT.topY+3.55; g.add(liftSignTop);
+  // در شیشه‌ای ورودی لابی (مثل بقیه ساختمان‌های قابل ورود باز می‌شود)
+  const pivot=new THREE.Group(); pivot.position.set(-10,0,-1.6); g.add(pivot);
+  const doorMesh=new THREE.Mesh(new THREE.BoxGeometry(.09,3.2,3.2),
+    new THREE.MeshPhysicalMaterial({color:0xbfe0ee,roughness:.08,metalness:.3,transparent:true,
+      opacity:.55,clearcoat:1,envMapIntensity:2}));
+  doorMesh.position.set(0,1.6,1.6); doorMesh.castShadow=true; pivot.add(doorMesh);
+  box(pivot,.13,.16,3.2,darkWoodMat,0,3.12,1.6); box(pivot,.13,.16,3.2,darkWoodMat,0,.12,1.6);
+  doors.push({pivot,angle:0,x:PENT.x-10,z:PENT.z,name:'لابی پنت‌هاوس استادان'});
+  // دکور لابی: میز پذیرش، مبل، گلدان، فرش و لوستر
+  const lobbyInner=new THREE.Group(); g.add(lobbyInner);
+  box(lobbyInner,4.6,1.1,1.0,darkWoodMat,1.5,.55,4.6); addCol(1.5,4.6,2.4,.6,-1,4.4);
+  box(lobbyInner,4.8,.1,1.2,goldMat,1.5,1.15,4.6);
+  const sofaMat=new THREE.MeshStandardMaterial({color:0x581c87,roughness:.95});
+  box(lobbyInner,3.6,.75,1.2,sofaMat,-5.5,.45,-5.5); box(lobbyInner,3.6,.9,.3,sofaMat,-5.5,.95,-6.05);
+  addCol(-5.5,-5.6,1.9,.75,-1,4.4);
+  box(lobbyInner,1.2,.75,3.2,sofaMat,-7.8,.45,4.5); addCol(-7.8,4.5,.75,1.7,-1,4.4);
+  const rug=new THREE.Mesh(new THREE.PlaneGeometry(7,5),
+    new THREE.MeshStandardMaterial({color:0x581c87,roughness:1}));
+  rug.rotation.x=-Math.PI/2; rug.position.set(-2,.09,0); rug.receiveShadow=true; lobbyInner.add(rug);
+  for(const [px,pz] of [[-8.6,-7.6],[-8.6,7.6],[3.6,-7.8]]){
+    const pot=new THREE.Mesh(new THREE.CylinderGeometry(.5,.38,.8,14),
+      new THREE.MeshStandardMaterial({color:0x92400e,roughness:.9}));
+    pot.position.set(px,.4,pz); pot.castShadow=true; lobbyInner.add(pot);
+    const leaves=new THREE.Mesh(new THREE.SphereGeometry(.85,18,14),
+      new THREE.MeshStandardMaterial({color:0x2e7d32,roughness:.95}));
+    leaves.position.set(px,1.55,pz); leaves.castShadow=true; lobbyInner.add(leaves);
+    addCol(px,pz,.6,.6,-1,4.4);
+  }
+  for(const lx of [-5,0,3]){
+    const lamp=new THREE.Mesh(new THREE.SphereGeometry(.3,22,16),
+      new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:1.9}));
+    lamp.position.set(lx,3.7,0); lobbyInner.add(lamp);
+  }
+  const lobbyLight=new THREE.PointLight(0xffe2b0,0,30,1.6);
+  lobbyLight.position.set(-2,3.6,0); g.add(lobbyLight);
+  interiorLights.push({light:lobbyLight,x:PENT.x,z:PENT.z});
+  enterableInners.push({g:lobbyInner,x:PENT.x,z:PENT.z});
+  enterableZones.push({x:PENT.x,z:PENT.z,hw:10,hd:9,name:'لابی پنت‌هاوس استادان',y0:-1,y1:5});
+  // کابین آسانسور: کف و سقف و دیوار شیشه‌ای و درهای کشویی غربی
+  const cabin=new THREE.Group(); cabin.position.set(7.25,0,-6.3); g.add(cabin);
+  box(cabin,4.3,.18,4.1,darkWoodMat,0,.09,0);
+  box(cabin,4.3,.16,4.1,steelMat,0,3.35,0);
+  box(cabin,.14,3.3,4.1,glass,2.1,1.7,0);
+  box(cabin,4.3,3.3,.14,glass,0,1.7,-2.0);
+  box(cabin,4.3,3.3,.14,glass,0,1.7,2.0);
+  box(cabin,.12,3.3,.7,steelMat,-2.1,1.7,-1.72); box(cabin,.12,3.3,.7,steelMat,-2.1,1.7,1.72);
+  const doorMat=new THREE.MeshPhysicalMaterial({color:0xd7dee6,roughness:.22,metalness:.75,clearcoat:1});
+  PENT.doorL=box(cabin,.1,3.15,1.22,doorMat,-2.12,1.62,-.62);
+  PENT.doorR=box(cabin,.1,3.15,1.22,doorMat,-2.12,1.62,.62);
+  const cabinLamp=new THREE.Mesh(new THREE.SphereGeometry(.2,18,14),
+    new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:2}));
+  cabinLamp.position.set(0,3.15,0); cabin.add(cabinLamp);
+  const cabinLight=new THREE.PointLight(0xffe2b0,26,13,1.7);
+  cabinLight.position.set(0,3,0); cabin.add(cabinLight);
+  PENT.cabin=cabin;
+  /* داخل پنت‌هاوس بالای برج: تراس غربی، نشیمن، آشپزخانه و اتاق خواب */
+  const pent=new THREE.Group(); pent.position.y=PENT.topY; g.add(pent);
+  const slab=box(pent,21.4,.5,19.4,marble,0,-.18,0); slab.receiveShadow=true;
+  const pentFloor=new THREE.Mesh(new THREE.PlaneGeometry(20,18),marble);
+  pentFloor.rotation.x=-Math.PI/2; pentFloor.position.y=.08; pentFloor.receiveShadow=true; pent.add(pentFloor);
+  // دیوارهای شیشه‌ای دور پنت‌هاوس و سقف
+  const glassWall=(w,d,x,z)=>{ const m=box(pent,w,3.6,d,glass,x,1.8,z); m.castShadow=false; };
+  glassWall(.18,18,10,0); addCol(10,0,.3,9.1,35,41);
+  glassWall(20,.18,0,-9); addCol(0,-9,10.1,.3,35,41);
+  glassWall(20,.18,0,9);  addCol(0,9,10.1,.3,35,41);
+  // تراس غربی با نرده و دیوار شیشه‌ای داخلی با در
+  box(pent,.16,1.05,18,glass,-10,.55,0); addCol(-10,0,.3,9.1,35,41);
+  box(pent,.24,.12,18,goldMat,-10,1.12,0);
+  glassWall(.18,7.5,-7,-5.25); addCol(-7,-5.25,.3,3.85,35,41);
+  glassWall(.18,7.5,-7,5.25);  addCol(-7,5.25,.3,3.85,35,41);
+  box(pent,.18,.7,3.0,glass,-7,3.25,0);
+  for(const mx of [-10,-7,0,10]) for(const mz of [-9,9])
+    box(pent,.24,3.7,.24,darkWoodMat,mx,1.85,mz);
+  box(pent,21.6,.45,19.6,roofMat,0,3.85,0);
+  const roofSign=new THREE.Mesh(new THREE.PlaneGeometry(11,2.2),
+    new THREE.MeshStandardMaterial({map:signTex('🌆 پنت‌هاوس آرسین','#581c87','#fde68a'),
+      emissive:0x3b0764,emissiveIntensity:.85}));
+  roofSign.rotation.y=-Math.PI/2; roofSign.position.set(-10.9,4.6,0); pent.add(roofSign);
+  // نشیمن: فرش، مبل بزرگ، تلویزیون و میز
+  const pentRug=new THREE.Mesh(new THREE.PlaneGeometry(7.5,5.2),
+    new THREE.MeshStandardMaterial({color:0x8c2f39,roughness:1}));
+  pentRug.rotation.x=-Math.PI/2; pentRug.position.set(-2.5,.12,1.5); pentRug.receiveShadow=true; pent.add(pentRug);
+  const pentSofa=new THREE.MeshStandardMaterial({color:0x3c5a74,roughness:.95});
+  box(pent,4.4,.8,1.3,pentSofa,-2.5,.5,3.4); box(pent,4.4,.95,.32,pentSofa,-2.5,1.05,3.95);
+  box(pent,.4,.75,1.3,pentSofa,-4.85,.65,3.4); box(pent,.4,.75,1.3,pentSofa,-.15,.65,3.4);
+  addCol(-2.5,3.55,2.35,.8,35,41);
+  box(pent,3.2,.55,.55,darkWoodMat,-2.5,.3,-1.6); addCol(-2.5,-1.6,1.7,.4,35,41);
+  const pentTv=new THREE.Mesh(new THREE.PlaneGeometry(2.9,1.65),
+    new THREE.MeshStandardMaterial({color:0x0e2a3a,emissive:0x1d5f7a,emissiveIntensity:1.05}));
+  pentTv.position.set(-2.5,1.75,-1.55); pent.add(pentTv);
+  tableSet(pent,1.8,5.6); addCol(1.8,5.6,1.15,.75,35,41);
+  // آشپزخانه شرقی جنوبی و اتاق خواب شمال غربی
+  box(pent,5.6,.95,.95,whiteMat,6.8,.5,7.9); addCol(6.8,7.9,2.9,.6,35,41);
+  box(pent,5.8,.1,1.1,darkWoodMat,6.8,1.03,7.9);
+  box(pent,1.1,2.0,1.0,steelMat,3.6,1.0,7.9); addCol(3.6,7.9,.65,.6,35,41); // یخچال
+  box(pent,2.0,.6,3.1,new THREE.MeshStandardMaterial({color:0xd8e2ea,roughness:.95}),-4.6,.42,-6.2);
+  box(pent,2.0,1.0,.2,darkWoodMat,-4.6,.85,-7.75); addCol(-4.6,-6.2,1.1,1.65,35,41);
+  box(pent,1.7,.5,.6,whiteMat,-4.6,.78,-7.35); // بالش
+  shelfUnit(pent,1.2,-8.2,0,[0xd64545,0xf2b134,0x3aa655,0x2e7fc2,0xe06a9a]);
+  addCol(1.2,-8.2,2.4,.5,35,41);
+  // تراس: میز و صندلی و گلدان رو به بلوار استادان
+  tableSet(pent,-8.6,3.6); addCol(-8.6,3.6,1.0,.7,35,41);
+  for(const pz of [-7.8,7.8]){
+    const pot=new THREE.Mesh(new THREE.CylinderGeometry(.45,.34,.75,14),
+      new THREE.MeshStandardMaterial({color:0x92400e,roughness:.9}));
+    pot.position.set(-9.2,.4,pz); pot.castShadow=true; pent.add(pot);
+    const leaves=new THREE.Mesh(new THREE.SphereGeometry(.75,18,14),
+      new THREE.MeshStandardMaterial({color:0x2e7d32,roughness:.95}));
+    leaves.position.set(-9.2,1.4,pz); leaves.castShadow=true; pent.add(leaves);
+    addCol(-9.2,pz,.55,.55,35,41);
+  }
+  for(const lx of [-4,1,6]){
+    const lamp=new THREE.Mesh(new THREE.SphereGeometry(.26,22,16),
+      new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:1.8}));
+    lamp.position.set(lx,3.35,1); pent.add(lamp);
+  }
+  const pentLight=new THREE.PointLight(0xffe2b0,0,34,1.6);
+  pentLight.position.set(0,3.3,0); pent.add(pentLight);
+  interiorLights.push({light:pentLight,x:PENT.x,z:PENT.z});
+  enterableInners.push({g:pent,x:PENT.x,z:PENT.z});
+  enterableZones.push({x:PENT.x,z:PENT.z,hw:10.4,hd:9.4,name:'پنت‌هاوس استادان 🌆',y0:35,y1:41});
+}
+
 
 /* ============ جاهای معروف ارومیه، سر جای واقعی‌شان ============ */
 const LANDMARKS=[];
@@ -2660,27 +2861,146 @@ for(let i=0;i<8;i++){
   mesh.rotation.y=rnd()*6.3; scene.add(mesh);
   dancers.push({mesh,phase:rnd()*9,baseY:.36});
 }
-let clubBeatT=0, clubBeatN=0;
+/* آهنگ‌های کلاب: ساخته‌شده در خود بازی با WebAudio، به سبک پاپ/رپ ملودیک
+   تی‌ام و شایان یو (مینور، بیس ۸۰۸، درام ترپ/پاپ و ملودی خواننده‌نما)؛
+   هیچ فایل یا ملودی کپی‌رایتی پخش نمی‌شود. شش ترک چرخه‌ای پشت سر هم می‌آیند
+   و رقص نور و رقصنده‌ها با ضرب آهنگ هماهنگ‌اند. */
+const CLUB_TRACKS=[
+  {name:'ریتم شب ارومیه',bpm:104,root:57,chords:[0,-4,3,-2],trap:0,
+   mel:[7,null,10,7, 5,null,7,3, 5,null,3,0, 3,null,5,null, 7,null,10,12, 10,null,7,5, 3,null,5,7, 5,null,null,null]},
+  {name:'موج خیام',bpm:96,root:55,chords:[0,3,-2,-4],trap:1,
+   mel:[12,null,null,10, 7,null,5,null, 7,null,10,null, 12,null,10,7, 5,null,null,7, 3,null,5,null, 0,null,3,5, 7,null,null,null]},
+  {name:'نئون آزادگان',bpm:122,root:59,chords:[0,0,-4,3],trap:0,
+   mel:[7,7,null,10, 12,null,10,7, 10,10,null,7, 5,null,3,null, 7,7,null,10, 15,null,12,10, 7,null,5,3, 5,null,7,null]},
+  {name:'دل‌موج',bpm:100,root:53,chords:[0,-2,-4,3],trap:1,
+   mel:[5,null,7,null, 10,null,7,5, 3,null,5,null, 7,null,null,null, 5,null,7,null, 12,null,10,7, 10,null,7,5, 3,null,null,null]},
+  {name:'شهر بیدار',bpm:112,root:57,chords:[0,3,5,3],trap:0,
+   mel:[12,null,10,7, 10,null,12,null, 15,null,12,10, 12,null,null,null, 10,null,7,5, 7,null,10,null, 12,null,10,7, 5,null,7,null]},
+  {name:'رقص دریاچه',bpm:126,root:55,chords:[0,-4,-2,3],trap:0,
+   mel:[7,null,12,null, 10,null,7,null, 5,5,null,7, 10,null,null,null, 12,null,15,null, 12,null,10,7, 10,null,7,5, 7,null,null,null]},
+];
+const clubState={track:0,step:0,bars:0,nextTime:0,playing:false,gain:null,noise:null,announced:-1};
+const midiHz=m=>440*Math.pow(2,(m-69)/12);
+function clubEnsureAudio(){
+  if(!audio) return false;
+  if(audio.state==='suspended') audio.resume();
+  if(!clubState.gain){
+    clubState.gain=audio.createGain(); clubState.gain.gain.value=0;
+    const comp=audio.createDynamicsCompressor();
+    clubState.gain.connect(comp).connect(audio.destination);
+    const len=audio.sampleRate*.5, buf=audio.createBuffer(1,len,audio.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    clubState.noise=buf;
+  }
+  return true;
+}
+function clubTone(freq,t0,dur,type,vol,slideTo){
+  const o=audio.createOscillator(), g=audio.createGain();
+  o.type=type; o.frequency.setValueAtTime(freq,t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t0+dur);
+  g.gain.setValueAtTime(vol,t0);
+  g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+  o.connect(g).connect(clubState.gain); o.start(t0); o.stop(t0+dur+.02);
+}
+function clubNoiseHit(t0,dur,vol,filterType,freq){
+  const src=audio.createBufferSource(); src.buffer=clubState.noise;
+  const f=audio.createBiquadFilter(); f.type=filterType; f.frequency.value=freq;
+  const g=audio.createGain();
+  g.gain.setValueAtTime(vol,t0);
+  g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+  src.connect(f).connect(g).connect(clubState.gain);
+  src.start(t0); src.stop(t0+dur+.02);
+}
+function clubScheduleStep(tr,step,t0){
+  const beat=step%16, bar=Math.floor(step/16)%2;
+  const chord=tr.chords[(clubState.bars+bar)%tr.chords.length];
+  const root=tr.root+chord;
+  // کیک پاپ/ترپ و اسنیر/کلپ
+  const kick=tr.trap?[0,7,10]:[0,4,8,12];
+  if(kick.includes(beat)) clubTone(150,t0,.22,'sine',.85,42);
+  if(beat===4||beat===12){ clubNoiseHit(t0,.14,.34,'bandpass',1800);
+    clubTone(190,t0,.07,'triangle',.16); }
+  // های‌هت: ترپ ریزتر و گاهی رول
+  if(tr.trap?(beat%2===0||beat===15):beat%2===0)
+    clubNoiseHit(t0,beat%4===2?.09:.045,beat%4===0?.11:.07,'highpass',7500);
+  if(tr.trap&&beat===14) for(let i=1;i<4;i++)
+    clubNoiseHit(t0+i*(60/tr.bpm/16),.03,.06,'highpass',8000);
+  // بیس ۸۰۸ روی ریشه آکورد
+  if([0,3,6,8,11,14].includes(beat))
+    clubTone(midiHz(root-12),t0,.34,'sine',.5,midiHz(root-12)*.94);
+  // پد آکورد ابتدای هر میزان
+  if(beat===0) for(const iv of [0,3,7,12])
+    clubTone(midiHz(root+12+iv),t0,60/tr.bpm*4,'triangle',.045);
+  // ملودی خواننده‌نما: موج اره‌ای از فیلتر میان‌گذر، بدون کلام
+  const deg=tr.mel[step%32];
+  if(deg!==null&&deg!==undefined){
+    const o=audio.createOscillator(), f=audio.createBiquadFilter(), g=audio.createGain();
+    const fq=midiHz(tr.root+24+deg);
+    o.type='sawtooth'; o.frequency.setValueAtTime(fq*.985,t0);
+    o.frequency.exponentialRampToValueAtTime(fq,t0+.06);
+    f.type='bandpass'; f.frequency.value=1100; f.Q.value=1.1;
+    g.gain.setValueAtTime(.0001,t0);
+    g.gain.exponentialRampToValueAtTime(.13,t0+.045);
+    g.gain.exponentialRampToValueAtTime(.001,t0+.34);
+    o.connect(f).connect(g).connect(clubState.gain);
+    o.start(t0); o.stop(t0+.38);
+    clubTone(fq*2,t0,.22,'sine',.028); // برق ملودی
+  }
+}
+function clubNextTrack(announce=true){
+  clubState.track=(clubState.track+1)%CLUB_TRACKS.length;
+  clubState.step=0; clubState.bars=0;
+  if(announce&&clubState.playing)
+    toast('🎵 آهنگ کلاب: «'+CLUB_TRACKS[clubState.track].name+'» ـ سبک تی‌ام و شایان یو');
+}
+window.ARSIN_CLUB={tracks:CLUB_TRACKS.map(t=>t.name),
+  get track(){return CLUB_TRACKS[clubState.track].name;},
+  get playing(){return clubState.playing;},next:()=>clubNextTrack(true),
+  update:(dt,t,inside)=>updateClub(dt,t,inside)};
 function updateClub(dt,t,insideClub){
-  if(clubDisco) clubDisco.rotation.y+=dt*(insideClub?2.2:.4);
-  clubLights.forEach((l,i)=>{ l.intensity=insideClub?(26+22*Math.sin(t*6+i*1.7)):0; });
+  const tr=CLUB_TRACKS[clubState.track];
+  const beatDur=60/tr.bpm;
+  let pulse=0;
+  if(insideClub&&started&&clubEnsureAudio()){
+    if(!clubState.playing){
+      clubState.playing=true; clubState.nextTime=audio.currentTime+.08;
+      if(clubState.announced!==clubState.track){
+        clubState.announced=clubState.track;
+        toast('🎵 آهنگ کلاب: «'+tr.name+'» ـ سبک تی‌ام و شایان یو');
+      }
+    }
+    clubState.gain.gain.setTargetAtTime(.9,audio.currentTime,.25);
+    while(clubState.nextTime<audio.currentTime+.22){
+      clubScheduleStep(tr,clubState.step,clubState.nextTime);
+      clubState.nextTime+=beatDur/4; clubState.step++;
+      if(clubState.step>=32){ clubState.step=0; clubState.bars++;
+        if(clubState.bars>=4) clubNextTrack(true); }
+    }
+    const phase=((audio.currentTime-(clubState.nextTime-beatDur/4))/beatDur)%1;
+    pulse=Math.exp(-Math.max(0,phase)*5);
+  } else if(clubState.playing){
+    clubState.playing=false;
+    if(clubState.gain) clubState.gain.gain.setTargetAtTime(0,audio.currentTime,.18);
+  }
+  // رقص نور هماهنگ با ضرب آهنگ
+  const lightCols=[0xff2ea6,0x22d3ee,0xfacc15,0x7c3aed];
+  clubLights.forEach((l,i)=>{
+    l.color.setHex(lightCols[(i+clubState.bars)%4]);
+    l.intensity=insideClub?16+pulse*46+10*Math.sin(t*6+i*1.7):0;
+  });
+  if(clubDisco){ clubDisco.rotation.y+=dt*(insideClub?1.4+pulse*2.4:.4);
+    const ds=1+pulse*.14; clubDisco.scale.set(ds,ds,ds); }
+  const bounce=insideClub?Math.abs(Math.sin((t/beatDur)*Math.PI))*.2
+    :Math.abs(Math.sin(t*3.5))*.08;
   for(const d of dancers){
-    const u=d.mesh.userData,l=u.limbs,b=Math.sin(t*7+d.phase);
-    d.mesh.position.y=d.baseY+Math.abs(Math.sin(t*7+d.phase))*.16;
-    d.mesh.rotation.y+=dt*.7;
+    const u=d.mesh.userData,l=u.limbs,b=Math.sin(t*(insideClub?Math.PI/beatDur:7)+d.phase);
+    d.mesh.position.y=d.baseY+bounce*(0.7+0.3*Math.sin(d.phase));
+    d.mesh.rotation.y+=dt*(insideClub?.9:.4);
     l.armL.shoulder.rotation.x=-2.6+b*.55; l.armR.shoulder.rotation.x=-2.6-b*.55;
     l.armL.elbow.rotation.x=-.5-Math.abs(b)*.7; l.armR.elbow.rotation.x=-.5-Math.abs(b)*.7;
     l.legL.hip.rotation.x=b*.35; l.legR.hip.rotation.x=-b*.35;
     u.body.rotation.z=b*.1; u.body.rotation.y=b*.22; u.head.rotation.z=b*.12;
-  }
-  if(insideClub && started){
-    clubBeatT-=dt;
-    if(clubBeatT<=0){ clubBeatT=.42; clubBeatN++;
-      beep(clubBeatN%4===0?98:131,.16,'sine',.22);          // بیس
-      if(clubBeatN%2===0) beep(6200,.04,'square',.025);      // های‌هت
-      const notes=[523,587,659,784,659,587];
-      beep(notes[clubBeatN%notes.length],.18,'triangle',.07); // ملودی
-    }
   }
 }
 
@@ -2938,7 +3258,10 @@ const ali=addNPC('علی','ali',0x2e7fc2,0x222222,-126,79.2);
 let baby=null;
 function spawnBaby(){
   if(baby) return;
-  baby=addNPC('آوا 👶','baby',0xffc2d4,0xfff3f6,-115.2,241.2,.48);
+  baby=PENT.familyHome
+    ? addNPC('آوا 👶','baby',0xffc2d4,0xfff3f6,PENT.x-1.2,PENT.z+4.6,.48)
+    : addNPC('آوا 👶','baby',0xffc2d4,0xfff3f6,-115.2,241.2,.48);
+  if(PENT.familyHome){ baby.baseY=PENT.topY; baby.mesh.position.y=PENT.topY; }
 }
 const pedNames=['رضا','مریم','حسین','زهرا','امیر','فاطمه','محمد','نگار','سعید','لیلا'];
 peds.forEach((pd,i)=>{ pd.name=pedNames[i%pedNames.length]; pd.msgs=[]; pd.role='ped'; });
@@ -2948,8 +3271,11 @@ let hearts=+(localStorage.getItem('arsinHearts')||0);
 let stage=localStorage.getItem('arsinStage')||'friend'; // friend|close|married|baby
 function saveFamily(){ localStorage.setItem('arsinHearts',hearts); localStorage.setItem('arsinStage',stage); }
 function applyStage(){
-  if(stage==='married'||stage==='baby'){
-    sara.mesh.position.set(-117.9,0,240.3); sara.homeX=-117.9; sara.homeZ=240.3;
+  if(PENT.familyHome){
+    sara.mesh.position.set(PENT.x-4,PENT.topY,PENT.z+2);
+    sara.homeX=PENT.x-4; sara.homeZ=PENT.z+2; sara.baseY=PENT.topY;
+  } else if(stage==='married'||stage==='baby'){
+    sara.mesh.position.set(-117.9,0,240.3); sara.homeX=-117.9; sara.homeZ=240.3; sara.baseY=0;
   }
   if(stage==='baby') spawnBaby();
 }
@@ -2995,6 +3321,7 @@ function renderQuick(){
       add('یک سال بعد... 👶',()=>saraAction('baby')); }
     if(stage==='baby') add('بازی با آوا 🧸',()=>saraAction('play'));
   }
+  if(currentChat.role==='sara'&&PENT.familyHome) add('پنت‌هاوسمون 🌆',()=>sendChat('پنت‌هاوسمون رو دوست داری؟ 🌆'));
   if(currentChat.role==='mama') add('ناهار چیه؟ 🍲',()=>sendChat('مامان ناهار چیه؟'));
   if(currentChat.role==='baba') add('ماشین رو قرض بده 🚗',()=>sendChat('بابا ماشین رو قرض می‌دی؟'));
 }
@@ -3007,30 +3334,41 @@ function openChat(npc){
   renderMsgs(); renderQuick();
 }
 function greeting(npc){
+  const inPent=player.position.y>20;
+  if(inPent&&npc.role==='sara') return 'سلام عزیزم ❤️ به پنت‌هاوسمون خوش اومدی 🌆 از تراس ارومیه رو ببین!';
+  if(inPent&&npc.role==='baby') return 'بابا! 👶💕 بالا بالا!';
+  if(inPent&&npc.role==='mama') return 'سلام پسرم! ❤️ پنت‌هاوست چه قشنگه، از این بالا همه ارومیه دیده می‌شه 🌆';
+  if(inPent&&npc.role==='baba') return 'سلام آرسین! آفرین پسرم، پنت‌هاوس استادان مبارکت باشه 🌆';
   return {mama:'سلام پسرم! ❤️ خونه اومدی؟ ناهار حاضره.',
     baba:'سلام آرسین! چطوری پسرم؟',
-    sara: stage==='married'||stage==='baby'?'سلام عزیزم ❤️ خونه‌ای؟':'سلام آرسین! 🙂 چه خوب اومدی چایخانه.',
+    sara: PENT.familyHome?'سلام عزیزم ❤️ من پنت‌هاوسمونم، با آسانسور بیا بالا 🛗':
+      stage==='married'||stage==='baby'?'سلام عزیزم ❤️ خونه‌ای؟':'سلام آرسین! 🙂 چه خوب اومدی چایخانه.',
     ali:'سلام داداش! 😄 بریم دور بزنیم؟',
     baby:'گوگو! 👶💕'}[npc.role]||('سلام! من '+npc.name+'م 🙂');
 }
 function replyFor(npc,text){
   const t=text;
   if(npc.role==='mama'){
+    if(t.includes('پنت')||t.includes('آسانسور')) return 'پنت‌هاوست مبارک پسرم 🌆 با آسانسور اومدیم بالا، چه منظره‌ای داره!';
     if(t.includes('ناهار')||t.includes('غذا')) return 'قرمه‌سبزی درست کردم 🍲 بیا خونه بخوریم.';
     if(t.includes('سارا')) return stage==='married'||stage==='baby'?'سارا عروسمه، خیلی دوستش دارم ❤️':'سارا دختر خوبیه 🙂 با احترام باهاش حرف بزن.';
     return 'مواظب خودت باش پسرم ❤️ زود بیا خونه.';
   }
   if(npc.role==='baba'){
+    if(t.includes('پنت')||t.includes('آسانسور')) return 'برج استادان رو خوب خریدی پسرم 🌆 لابی و آسانسورش هم شیکه.';
     if(t.includes('ماشین')) return 'باشه، ولی آروم رانندگی کن! 🚗';
     if(t.includes('سارا')||t.includes('ازدواج')) return 'اگه دلت باهاشه و احترام می‌ذاری، من پشتتم پسرم 💪';
     return 'آفرین پسرم، بهت افتخار می‌کنم.';
   }
   if(npc.role==='sara'){
+    if(t.includes('پنت')||t.includes('آسانسور')||t.includes('لابی')||t.includes('تراس'))
+      return PENT.familyHome?'پنت‌هاوسمون رو خیلی دوست دارم 🌆 صبح‌ها تو تراس چای می‌خوریم و ارومیه زیر پامونه ❤️'
+        :'اگه پنت‌هاوس استادان رو بخری، میام اونجا زندگی می‌کنیم 🌆';
     if(t.includes('دوستت دارم')){ addHearts(6); return 'منم دوستت دارم آرسین ❤️'; }
     if(t.includes('چای')) return 'چای چایخانه خیلی خوبه ☕';
     if(t.includes('پارک')) return 'پارک ائللر باغی رو دوست دارم 🌳 یه روز بریم.';
     if(t.includes('سلام')) return 'سلام! 🙂 امروز ارومیه چه هواییه!';
-    return stage==='married'||stage==='baby'?'خونه منتظرتم ❤️':'حرف زدن باهات رو دوست دارم 🙂';
+    return PENT.familyHome?'پنت‌هاوس منتظرتم عزیزم 🌆❤️':stage==='married'||stage==='baby'?'خونه منتظرتم ❤️':'حرف زدن باهات رو دوست دارم 🙂';
   }
   if(npc.role==='ali') return 'بریم میدان انقلاب دور بزنیم؟ 🚗💨';
   if(npc.role==='baby') return 'بابا! 👶💕';
@@ -3082,14 +3420,23 @@ function saraAction(kind){
     },900);
   }
   if(kind==='party'){
-    pushMsg('sys','🎉 مهمانی خانوادگی در خانه: مامان، بابا و سارا دور هم جمع شدند.');
+    const inPent=PENT.familyHome, by=inPent?PENT.topY:0;
+    pushMsg('sys',inPent?'🎉 مهمانی خانوادگی در پنت‌هاوس: مامان، بابا و سارا با آسانسور اومدن بالا 🌆'
+      :'🎉 مهمانی خانوادگی در خانه: مامان، بابا و سارا دور هم جمع شدند.');
     addScore(150,'🎉 مهمانی خانوادگی +۱۵۰');
-    mama.mesh.position.set(-117,0,235.8); baba.mesh.position.set(-117,0,243);
-    sara.mesh.position.set(-117.9,0,240.3);
+    if(inPent){
+      mama.mesh.position.set(PENT.x-5.6,by,PENT.z-1.5); mama.baseY=by;
+      baba.mesh.position.set(PENT.x-5.6,by,PENT.z+5.6); baba.baseY=by;
+      sara.mesh.position.set(PENT.x-4,by,PENT.z+2); sara.baseY=by;
+    } else {
+      mama.mesh.position.set(-117,0,235.8); baba.mesh.position.set(-117,0,243);
+      sara.mesh.position.set(-117.9,0,240.3);
+    }
     for(let i=0;i<14;i++){ // بادکنک
       const b=new THREE.Mesh(new THREE.SphereGeometry(.32,22,16),
         new THREE.MeshStandardMaterial({color:[0xd64545,0xf2b134,0x3aa655,0x2e7fc2,0xe06a9a][i%5],roughness:.35}));
-      b.position.set(-118.8+rr(-4,4),rr(2.4,3.3),230.4+rr(-5,5)); scene.add(b);
+      b.position.set((inPent?PENT.x-2:-118.8)+rr(-4,4),by+rr(2.4,3.3),(inPent?PENT.z+1:230.4)+rr(-5,5));
+      scene.add(b);
     }
   }
   if(kind==='baby'){
@@ -3166,7 +3513,7 @@ function awardActivity(kind,points,amount,msg){
 }
 function activityZoneName(){
   if(driving) return null;
-  const z=enterableZones.find(z=>Math.abs(player.position.x-z.x)<z.hw&&Math.abs(player.position.z-z.z)<z.hd);
+  const z=zoneAt(player.position.x,player.position.z,player.position.y);
   return z?z.name:null;
 }
 
@@ -4681,6 +5028,10 @@ const STORY=[
   {title:'🚗 ماشین خودم',reward:800,money:2500000,steps:[
     {text:'به نمایشگاه ماشین آزادگان برو',type:'goto',x:94.5,z:298},
     {text:'ماشین خودت را بخر',type:'buy',buy:'car',x:100,z:298}]},
+  {title:'🌆 پنت‌هاوس استادان',reward:1000,money:4000000,steps:[
+    {text:'پنت‌هاوس استادان را از املاک درستکار بخر',type:'buy',buy:'pent',x:-124.3,z:250},
+    {text:'به لابی برج استادان برو و با آسانسور برو پنت‌هاوس 🛗',type:'zone',zone:'پنت‌هاوس استادان 🌆',x:PENT.doorX,z:PENT.doorZ},
+    {text:'با سارا در پنت‌هاوس حرف بزن ❤️',type:'talk',npc:'sara',x:PENT.doorX,z:PENT.doorZ}]},
 ];
 let mission=null, missionStep=0, missionTimer=0, missionPoint=0, missionTaxiFlag=false, missionTextT=0, missionActivityBase=0;
 let contextAction=null;
@@ -4812,7 +5163,8 @@ function updateMission(dt,focus){
   } else if(step.type==='buy'){
     const ok=step.buy==='phone'?!!owned.phone:
              step.buy==='style'?!!(owned.outfit&&owned.shoe):
-             step.buy==='car'?!!owned.car:false;
+             step.buy==='car'?!!owned.car:
+             step.buy==='pent'?owned.house==='house-pent':false;
     if(ok) advanceStep();
   }
 }
@@ -4872,7 +5224,7 @@ const SHOP_CATALOG={
   realestate:[
     {id:'house-apt',kind:'house',icon:'🏢',name:'آپارتمان درستکار',price:15000000,x:-140,z:214,rent:150000,desc:'نزدیک خانه مامان ـ هر مرحله اجاره می‌گیری'},
     {id:'house-villa',kind:'house',icon:'🏡',name:'ویلای شیخ‌تپه',price:25000000,x:-25,z:216,rent:280000,desc:'ویلای حیاط‌دار ـ اجاره بیشتر'},
-    {id:'house-pent',kind:'house',icon:'🌆',name:'پنت‌هاوس استادان',price:40000000,x:-230,z:122,rent:500000,desc:'بالای شهر ـ بیشترین اجاره'},
+    {id:'house-pent',kind:'house',icon:'🌆',name:'پنت‌هاوس استادان',price:40000000,x:-220,z:122,rent:500000,desc:'لابی و آسانسور تا بالای برج استادان ـ زن و خانواده‌ات آنجا زندگی می‌کنند'},
   ],
 };
 let owned={phone:null,outfits:[],outfit:null,shoes:[],shoe:null,accessories:[],car:null,house:null};
@@ -4973,7 +5325,91 @@ function markOwnedHouse(it){
   houseMarker.position.set(it.x,0,it.z);
   scene.add(houseMarker);
 }
+function placePentFamily(){
+  PENT.owned=owned.house==='house-pent';
+  PENT.familyHome=PENT.owned;
+  if(PENT.familyHome){
+    sara.mesh.position.set(PENT.x-4,PENT.topY,PENT.z+2);
+    sara.homeX=PENT.x-4; sara.homeZ=PENT.z+2; sara.baseY=PENT.topY;
+    if(baby){ baby.mesh.position.set(PENT.x-1.2,PENT.topY,PENT.z+4.6);
+      baby.homeX=PENT.x-1.2; baby.homeZ=PENT.z+4.6; baby.baseY=PENT.topY; }
+  } else {
+    if(mama.baseY){ mama.mesh.position.set(-117,0,235.8); mama.baseY=0; }
+    if(baba.baseY){ baba.mesh.position.set(-117,0,243); baba.baseY=0; }
+    if(stage==='married'||stage==='baby'){
+      sara.mesh.position.set(-117.9,0,240.3); sara.homeX=-117.9; sara.homeZ=240.3;
+    } else { sara.mesh.position.set(-36,0,27); sara.homeX=-36; sara.homeZ=27; }
+    sara.baseY=0;
+    if(baby){ baby.mesh.position.set(-115.2,0,241.2); baby.baseY=0; }
+  }
+  for(const m of STORY) for(const st of m.steps) if(st.npc==='sara'&&m.title.includes('چایخانه')){
+    st.x=PENT.familyHome?PENT.doorX:-36; st.z=PENT.familyHome?PENT.doorZ:27;
+    st.text=PENT.familyHome?'با سارا در پنت‌هاوس حرف بزن ❤️':'با سارا حرف بزن';
+  }
+}
+function pentContext(){
+  if(!started||driving||taxiState==='riding'||taxiState==='boarding') return null;
+  if(PENT.riding||PENT.moving) return null;
+  const d=Math.hypot(player.position.x-PENT.shaftDoorX,player.position.z-PENT.shaftDoorZ);
+  if(d>4.4) return null;
+  const onTop=player.position.y>20;
+  if(!PENT.owned) return {priority:true,label:'🛗<small>پنت‌هاوس رو بخر</small>',run(){
+    toast('🌆 اول پنت‌هاوس استادان را از املاک درستکار بخر، بعد آسانسور مال توست 🛗'); beep(330,.18,'square',.08);
+  }};
+  const cabinHere=Math.abs(PENT.cabinY-(onTop?PENT.topY:0))<1;
+  return {priority:true,
+    label:cabinHere?(onTop?'🛗<small>برو لابی ⬇️</small>':'🛗<small>برو پنت‌هاوس ⬆️</small>')
+      :'🛗<small>آسانسور رو صدا کن</small>',
+    run(){ initAudio(); rideElevator(onTop?0:PENT.topY); }};
+}
+function rideElevator(toY){
+  if(PENT.riding||PENT.moving) return;
+  if(!PENT.owned){ toast('🌆 اول پنت‌هاوس استادان را از املاک درستکار بخر 🛗'); return; }
+  const fromY=player.position.y>20?PENT.topY:0;
+  if(Math.abs(PENT.cabinY-fromY)>1){ // آسانسور جای دیگری است: صدایش کن
+    PENT.targetY=fromY; PENT.moving=true;
+    toast('🛗 آسانسور داره میاد '+(fromY>0?'بالا ⬆️':'پایین ⬇️')); beep(740,.12); return;
+  }
+  PENT.riding=true; PENT.moving=true; PENT.targetY=toY;
+  player.position.set(PENT.x+7.25,PENT.cabinY,PENT.z-6.3);
+  heading=-Math.PI/2; player.rotation.y=heading; speed=0;
+  toast(toY>0?'🛗 آسانسور داره می‌ره پنت‌هاوس 🌆':'🛗 آسانسور داره می‌ره لابی 🛎️');
+  beep(880,.14);
+}
+function updatePent(dt,t){
+  if(!PENT.cabin) return;
+  const wantOpen=!PENT.moving&&
+    Math.hypot(player.position.x-PENT.shaftDoorX,player.position.z-PENT.shaftDoorZ)<6;
+  PENT.doorOpen=THREE.MathUtils.clamp(PENT.doorOpen+(wantOpen?dt*1.6:-dt*1.6),0,1);
+  const slide=PENT.doorOpen*1.05;
+  PENT.doorL.position.z=-.62-slide; PENT.doorR.position.z=.62+slide;
+  if(PENT.moving&&PENT.doorOpen<=0){
+    const dir=Math.sign(PENT.targetY-PENT.cabinY);
+    const step=9.5*dt;
+    if(Math.abs(PENT.targetY-PENT.cabinY)<=step){
+      PENT.cabinY=PENT.targetY; PENT.moving=false;
+      beep(1568,.22); setTimeout(()=>beep(1175,.18),160);
+      if(PENT.riding){
+        PENT.riding=false;
+        player.position.y=PENT.cabinY;
+        if(PENT.cabinY>20){
+          toast('🌆 رسیدی پنت‌هاوس! سارا منتظرته ❤️ از آسانسور بیا بیرون');
+          if(PENT.familyHome) say(sara,greeting(sara),3.6,true);
+        } else toast('🛎️ رسیدی لابی پنت‌هاوس استادان');
+      } else toast('🛗 آسانسور رسید، سوار شو و دکمه آسانسور رو بزن');
+    } else PENT.cabinY+=dir*step;
+  }
+  PENT.cabin.position.y=PENT.cabinY;
+  if(PENT.riding) player.position.set(PENT.x+7.25,PENT.cabinY,PENT.z-6.3);
+  else if(player.position.y>20&&
+      Math.abs(player.position.x-PENT.x)<11&&Math.abs(player.position.z-PENT.z)<10)
+    player.position.y=PENT.topY; // کف پنت‌هاوس
+}
+window.ARSIN_PENT={PENT,ride:rideElevator,placeFamily:placePentFamily,update:dt=>updatePent(dt,0),
+  get cabinY(){return PENT.cabinY;},get riding(){return PENT.riding;},
+  get familyHome(){return PENT.familyHome;}};
 function applyOwnedAll(){
+  placePentFamily();
   if(owned.outfit) applyOutfit(shopItemById(owned.outfit));
   if(owned.shoe) applyShoes(shopItemById(owned.shoe));
   for(const id of owned.accessories){ const it=shopItemById(id); if(it) applyAccessory(it); }
@@ -4988,7 +5424,7 @@ function buyItem(it){
     else if(it.kind==='shoes'){ applyShoes(it); toast('👟 پوشیدی: '+it.name+' ـ سرعتت بیشتر شد'); }
     else if(it.kind==='phone'){ applyPhoneOS(); toast('📱 گوشی تو: '+it.name); }
     else if(it.kind==='car'){ spawnOwnedCar(it,true); toast('🚗 ماشینت اومد کنارت: '+it.name); }
-    else if(it.kind==='house'){ toast('🏠 خانه تو: '+it.name+' ـ با تاکسی برو «خانه من»'); }
+    else if(it.kind==='house'){ toast(it.id==='house-pent'?'🌆 پنت‌هاوس توست؛ از لابی با آسانسور برو بالا، سارا آنجاست ❤️':'🏠 خانه تو: '+it.name+' ـ با تاکسی برو «خانه من»'); }
     else toast('✅ داریش: '+it.name);
     beep(990,.12); renderShop(currentShop); return;
   }
@@ -5002,10 +5438,11 @@ function buyItem(it){
   else if(it.kind==='shoes'){ owned.shoes.push(it.id); applyShoes(it); }
   else if(it.kind==='accessory'){ owned.accessories.push(it.id); applyAccessory(it); }
   else if(it.kind==='car'){ owned.car=it.id; spawnOwnedCar(it,true); }
-  else if(it.kind==='house'){ owned.house=it.id; markOwnedHouse(it); }
+  else if(it.kind==='house'){ owned.house=it.id; markOwnedHouse(it); placePentFamily(); }
   saveOwned();
   beep(880,.15); setTimeout(()=>beep(1318,.22),130);
   toast('🎉 خریدی: '+it.icon+' '+it.name+' • -'+faMoney(it.price));
+  if(it.id==='house-pent') setTimeout(()=>toast('🌆 سارا رفت پنت‌هاوس استادان؛ با تاکسی برو لابی و آسانسور رو بزن 🛗❤️'),900);
   addScore(60);
   renderShop(currentShop);
 }
@@ -5300,7 +5737,7 @@ addEventListener('keydown',e=>{
   if(keyMap[e.code]){ input[keyMap[e.code]]=true; e.preventDefault(); }
   if(e.code==='KeyE'&&!e.repeat) toggleCar();
   if(e.code==='KeyH'&&!e.repeat) horn();
-  if(e.code==='KeyT'&&!e.repeat&&nearPerson) openChat(nearPerson);
+  if(e.code==='KeyT'&&!e.repeat){ if(contextAction&&contextAction.priority) contextAction.run(); else if(nearPerson) openChat(nearPerson); }
   if(e.code==='KeyP'&&!e.repeat) openPhone();
   if(e.code==='KeyF'&&!e.repeat) punch();
 });
@@ -5535,7 +5972,7 @@ function callTaxi(dest){
   if(!started) return;
   if(driving){ toast('اول از ماشین پیاده شو، بعد تاکسی بگیر 🚕'); return; }
   if(taxiState!=='idle'){ toast('تاکسی تو راهه 🚕'); return; }
-  const inside=enterableZones.some(z=>Math.abs(player.position.x-z.x)<z.hw&&Math.abs(player.position.z-z.z)<z.hd);
+  const inside=!!zoneAt(player.position.x,player.position.z,player.position.y);
   if(inside){ toast('بیا بیرون ساختمان، تاکسی اونجا میاد 🚕'); return; }
   taxiDest=dest;
   const pick=nearestRoadPoint(player.position.x,player.position.z);
@@ -5645,6 +6082,7 @@ const taxiDests=[{name:'🏠 خانه ما ـ درستکار',x:-118.8,z:230.4},
   {name:'👟 کفش‌فروشی خیام',x:SHOP_SPOTS.shoes.doorX,z:SHOP_SPOTS.shoes.doorZ},
   {name:'🚗 نمایشگاه ماشین آزادگان',x:SHOP_SPOTS.carshop.doorX,z:SHOP_SPOTS.carshop.doorZ},
   {name:'🏠 املاک درستکار',x:SHOP_SPOTS.realestate.doorX,z:SHOP_SPOTS.realestate.doorZ},
+  {name:'🌆 پنت‌هاوس استادان ـ لابی',x:PENT.doorX,z:PENT.doorZ},
   {name:'پارک ائللر باغی',x:PARK.x,z:PARK.z},{name:'بازار تاریخی',x:-81,z:-3.6},
   {name:'دریاچه ارومیه',x:410.4,z:75.6}];
 function renderTaxiList(q=''){
@@ -5737,6 +6175,9 @@ function drawMinimap(px,pz){
   mm.fillStyle='#f9a8d4'; mm.fillText('👕👟 خیام',X(SHOP_SPOTS.clothes.x),Y(SHOP_SPOTS.clothes.z-16));
   mm.fillStyle='#93c5fd'; mm.fillText('🚗 نمایشگاه',X(SHOP_SPOTS.carshop.x),Y(SHOP_SPOTS.carshop.z-13));
   mm.fillStyle='#86efac'; mm.fillText('🏠 املاک',X(SHOP_SPOTS.realestate.x),Y(SHOP_SPOTS.realestate.z+17));
+  mm.fillStyle='#e9d5ff'; mm.beginPath(); mm.arc(X(PENT.x),Y(PENT.z),5,0,7); mm.fill();
+  mm.strokeStyle='#fff'; mm.lineWidth=1.5; mm.stroke();
+  mm.fillText('🌆 پنت‌هاوس',X(PENT.x),Y(PENT.z-15));
   mm.shadowBlur=0;
   mm.fillStyle='#fff'; mm.font='bold 11px Tahoma'; mm.fillText('شمال ↑',S-28,14);
   mm.strokeStyle='rgba(77,255,136,.75)'; mm.lineWidth=2; mm.setLineDash([5,4]);
@@ -5775,6 +6216,7 @@ function collide(pos,radius){
     pos.x=SQUARE.x+sdx/sd*(9.6+radius); pos.z=SQUARE.z+sdz/sd*(9.6+radius); impact=1;
   }
   for(const c of colliders){
+    if(c.y0!==undefined&&(pos.y<c.y0-.5||pos.y>c.y1+.5)) continue; // دیوار طبقه دیگر راه را نمی‌بندد
     const dx=pos.x-c.x, dz=pos.z-c.z;
     if(Math.abs(dx)<c.hw+radius && Math.abs(dz)<c.hd+radius){
       const pushX=(c.hw+radius)-Math.abs(dx), pushZ=(c.hd+radius)-Math.abs(dz);
@@ -6305,7 +6747,7 @@ function connectOnline(){
       if(!payload.id||payload.id===onlineId) return;
       if(m.payload.event==='pos'){
         const rp=remoteAvatar(payload.id,payload.name);
-        rp.tx=payload.x; rp.tz=payload.z; rp.heading=payload.h; rp.last=performance.now();
+        rp.tx=payload.x; rp.tz=payload.z; rp.ty=payload.y||0; rp.heading=payload.h; rp.last=performance.now();
         rp.hearts=payload.gh??rp.hearts; rp.groupKind=payload.gk||null;
         if(payload.gk&&groupGame.mode==='active'&&payload.gm===groupGame.matchId)
           groupGame.onlineScores[payload.id]={name:displayName(payload.name),hearts:payload.gh??3,score:payload.gs};
@@ -6340,6 +6782,7 @@ function updateOnline(dt,t){
     const dx=rp.tx-rp.mesh.position.x, dz=rp.tz-rp.mesh.position.z;
     const d=Math.hypot(dx,dz);
     rp.mesh.position.x+=dx*Math.min(1,dt*7); rp.mesh.position.z+=dz*Math.min(1,dt*7);
+    rp.mesh.position.y+=((rp.ty||0)-rp.mesh.position.y)*Math.min(1,dt*7);
     rp.mesh.rotation.y=rp.heading;
     animateWalk(rp.mesh,t+rp.phase,d>.25?1:0);
     if(rp.bubbleT>0){ rp.bubbleT-=dt; if(rp.bubble&&rp.bubbleT<=0) rp.bubble.sp.visible=false; }
@@ -6351,7 +6794,7 @@ function updateOnline(dt,t){
     onlineSendT=.16;
     const f=driving?driving.mesh.position:player.position;
     onlineChan.send({type:'broadcast',event:'pos',
-      payload:{id:onlineId,name:onlineName,x:+f.x.toFixed(1),z:+f.z.toFixed(1),h:+heading.toFixed(2),
+      payload:{id:onlineId,name:onlineName,x:+f.x.toFixed(1),y:+f.y.toFixed(1),z:+f.z.toFixed(1),h:+heading.toFixed(2),
         gk:groupGame.mode==='active'?groupGame.kind:null,
         gm:groupGame.mode==='active'?groupGame.matchId:null,
         gs:groupGame.score,gr:groupGame.rivalScore,gh:groupGame.hearts,gi:groupGame.raceIdx}});
@@ -6813,7 +7256,7 @@ function animate(){
   for(const npc of npcs){
     const d=npc.mesh.position.distanceTo(player.position);
     npc.mesh.visible=d<190;
-    npc.mesh.position.y=Math.abs(Math.sin(t*2+npc.phase))*.03;
+    npc.mesh.position.y=(npc.baseY||0)+Math.abs(Math.sin(t*2+npc.phase))*.03;
     if(d<7 && !driving){
       const want=Math.atan2(player.position.x-npc.mesh.position.x,player.position.z-npc.mesh.position.z);
       npc.mesh.rotation.y=want;
@@ -6832,7 +7275,7 @@ function animate(){
       'نانوایی':['🍞','نان بخر',30000,()=>{ playerHp=Math.min(100,playerHp+20); renderHp(); }],
       'داروخانه':['💊','دارو بخر',90000,()=>{ playerHp=100; renderHp(); }],
       'چایخانه':['☕','چای بخور',40000,()=>{ addHearts(3); }],
-      'کلاب':['🎵','برقص',0,()=>{ addScore(20,'🎵 رقصیدی! +۲۰ امتیاز'); }],
+      'کلاب':['🎵','برقص',0,()=>{ addScore(20,'🎵 رقصیدی با «'+CLUB_TRACKS[clubState.track].name+'»! +۲۰ امتیاز'); }],
     };
     for(const key in shopActions) if(currentZone.includes(key)){
       const [icon,label,cost,fn]=shopActions[key];
@@ -6861,6 +7304,8 @@ function animate(){
     const shopType=shopTypeForZone(currentZone);
     if(shopType) contextAction={priority:true,
       label:'🛍️<small>خرید کن</small>',run:()=>openShop(shopType)};
+    const pentCtx=pentContext();
+    if(pentCtx) contextAction=pentCtx;
   }
   talkBtn.style.display=((nearPerson||contextAction)&&started)?'flex':'none';
   if(contextAction&&contextAction.priority) talkBtn.innerHTML=contextAction.label;
@@ -6931,6 +7376,10 @@ function animate(){
       for(const w of driving.mesh.userData.wheels) w.rotation.x+=speed*dt/.37;
       if(engineOsc){ engineOsc.frequency.value=52+Math.abs(speed)*4.6+(input.gas?14:0);
                      engineGain.gain.value=.028+Math.abs(speed)*.0016; }
+    } else if(PENT.riding){
+      if(engineGain) engineGain.gain.value=0;
+      heading+=steer*dt*2.5; player.rotation.y=heading;
+      animateWalk(player,walkPhase*1.35,0); speed=0;
     } else {
       if(engineGain) engineGain.gain.value=0;
       heading+=steer*dt*2.5;
@@ -6964,20 +7413,20 @@ function animate(){
     inn.g.visible=Math.hypot(focus.x-inn.x,focus.z-inn.z)<75;
   for(const il of interiorLights)
     il.light.intensity=Math.hypot(focus.x-il.x,focus.z-il.z)<42?55:0;
-  const zone=!driving?enterableZones.find(z=>
-    Math.abs(player.position.x-z.x)<z.hw && Math.abs(player.position.z-z.z)<z.hd):null;
-  updateClub(dt,t,!!zone&&zone.name==='کلاب رقص');
+  updatePent(dt,t);
+  const zone=!driving?zoneAt(player.position.x,player.position.z,player.position.y):null;
+  updateClub(dt,t,!!zone&&zone.name.includes('کلاب'));
   updateOnline(dt,t);
   const inside=!!zone;
   if(started && zone && currentZone!==zone.name){ currentZone=zone.name; toast('وارد '+zone.name+' شدی 🏠'); beep(740,.12); }
   if(started && !zone && currentZone){ currentZone=null; toast('از ساختمان اومدی بیرون 🚶'); }
   updateActivities(dt,t,focus,zone?zone.name:null);
-  player.visible=camMode!==3&&!driving&&taxiState!=='riding';
-  if(camMode===3){
+  player.visible=camMode!==3&&!PENT.riding&&!driving&&taxiState!=='riding';
+  if(camMode===3||PENT.riding){ // تو آسانسور هم دید چشم است تا در و بالا رفتن دیده شود
     // 👁️ دید چشم: دوربین دقیقاً جای چشم بازیکن/راننده است
     const inCar=driving||taxiState==='riding';
     const bob=inCar?0:Math.abs(Math.sin(walkPhase*2.7))*.07*(Math.abs(speed)>.5?1:0);
-    const eyeY=(inCar?1.38:1.62)+bob;
+    const eyeY=focus.y+(inCar?1.38:1.62)+bob;
     const fx=Math.sin(heading),fz=Math.cos(heading);
     camera.position.set(focus.x+fx*.14,eyeY,focus.z+fz*.14);
     if(shake>0){
@@ -6989,11 +7438,11 @@ function animate(){
     camLook.set(focus.x+fx*20,eyeY-.55,focus.z+fz*20);
     camera.lookAt(camLook);
   } else {
-    const camBase=(driving||taxiState==='riding')?[13.5,5.6]:(inside?[4.4,3.1]:[9.5,4.6]);
+    const camBase=(driving||taxiState==='riding')?[13.5,5.6]:(inside?[3.4,2.6]:[9.5,4.6]);
     const dist=camMode===1?camBase[0]*1.75:camMode===2?2.2:camBase[0];
     const height=camMode===1?camBase[1]*1.8:camMode===2?2.1:camBase[1];
     const desired=new THREE.Vector3(
-      focus.x-Math.sin(heading)*dist, height, focus.z-Math.cos(heading)*dist);
+      focus.x-Math.sin(heading)*dist, focus.y+height, focus.z-Math.cos(heading)*dist);
     camPos.lerp(desired,1-Math.pow(.0018,dt));
     camera.position.copy(camPos);
     if(shake>0){
@@ -7001,7 +7450,7 @@ function animate(){
       camera.position.x+=(Math.random()-.5)*shake*1.1;
       camera.position.y+=(Math.random()-.5)*shake*.8;
     }
-    camLook.lerp(new THREE.Vector3(focus.x,1.7,focus.z),1-Math.pow(.0005,dt));
+    camLook.lerp(new THREE.Vector3(focus.x,focus.y+1.7,focus.z),1-Math.pow(.0005,dt));
     camera.lookAt(camLook);
   }
   sun.position.set(focus.x+sunDirVec.x*330,Math.max(46,sunDirVec.y*330),focus.z+sunDirVec.z*330);
@@ -7023,7 +7472,7 @@ function animate(){
   const spdN=THREE.MathUtils.clamp((Math.abs(speed)-9)/34,0,1);
   motionBlurPass.uniforms.uAmount.value=spdN*.055;
   speedFx.style.opacity=(spdN*.9).toFixed(2);
-  const targetFov=(camMode===3?72:62)+spdN*9;
+  const targetFov=((camMode===3||PENT.riding)?72:62)+spdN*9;
   if(Math.abs(camera.fov-targetFov)>.05){ camera.fov+=(targetFov-camera.fov)*Math.min(1,dt*4); camera.updateProjectionMatrix(); }
   // کیفیت تطبیقی موبایل: اگر فریم کند شد، رزولوشن و بلوم کم می‌شود تا بازی روان بماند
   frameEMA=frameEMA*.95+dt*.05; adaptTimer+=dt;
@@ -7044,9 +7493,16 @@ window.ARSIN_TEST={NEIGHBORHOODS,ROADS_V,ROADS_H,DIAG_ROADS,CITY,HALF,HOME,SQUAR
   getWanted:()=>wanted,getCops:()=>cops.map(c=>({mode:c.mode,visible:c.mesh.visible})),
   getStarted:()=>started,getCamMode:()=>camMode,cycleCamera,season:()=>window.ARSIN_SEASON,updatePolice:(dt,t)=>updatePoliceFightTalk(dt,t),fabric:()=>window.ARSIN_FABRIC,
   signBoards:()=>SIGN_BOARDS.length,segments:()=>FABRIC_SEGMENTS,activities:()=>window.ARSIN_ACTIVITIES,group:()=>window.ARSIN_ACTIVITIES.group,
-  playerPos:()=>({x:player.position.x,z:player.position.z,heading}),
-  setPlayer:(x,z,h)=>{player.position.set(x,0,z); if(h!==undefined){heading=h; player.rotation.y=h;}},
-  groupBots:()=>warBots.map(b=>({team:b.team,x:b.mesh.position.x,z:b.mesh.position.z,downT:b.downT,raceIdx:b.raceIdx}))};
+  playerPos:()=>({x:player.position.x,y:player.position.y,z:player.position.z,heading}),
+  pent:()=>window.ARSIN_PENT,
+  setPlayer:(x,z,h,y=0)=>{player.position.set(x,y,z); if(h!==undefined){heading=h; player.rotation.y=h;}},
+  groupBots:()=>warBots.map(b=>({team:b.team,x:b.mesh.position.x,z:b.mesh.position.z,downT:b.downT,raceIdx:b.raceIdx})),
+  collide,scene:()=>scene,composer:()=>composer,club:()=>window.ARSIN_CLUB,
+  zoneAt:(x,z,y)=>zoneAt(x,z,y)?.name||null,
+  camPos:()=>[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1)],
+  snapCam:()=>{ camPos.set(player.position.x-Math.sin(heading)*3.4,player.position.y+2.6,
+    player.position.z-Math.cos(heading)*3.4);
+    camLook.set(player.position.x,player.position.y+1.7,player.position.z); }};
 applyOwnedAll();
 animate();
 
