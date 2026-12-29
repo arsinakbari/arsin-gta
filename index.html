@@ -74,7 +74,7 @@
 
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
-  <p>شهر ارومیه، خیابان امام و خیام، ماشین‌های ایرانی و مأموریت‌های شهری.<br>
+  <p>نقشه ارومیه: خیابان امام، خیام، میدان انقلاب، پارک ائل‌گلی و دریاچه ارومیه.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
      پیاده بگرد، سوار ماشین شو و به حلقه‌های سبز برس تا امتیاز بگیری!</p>
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
   <div class="keys">کیبورد: W A S D یا جهت‌ها حرکت • E سوار/پیاده • H بوق • Shift نیترو/دویدن</div>
@@ -85,9 +85,24 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ============ پایه ============ */
-const CITY = 420, HALF = CITY/2;
-const ROADS = [-160,-80,0,80,160];
+const CITY = 460, HALF = CITY/2;
 const ROAD_W = 17;
+// چیدمان نزدیک به ارومیه واقعی: محورهای اصلی شهر (شمال = -Z، دریاچه در شرق +X)
+const ROADS_V = [ // خیابان‌های شمالی-جنوبی
+  {p:-185,name:'بلوار مدرس',w:19},{p:-105,name:'خیابان دانشکده',w:15},
+  {p:-38,name:'خیابان خیام',w:17},{p:28,name:'خیابان امام',w:19},
+  {p:105,name:'بلوار شهید بهشتی',w:20},{p:185,name:'خیابان استادان',w:16}];
+const ROADS_H = [ // خیابان‌های شرقی-غربی
+  {p:-185,name:'بلوار ولیعصر',w:18},{p:-105,name:'خیابان عطایی',w:15},
+  {p:-28,name:'خیابان کاشانی',w:16},{p:42,name:'خیابان امام خمینی',w:18},
+  {p:118,name:'بلوار آزادگان',w:19},{p:192,name:'کمربندی خاتم‌الانبیا',w:20}];
+const ROADS = [...ROADS_V.map(r=>r.p), ...ROADS_H.map(r=>r.p)];
+const ALLEYS_V = [-146,-72,-4,66,146];   // کوچه‌های شمالی-جنوبی
+const ALLEYS_H = [-146,-66,8,80,156];    // کوچه‌های شرقی-غربی
+const PARK = {x:146,z:-146,hw:38,hd:38}; // پارک ائل‌گلی (ایلرباغی) شمال‌شرق
+const SQUARE = {x:-5,z:7,r:26};          // میدان انقلاب، مرکز شهر
+const inPark=(x,z,m=0)=>Math.abs(x-PARK.x)<PARK.hw+m && Math.abs(z-PARK.z)<PARK.hd+m;
+const inSquare=(x,z,m=0)=>Math.hypot(x-SQUARE.x,z-SQUARE.z)<SQUARE.r+m;
 let seed = 7;
 const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
 const rr = (a,b) => a + rnd()*(b-a);
@@ -99,27 +114,28 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.22;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('game').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xcfe4f2, 140, 620);
+scene.fog = new THREE.Fog(0xd7e7f2, 170, 760);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 
 const camera = new THREE.PerspectiveCamera(62, innerWidth/innerHeight, .1, 1500);
 camera.position.set(0, 8, 26);
 
-const sun = new THREE.DirectionalLight(0xfff2d8, 3.1);
+const sun = new THREE.DirectionalLight(0xffe9c4, 3.6);
 sun.position.set(180, 260, 120);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias=.03;
 sun.shadow.camera.left = -130; sun.shadow.camera.right = 130;
 sun.shadow.camera.top = 130; sun.shadow.camera.bottom = -130;
 sun.shadow.camera.far = 700; sun.shadow.bias = -0.0004;
 scene.add(sun, sun.target);
-scene.add(new THREE.HemisphereLight(0xbfe0ff, 0x8a7a5f, .85));
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x8a7a5f, .95));
+const fill = new THREE.DirectionalLight(0xbcd6ff, .55); fill.position.set(-160,140,-120); scene.add(fill);
 
 /* ============ بافت‌های procedural ============ */
 function makeTex(w, h, draw, rx=1, ry=1){
@@ -232,32 +248,79 @@ for(let i=0;i<22;i++){
 }
 const lake=new THREE.Mesh(new THREE.CircleGeometry(300,40),
   new THREE.MeshPhysicalMaterial({color:0x2e7fa8,roughness:.12,metalness:.1,transparent:true,opacity:.92}));
-lake.rotation.x=-Math.PI/2; lake.position.set(560,.15,0); scene.add(lake);
+lake.rotation.x=-Math.PI/2; lake.position.set(520,.15,-40); scene.add(lake);
+const shore=new THREE.Mesh(new THREE.PlaneGeometry(90,620),new THREE.MeshStandardMaterial({color:0xd9c49a,roughness:1}));
+shore.rotation.x=-Math.PI/2; shore.position.set(268,.04,-20); shore.receiveShadow=true; scene.add(shore);
+const lakeSign=new THREE.Mesh(new THREE.PlaneGeometry(17,3.4),
+  new THREE.MeshStandardMaterial({map:signTex('دریاچه ارومیه','#0e4d6e'),side:THREE.DoubleSide}));
+lakeSign.position.set(238,4.4,42); lakeSign.rotation.y=-Math.PI/2; scene.add(lakeSign);
 
 /* ============ زمین و خیابان‌ها ============ */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),
   new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));
 ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 
-const roadMat=new THREE.MeshStandardMaterial({map:asphaltTex,roughness:.94});
-const walkMat=new THREE.MeshStandardMaterial({map:sidewalkTex,roughness:1});
-for(const p of ROADS){
-  for(const vertical of [true,false]){
-    const road=new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W,CITY),roadMat);
-    road.rotation.x=-Math.PI/2; if(!vertical) road.rotation.z=Math.PI/2;
-    road.position.set(vertical?p:0,.06,vertical?0:p); road.receiveShadow=true; scene.add(road);
-    for(const s of [-1,1]){
-      const walk=new THREE.Mesh(new THREE.PlaneGeometry(4.4,CITY),walkMat);
-      walk.rotation.x=-Math.PI/2; if(!vertical) walk.rotation.z=Math.PI/2;
-      const off=p+s*(ROAD_W/2+2.2);
-      walk.position.set(vertical?off:0,.09,vertical?0:off); walk.receiveShadow=true; scene.add(walk);
-    }
-  }
+const roadMat=new THREE.MeshStandardMaterial({map:asphaltTex,bumpMap:asphaltTex,bumpScale:.6,roughness:.72,metalness:.06,envMapIntensity:.7});
+const walkMat=new THREE.MeshStandardMaterial({map:sidewalkTex,bumpMap:sidewalkTex,bumpScale:.3,roughness:.95});
+const alleyMat=new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:.95});
+function strip(w,len,x,z,vertical,mat,y=.06){
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,len),mat);
+  m.rotation.x=-Math.PI/2; if(!vertical) m.rotation.z=Math.PI/2;
+  m.position.set(x,y,z); m.receiveShadow=true; scene.add(m); return m;
 }
-const zebraMat=new THREE.MeshStandardMaterial({color:0xf2f2ea,roughness:.9});
-for(const x of ROADS) for(const z of ROADS) for(let i=-2;i<=2;i++){
-  const s=new THREE.Mesh(new THREE.PlaneGeometry(1.1,4.6),zebraMat);
-  s.rotation.x=-Math.PI/2; s.position.set(x+i*2.6,.1,z+ROAD_W/2+2.6); s.receiveShadow=true; scene.add(s);
+for(const r of ROADS_V){
+  strip(r.w,CITY,r.p,0,true,roadMat);
+  for(const sd of [-1,1]) strip(4.4,CITY,r.p+sd*(r.w/2+2.2),0,true,walkMat,.09);
+}
+for(const r of ROADS_H){
+  strip(r.w,CITY,0,r.p,false,roadMat,.065);
+  for(const sd of [-1,1]) strip(4.4,CITY,0,r.p+sd*(r.w/2+2.2),false,walkMat,.095);
+}
+for(const p of ALLEYS_V) strip(6.5,CITY,p,0,true,alleyMat,.045);
+for(const p of ALLEYS_H) strip(6.5,CITY,0,p,false,alleyMat,.05);
+// میدان انقلاب: میدان گرد با جزیره وسط و مجسمه
+const sqRoad=new THREE.Mesh(new THREE.CircleGeometry(SQUARE.r,48),roadMat);
+sqRoad.rotation.x=-Math.PI/2; sqRoad.position.set(SQUARE.x,.075,SQUARE.z); sqRoad.receiveShadow=true; scene.add(sqRoad);
+const sqIsland=new THREE.Mesh(new THREE.CylinderGeometry(9,9.6,.7,36),
+  new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));
+sqIsland.position.set(SQUARE.x,.35,SQUARE.z); sqIsland.receiveShadow=true; scene.add(sqIsland);
+const monument=new THREE.Mesh(new THREE.ConeGeometry(2.2,13,8),
+  new THREE.MeshStandardMaterial({color:0xd8cfc0,roughness:.5,metalness:.25}));
+monument.position.set(SQUARE.x,7.2,SQUARE.z); monument.castShadow=true; scene.add(monument);
+const sqSign=new THREE.Mesh(new THREE.PlaneGeometry(13,2.6),
+  new THREE.MeshStandardMaterial({map:signTex('میدان انقلاب','#14532d'),side:THREE.DoubleSide}));
+sqSign.position.set(SQUARE.x,3.2,SQUARE.z+SQUARE.r+2); scene.add(sqSign);
+// پارک ائل‌گلی: چمن، مسیرهای پیاده، دریاچه کوچک، فواره، نیمکت
+const parkGround=new THREE.Mesh(new THREE.PlaneGeometry(PARK.hw*2,PARK.hd*2),
+  new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));
+parkGround.rotation.x=-Math.PI/2; parkGround.position.set(PARK.x,.08,PARK.z);
+parkGround.receiveShadow=true; scene.add(parkGround);
+strip(5,PARK.hd*2,PARK.x,PARK.z,true,walkMat,.11);
+strip(5,PARK.hw*2,PARK.x,PARK.z,false,walkMat,.115);
+const pond=new THREE.Mesh(new THREE.CircleGeometry(11,32),
+  new THREE.MeshPhysicalMaterial({color:0x2e86b8,roughness:.1,metalness:.15,transparent:true,opacity:.93,envMapIntensity:1.4}));
+pond.rotation.x=-Math.PI/2; pond.position.set(PARK.x-18,.13,PARK.z-16); scene.add(pond);
+const fountain=new THREE.Mesh(new THREE.CylinderGeometry(.35,.6,4.4,10),
+  new THREE.MeshStandardMaterial({color:0xcfd8dc,roughness:.4,metalness:.5}));
+fountain.position.set(PARK.x+17,2.2,PARK.z+15); fountain.castShadow=true; scene.add(fountain);
+const spray=new THREE.Mesh(new THREE.ConeGeometry(2.6,3.6,18,1,true),
+  new THREE.MeshBasicMaterial({color:0xbfe6ff,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));
+spray.position.set(PARK.x+17,5.4,PARK.z+15); scene.add(spray);
+const parkSign=new THREE.Mesh(new THREE.PlaneGeometry(16,3.2),
+  new THREE.MeshStandardMaterial({map:signTex('پارک ائل‌گلی','#14532d'),side:THREE.DoubleSide}));
+parkSign.position.set(PARK.x,4,PARK.z+PARK.hd+2); scene.add(parkSign);
+const benchMat=new THREE.MeshStandardMaterial({color:0x7a4a28,roughness:.9});
+for(let i=0;i<10;i++){
+  const b=new THREE.Group();
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(2.4,.14,.65),benchMat); seat.position.y=.55; seat.castShadow=true;
+  const back=new THREE.Mesh(new THREE.BoxGeometry(2.4,.6,.12),benchMat); back.position.set(0,.95,-.3);
+  b.add(seat,back);
+  b.position.set(PARK.x+rr(-30,30),0,PARK.z+rr(-30,30)); b.rotation.y=rnd()*6.3; scene.add(b);
+}
+const zebraMat=new THREE.MeshStandardMaterial({color:0xf2f2ea,roughness:.85});
+for(const rv of ROADS_V) for(const rh of ROADS_H) for(let i=-2;i<=2;i++){
+  const st=new THREE.Mesh(new THREE.PlaneGeometry(1.1,4.6),zebraMat);
+  st.rotation.x=-Math.PI/2; st.position.set(rv.p+i*2.6,.1,rh.p+rh.w/2+2.6); st.receiveShadow=true; scene.add(st);
 }
 
 /* ============ ساختمان‌ها و مغازه‌ها ============ */
@@ -268,7 +331,7 @@ const shopCols=['#14532d','#7c2d12','#1e3a8a','#713f12','#581c87','#831843'];
 let shopIdx=0;
 function building(x,z,w,d,h){
   const tex=pick(facades);
-  const side=new THREE.MeshStandardMaterial({map:tex,roughness:.92});
+  const side=new THREE.MeshStandardMaterial({map:tex,bumpMap:tex,bumpScale:.35,roughness:.88,envMapIntensity:.35});
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,roofMat,roofMat,side,side]);
   m.position.set(x,h/2,z); m.castShadow=m.receiveShadow=true; scene.add(m);
   colliders.push({x,z,hw:w/2+.7,hd:d/2+.7});
@@ -283,24 +346,28 @@ function building(x,z,w,d,h){
     ac.position.set(x+rr(-w/4,w/4),h+.5,z+rr(-d/4,d/4)); ac.castShadow=true; scene.add(ac);
   }
 }
-for(let gx=-HALF+26; gx<HALF-20; gx+=27) for(let gz=-HALF+26; gz<HALF-20; gz+=27){
-  if(ROADS.some(p=>Math.abs(gx-p)<24||Math.abs(gz-p)<24)) continue;
-  if(rnd()<.16) continue;
-  building(gx+rr(-3,3), gz+rr(-3,3), rr(15,22), rr(15,22), rr(11,44));
+for(let gx=-HALF+24; gx<HALF-18; gx+=26) for(let gz=-HALF+24; gz<HALF-18; gz+=26){
+  if(ROADS_V.some(r=>Math.abs(gx-r.p)<r.w/2+13)) continue;
+  if(ROADS_H.some(r=>Math.abs(gz-r.p)<r.w/2+13)) continue;
+  if(ALLEYS_V.some(p=>Math.abs(gx-p)<11)||ALLEYS_H.some(p=>Math.abs(gz-p)<11)) continue;
+  if(inPark(gx,gz,14)||inSquare(gx,gz,12)) continue;
+  if(rnd()<.14) continue;
+  building(gx+rr(-2.5,2.5), gz+rr(-2.5,2.5), rr(14,20), rr(14,20), rr(11,46));
 }
-const streetNames={ '-160':'بلوار مدرس','-80':'خیابان خیام','0':'خیابان امام','80':'بلوار شهید بهشتی','160':'خیابان استادان' };
-const poleMat=new THREE.MeshStandardMaterial({color:0x5b636a,roughness:.5,metalness:.7});
-for(const p of ROADS){
+const poleMat=new THREE.MeshStandardMaterial({color:0x5b636a,roughness:.45,metalness:.75});
+function streetSign(name,x,z,rot){
   const g=new THREE.Group();
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,4.6),poleMat);
-  pole.position.y=2.3; pole.castShadow=true; g.add(pole);
-  const board=new THREE.Mesh(new THREE.BoxGeometry(6.4,1.5,.12),
-    new THREE.MeshStandardMaterial({map:signTex(streetNames[p],'#14532d')}));
-  board.position.y=4.1; g.add(board);
-  g.position.set(p+ROAD_W/2+3.4,0,ROAD_W/2+3.4); g.rotation.y=-.5; scene.add(g);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,4.8),poleMat);
+  pole.position.y=2.4; pole.castShadow=true; g.add(pole);
+  const board=new THREE.Mesh(new THREE.BoxGeometry(7.2,1.6,.12),
+    new THREE.MeshStandardMaterial({map:signTex(name,'#14532d')}));
+  board.position.y=4.3; board.castShadow=true; g.add(board);
+  g.position.set(x,0,z); g.rotation.y=rot; scene.add(g);
 }
+for(const r of ROADS_V){ streetSign(r.name,r.p+r.w/2+3.2,52,-.5); streetSign(r.name,r.p-r.w/2-3.2,-66,.5); }
+for(const r of ROADS_H){ streetSign(r.name,64,r.p+r.w/2+3.2,.2); streetSign(r.name,-78,r.p-r.w/2-3.2,-.2); }
 const lampHead=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:.7});
-for(const p of ROADS) for(let t=-HALF+30;t<HALF;t+=52) for(const s of [-1,1]){
+for(const rv of ROADS_V) for(let t=-HALF+30;t<HALF;t+=52) for(const s of [-1,1]){ const p=rv.p;
   const g=new THREE.Group();
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.11,6.4),poleMat); pole.position.y=3.2; pole.castShadow=true;
   const arm=new THREE.Mesh(new THREE.BoxGeometry(2.2,.12,.12),poleMat); arm.position.set(-s*1,6.35,0);
@@ -320,12 +387,13 @@ function tree(x,z,s=1){
   }
   g.position.set(x,0,z); scene.add(g);
 }
-for(const p of ROADS) for(let t=-HALF+18;t<HALF-10;t+=24){
-  if(ROADS.some(q=>Math.abs(t-q)<15)) continue;
-  tree(p-ROAD_W/2-4.6,t,rr(.85,1.25)); tree(p+ROAD_W/2+4.6,t+12,rr(.85,1.25));
+for(const rv of ROADS_V) for(let t=-HALF+18;t<HALF-10;t+=24){
+  if(ROADS_H.some(r=>Math.abs(t-r.p)<15)||inPark(rv.p,t)) continue;
+  tree(rv.p-rv.w/2-4.6,t,rr(.85,1.3)); tree(rv.p+rv.w/2+4.6,t+12,rr(.85,1.3));
 }
+for(let i=0;i<46;i++) tree(PARK.x+rr(-PARK.hw+4,PARK.hw-4),PARK.z+rr(-PARK.hd+4,PARK.hd-4),rr(1,1.7));
 for(let i=0;i<70;i++){ const x=rr(-HALF,HALF),z=rr(-HALF,HALF);
-  if(!ROADS.some(p=>Math.abs(x-p)<15||Math.abs(z-p)<15)) tree(x,z,rr(.9,1.5)); }
+  if(!ROADS_V.some(r=>Math.abs(x-r.p)<15)&&!ROADS_H.some(r=>Math.abs(z-r.p)<15)&&!inSquare(x,z,4)) tree(x,z,rr(.9,1.5)); }
 
 /* ============ آدم‌ها ============ */
 const skinMats=[0xe8b48c,0xd99e6f,0xc98a5e].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.75}));
@@ -357,10 +425,31 @@ function animateWalk(p,t,amt=1){
 const peds=[];
 const pedCols=[[0xd64545,0x2b3a55],[0x2e7fc2,0x333333],[0xf2b134,0x5b4636],[0x3aa655,0x222222],
                [0x8e5bb5,0x2b2b3a],[0xe8e3d8,0x44546a],[0x222831,0x666666],[0xe06a9a,0x333a55]];
-for(let i=0;i<26;i++){
-  const [s,p]=pick(pedCols), mesh=person(s,p);
-  const vertical=rnd()<.5, road=pick(ROADS), side=rnd()<.5?-1:1;
-  const ped={mesh,vertical,road,side,t:rr(-HALF+20,HALF-20),dir:rnd()<.5?1:-1,speed:rr(1.1,2),phase:rnd()*9};
+// عابران آزاد: مقصدشان همه جای ارومیه است؛ پارک، میدان، ساحل، کوچه، پیاده‌رو
+function pedDestination(){
+  for(let tries=0;tries<24;tries++){
+    const kind=rnd(); let x,z;
+    if(kind<.2){ x=PARK.x+rr(-PARK.hw+3,PARK.hw-3); z=PARK.z+rr(-PARK.hd+3,PARK.hd-3); }
+    else if(kind<.34){ const a=rnd()*Math.PI*2, r=rr(12,SQUARE.r-2);
+      x=SQUARE.x+Math.cos(a)*r; z=SQUARE.z+Math.sin(a)*r; }
+    else if(kind<.48){ x=rr(222,248); z=rr(-190,190); }               // ساحل دریاچه ارومیه
+    else if(kind<.66){ const r=pick(ROADS_V);                          // پیاده‌رو خیابان اصلی
+      x=r.p+(rnd()<.5?-1:1)*(r.w/2+2.2); z=rr(-HALF+16,HALF-16); }
+    else if(kind<.8){ const r=pick(ROADS_H);
+      x=rr(-HALF+16,HALF-16); z=r.p+(rnd()<.5?-1:1)*(r.w/2+2.2); }
+    else if(kind<.9){ x=pick(ALLEYS_V)+rr(-1.6,1.6); z=rr(-HALF+16,HALF-16); } // کوچه
+    else { x=rr(-HALF+14,HALF-6); z=rr(-HALF+14,HALF-14); }            // هر جای شهر
+    if(colliders.some(c=>Math.abs(x-c.x)<c.hw+1.2 && Math.abs(z-c.z)<c.hd+1.2)) continue;
+    return {x,z};
+  }
+  return {x:PARK.x,z:PARK.z};
+}
+for(let i=0;i<46;i++){
+  const [sc,pc]=pick(pedCols), mesh=person(sc,pc);
+  const start=pedDestination();
+  mesh.position.set(start.x,0,start.z);
+  const ped={mesh,target:pedDestination(),heading:rnd()*Math.PI*2,
+    speed:rr(1.05,2.15),phase:rnd()*9,fall:0,dodge:0,dodgeDir:1,cool:0,stuck:0,lastX:start.x,lastZ:start.z};
   scene.add(mesh); peds.push(ped);
 }
 
@@ -415,24 +504,26 @@ const cars=[];
 function addCar(x,z,heading,traffic=false){
   const mesh=makeCar(pick(carColors));
   mesh.position.set(x,0,z); mesh.rotation.y=heading; scene.add(mesh);
-  const car={mesh,heading,speed:0,name:pick(carModels),traffic,lane:0,dir:1,t:0};
+  const car={mesh,heading,speed:0,name:pick(carModels),traffic,lane:0,dir:1,t:0,damage:0,cool:0,vx:0,vz:0};
   cars.push(car); return car;
 }
-for(let i=0;i<22;i++){
-  const vertical=rnd()<.5, road=pick(ROADS), side=rnd()<.5?-1:1, t=rr(-HALF+30,HALF-30);
-  if(ROADS.some(q=>Math.abs(t-q)<16)) continue;
-  const off=road+side*(ROAD_W/2-1.7);
-  addCar(vertical?off:t, vertical?t:off, vertical?(side>0?0:Math.PI):(side>0?-Math.PI/2:Math.PI/2));
+for(let i=0;i<30;i++){
+  const vertical=rnd()<.5, r=pick(vertical?ROADS_V:ROADS_H), side=rnd()<.5?-1:1, t=rr(-HALF+30,HALF-30);
+  if((vertical?ROADS_H:ROADS_V).some(q=>Math.abs(t-q.p)<17)) continue;
+  const off=r.p+side*(r.w/2-1.8);
+  const cx=vertical?off:t, cz=vertical?t:off;
+  if(inSquare(cx,cz,3)) continue;
+  addCar(cx,cz, vertical?(side>0?0:Math.PI):(side>0?-Math.PI/2:Math.PI/2));
 }
-for(let i=0;i<14;i++){
-  const vertical=rnd()<.5, road=pick(ROADS), dir=rnd()<.5?1:-1;
+for(let i=0;i<16;i++){
+  const vertical=rnd()<.5, r=pick(vertical?ROADS_V:ROADS_H), dir=rnd()<.5?1:-1;
   const car=addCar(0,0,0,true);
-  Object.assign(car,{vertical,road,dir,t:rr(-HALF+20,HALF-20),speed:rr(7,13)});
+  Object.assign(car,{vertical,road:r.p,dir,t:rr(-HALF+20,HALF-20),speed:rr(7,13),cruise:rr(7,13)});
 }
 
 /* ============ بازیکن و مأموریت ============ */
 const player=person(0xffb703,0x1f3a5f);
-player.position.set(4.5,0,14); scene.add(player);
+player.position.set(14,0,20); scene.add(player);
 let heading=Math.PI, walkPhase=0, driving=null, speed=0;
 let score=0, missionsDone=0;
 
@@ -445,7 +536,10 @@ const beam=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,42,24,1,true),
 beam.position.y=21; target.add(beam);
 scene.add(target);
 function newMission(){
-  target.position.set(pick(ROADS)+rr(-3,3),0,pick(ROADS)+rr(-3,3));
+  const spots=[...ROADS_V.map(r=>[r.p+rr(-3,3),rr(-HALF+40,HALF-40)]),
+               ...ROADS_H.map(r=>[rr(-HALF+40,HALF-40),r.p+rr(-3,3)]),
+               [PARK.x,PARK.z],[SQUARE.x+14,SQUARE.z+10],[228,42]];
+  const [mx,mz]=pick(spots); target.position.set(mx,0,mz);
   document.getElementById('missionText').textContent =
     driving ? 'با ماشین به حلقه سبز برس! 🚗' : 'به حلقه سبز برس! پیاده یا با ماشین 🏃';
 }
@@ -473,6 +567,23 @@ function beep(freq=880,dur=.16,type='sine',vol=.16){
   o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime+dur);
 }
 function horn(){ beep(392,.45,'square',.12); beep(494,.45,'square',.1); }
+function crashSound(hard=1){
+  if(!audio) return;
+  const len=audio.sampleRate*.28, buf=audio.createBuffer(1,len,audio.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.6);
+  const src=audio.createBufferSource(); src.buffer=buf;
+  const f=audio.createBiquadFilter(); f.type='lowpass'; f.frequency.value=900;
+  const g=audio.createGain(); g.gain.value=Math.min(.5,.18*hard);
+  src.connect(f).connect(g).connect(audio.destination); src.start();
+  beep(72,.3,'sine',.3*hard);
+}
+let shake=0;
+function addScore(n,msg){
+  score=Math.max(0,score+n);
+  document.getElementById('score').textContent=score;
+  if(msg) toast(msg);
+}
 
 /* ============ ورودی ============ */
 const input={gas:false,brake:false,left:false,right:false,nitro:false};
@@ -525,18 +636,23 @@ function toggleCar(){
 /* ============ مینی‌مپ ============ */
 const mm=document.getElementById('minimap').getContext('2d');
 function drawMinimap(px,pz){
-  const S=224, scale=S/CITY;
+  const S=224, scale=S/(CITY+90), ox=(HALF+45)*scale;
   mm.clearRect(0,0,S,S);
   mm.fillStyle='#2c4a2a'; mm.fillRect(0,0,S,S);
-  mm.fillStyle='#3a3f45';
-  for(const p of ROADS){
-    mm.fillRect((p+HALF)*scale-4,0,8,S);
-    mm.fillRect(0,(p+HALF)*scale-4,S,8);
-  }
+  mm.fillStyle='#2e7fa8'; mm.fillRect(ox+238*scale,0,S,S); // دریاچه ارومیه شرق
+  mm.fillStyle='#3f7a34';
+  mm.fillRect(ox+(PARK.x-PARK.hw)*scale,ox+(PARK.z-PARK.hd)*scale,PARK.hw*2*scale,PARK.hd*2*scale);
+  mm.fillStyle='#454b52';
+  for(const r of ROADS_V) mm.fillRect(ox+r.p*scale-r.w*scale/2,0,r.w*scale,S);
+  for(const r of ROADS_H) mm.fillRect(0,ox+r.p*scale-r.w*scale/2,S,r.w*scale);
+  mm.fillStyle='#565d64';
+  for(const p of ALLEYS_V) mm.fillRect(ox+p*scale-1,0,2,S);
+  for(const p of ALLEYS_H) mm.fillRect(0,ox+p*scale-1,S,2);
+  mm.beginPath(); mm.arc(ox+SQUARE.x*scale,ox+SQUARE.z*scale,SQUARE.r*scale,0,7); mm.fill();
   mm.fillStyle='#4dff88';
-  mm.beginPath(); mm.arc((target.position.x+HALF)*scale,(target.position.z+HALF)*scale,7,0,7); mm.fill();
+  mm.beginPath(); mm.arc(ox+target.position.x*scale,ox+target.position.z*scale,7,0,7); mm.fill();
   mm.save();
-  mm.translate((px+HALF)*scale,(pz+HALF)*scale); mm.rotate(-heading);
+  mm.translate(ox+px*scale,ox+pz*scale); mm.rotate(-heading);
   mm.fillStyle='#ffd166'; mm.strokeStyle='#111'; mm.lineWidth=2;
   mm.beginPath(); mm.moveTo(0,-10); mm.lineTo(7,8); mm.lineTo(-7,8); mm.closePath(); mm.fill(); mm.stroke();
   mm.restore();
@@ -544,16 +660,37 @@ function drawMinimap(px,pz){
 
 /* ============ حرکت و برخورد ============ */
 function collide(pos,radius){
-  pos.x=THREE.MathUtils.clamp(pos.x,-HALF+4,HALF-4);
-  pos.z=THREE.MathUtils.clamp(pos.z,-HALF+4,HALF-4);
+  let impact=0;
+  pos.x=THREE.MathUtils.clamp(pos.x,-HALF-6,252); // تا ساحل دریاچه
+  pos.z=THREE.MathUtils.clamp(pos.z,-HALF-6,HALF+6);
+  // جزیره وسط میدان انقلاب
+  const sdx=pos.x-SQUARE.x, sdz=pos.z-SQUARE.z, sd=Math.hypot(sdx,sdz);
+  if(sd<9.6+radius && sd>.01){
+    pos.x=SQUARE.x+sdx/sd*(9.6+radius); pos.z=SQUARE.z+sdz/sd*(9.6+radius); impact=1;
+  }
   for(const c of colliders){
     const dx=pos.x-c.x, dz=pos.z-c.z;
     if(Math.abs(dx)<c.hw+radius && Math.abs(dz)<c.hd+radius){
       const pushX=(c.hw+radius)-Math.abs(dx), pushZ=(c.hd+radius)-Math.abs(dz);
       if(pushX<pushZ) pos.x=c.x+Math.sign(dx||1)*(c.hw+radius);
       else pos.z=c.z+Math.sign(dz||1)*(c.hd+radius);
-      if(driving) speed*=.35;
+      impact=1;
     }
+  }
+  return impact;
+}
+function hitPed(p,hitSpeed,byCar){
+  if(p.cool>0) return;
+  p.cool=2.5;
+  if(byCar && hitSpeed>3.2){
+    p.fall=3.2; p.mesh.rotation.x=-Math.PI/2.15; p.mesh.position.y=.35;
+    addScore(-50,'💥 به عابر زدی! ‎-۵۰ امتیاز'); crashSound(.7); shake=Math.max(shake,.55);
+  } else if(byCar){
+    p.dodge=.8; p.dodgeDir=Math.random()<.5?-1:1;
+    toast('عابر پرید کنار! 😱'); beep(520,.12,'square',.08);
+  } else {
+    p.dodge=.6; p.dodgeDir=Math.random()<.5?-1:1;
+    toast('تنه زدی به عابر! 🙏'); beep(440,.1,'sine',.07);
   }
 }
 const camPos=new THREE.Vector3(0,9,30), camLook=new THREE.Vector3();
@@ -574,22 +711,57 @@ function animate(){
   beam.material.opacity=.13+Math.sin(t*3)*.05;
 
   for(const p of peds){
-    p.t+=p.dir*p.speed*dt;
-    if(p.t>HALF-14||p.t<-HALF+14) p.dir*=-1;
-    const off=p.road+p.side*(ROAD_W/2+2.2);
-    if(p.vertical){ p.mesh.position.set(off,0,p.t); p.mesh.rotation.y=p.dir>0?0:Math.PI; }
-    else { p.mesh.position.set(p.t,0,off); p.mesh.rotation.y=p.dir>0?Math.PI/2:-Math.PI/2; }
-    animateWalk(p.mesh,t+p.phase,1);
+    p.cool=Math.max(0,p.cool-dt);
+    if(p.fall>0){
+      p.fall-=dt;
+      if(p.fall<=0){ p.mesh.rotation.x=0; p.mesh.position.y=0; p.target=pedDestination(); toast('عابر بلند شد و رفت 🚶'); }
+      continue;
+    }
+    const dx=p.target.x-p.mesh.position.x, dz=p.target.z-p.mesh.position.z;
+    const dist=Math.hypot(dx,dz);
+    if(dist<2.2) p.target=pedDestination();
+    const want=Math.atan2(dx,dz);
+    let dh=want-p.heading;
+    while(dh>Math.PI) dh-=Math.PI*2;
+    while(dh<-Math.PI) dh+=Math.PI*2;
+    p.heading+=THREE.MathUtils.clamp(dh,-2.6*dt,2.6*dt);
+    const sp=p.speed*(p.dodge>0?2.1:1);
+    p.mesh.position.x+=Math.sin(p.heading)*sp*dt;
+    p.mesh.position.z+=Math.cos(p.heading)*sp*dt;
+    if(p.dodge>0){ // پریدن کنار از ماشین/بازیکن
+      p.dodge-=dt;
+      p.mesh.position.x+=Math.cos(p.heading)*p.dodgeDir*3.4*dt;
+      p.mesh.position.z-=Math.sin(p.heading)*p.dodgeDir*3.4*dt;
+    }
+    collide(p.mesh.position,.5); // دور ساختمان‌ها می‌چرخد، دیوار نامرئی ندارد
+    p.stuck+=dt;
+    if(p.stuck>2.4){
+      if(Math.hypot(p.mesh.position.x-p.lastX,p.mesh.position.z-p.lastZ)<.7) p.target=pedDestination();
+      p.stuck=0; p.lastX=p.mesh.position.x; p.lastZ=p.mesh.position.z;
+    }
+    p.mesh.rotation.y=p.heading;
+    animateWalk(p.mesh,t+p.phase,p.dodge>0?1.9:1);
   }
   for(const c of cars){
+    c.cool=Math.max(0,(c.cool||0)-dt);
     if(!c.traffic || c===driving) continue;
+    // ترمز برای ماشین/عابر جلو
+    let want=c.cruise||10;
+    const aheadX=c.mesh.position.x+Math.sin(c.heading)*9, aheadZ=c.mesh.position.z+Math.cos(c.heading)*9;
+    for(const o of cars){ if(o!==c && Math.hypot(o.mesh.position.x-aheadX,o.mesh.position.z-aheadZ)<5) want=0; }
+    if(driving && Math.hypot(driving.mesh.position.x-aheadX,driving.mesh.position.z-aheadZ)<5) want=0;
+    for(const p of peds){ if(p.fall<=0 && Math.hypot(p.mesh.position.x-aheadX,p.mesh.position.z-aheadZ)<3.4) want=Math.min(want,2); }
+    c.speed+=THREE.MathUtils.clamp(want-c.speed,-14*dt,6*dt);
     c.t+=c.dir*c.speed*dt;
     if(c.t>HALF-12||c.t<-HALF+12) c.dir*=-1;
-    const lane=c.road+(c.dir>0?-3.6:3.6);
+    const lane=c.road+(c.dir>0?-3.8:3.8);
     if(c.vertical){ c.mesh.position.set(lane,0,c.t); c.heading=c.dir>0?0:Math.PI; }
     else { c.mesh.position.set(c.t,0,lane); c.heading=c.dir>0?Math.PI/2:-Math.PI/2; }
     c.mesh.rotation.y=c.heading;
     for(const w of c.mesh.userData.wheels) w.rotation.x+=c.speed*dt/.37;
+    for(const p of peds){
+      if(p.fall<=0 && c.mesh.position.distanceTo(p.mesh.position)<2.1 && c.speed>3) hitPed(p,c.speed,true);
+    }
   }
 
   const focus=driving?driving.mesh.position:player.position;
@@ -605,7 +777,38 @@ function animate(){
       driving.heading=heading;
       driving.mesh.position.x+=Math.sin(heading)*speed*dt;
       driving.mesh.position.z+=Math.cos(heading)*speed*dt;
-      collide(driving.mesh.position,1.7);
+      const beforeSpeed=speed;
+      if(collide(driving.mesh.position,1.7) && Math.abs(beforeSpeed)>4){
+        crashSound(Math.min(1.4,Math.abs(beforeSpeed)/22)); shake=Math.max(shake,Math.min(1,Math.abs(beforeSpeed)/26));
+        driving.damage++; addScore(-20,'💥 زدی به ساختمان! ‎-۲۰ امتیاز');
+        driving.mesh.rotation.z+= (Math.random()-.5)*.05;
+      }
+      if(collide(driving.mesh.position,1.7)) speed*=.32;
+      // برخورد با ماشین‌های دیگر
+      for(const o of cars){
+        if(o===driving) continue;
+        const dx=driving.mesh.position.x-o.mesh.position.x, dz=driving.mesh.position.z-o.mesh.position.z;
+        const d=Math.hypot(dx,dz);
+        if(d<4.1 && d>.01){
+          const push=(4.1-d)/2, nx=dx/d, nz=dz/d;
+          driving.mesh.position.x+=nx*push; driving.mesh.position.z+=nz*push;
+          if(!o.traffic){ o.mesh.position.x-=nx*push; o.mesh.position.z-=nz*push; o.heading+=(Math.random()-.5)*.22; o.mesh.rotation.y=o.heading; }
+          else { o.speed*=.25; o.t-=o.dir*push*.7; }
+          if(Math.abs(speed)>4 && driving.cool<=0){
+            driving.cool=1.2; driving.damage++; o.damage++;
+            crashSound(Math.min(1.5,Math.abs(speed)/20)); shake=Math.max(shake,Math.min(1.1,Math.abs(speed)/24));
+            addScore(-30,'💥 تصادف با '+o.name+'! ‎-۳۰ امتیاز');
+            speed*=-.22;
+          } else speed*=.55;
+        }
+      }
+      // برخورد با عابران
+      for(const p of peds){
+        if(p.fall>0) continue;
+        const d=driving.mesh.position.distanceTo(p.mesh.position);
+        if(d<7 && Math.abs(speed)>6 && p.cool<=0){ p.dodge=Math.max(p.dodge,.55); p.dodgeDir=(p.mesh.position.x>driving.mesh.position.x)?1:-1; }
+        if(d<2.3) hitPed(p,Math.abs(speed),true);
+      }
       driving.mesh.rotation.y=heading;
       driving.mesh.rotation.z=THREE.MathUtils.lerp(driving.mesh.rotation.z,-steer*Math.min(1,Math.abs(speed)/30)*.045,.12);
       for(const w of driving.mesh.userData.wheels) w.rotation.x+=speed*dt/.37;
@@ -624,6 +827,10 @@ function animate(){
       } else animateWalk(player,0,0);
       player.rotation.y=heading;
       collide(player.position,.65);
+      for(const p of peds){
+        if(p.fall>0) continue;
+        if(player.position.distanceTo(p.mesh.position)<1.05) hitPed(p,Math.abs(speed),false);
+      }
       speed=mv*6.4*run;
     }
     if(Math.hypot(focus.x-target.position.x,focus.z-target.position.z)<4.6){
@@ -641,6 +848,11 @@ function animate(){
     focus.x-Math.sin(heading)*dist, height, focus.z-Math.cos(heading)*dist);
   camPos.lerp(desired,1-Math.pow(.0018,dt));
   camera.position.copy(camPos);
+  if(shake>0){
+    shake=Math.max(0,shake-dt*1.7);
+    camera.position.x+=(Math.random()-.5)*shake*1.1;
+    camera.position.y+=(Math.random()-.5)*shake*.8;
+  }
   camLook.lerp(new THREE.Vector3(focus.x,1.7,focus.z),1-Math.pow(.0005,dt));
   camera.lookAt(camLook);
   sun.position.set(focus.x+180,260,focus.z+120);
