@@ -148,12 +148,12 @@
   #speedFx{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;
     background:radial-gradient(ellipse at center,transparent 42%,rgba(210,230,255,.10) 72%,rgba(20,30,50,.38) 100%);
     backdrop-filter:blur(0px)}
-  #clubPlayer{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom));width:min(72vw,238px);display:none;padding:7px;text-align:center}
+  #clubPlayer{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom));width:min(72vw,238px);display:none;padding:7px;text-align:center;pointer-events:auto}
   #clubPlayer.open{display:block}
   #clubTitle{font-size:13px;font-weight:900;line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #clubFrame{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+  #clubFrame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;pointer-events:auto}
   #clubControls{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:5px;font-size:11px}
-  .clubBtn{font-family:inherit;font-weight:900;border:0;border-radius:9px;padding:6px 10px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+  .clubBtn{font-family:inherit;font-weight:900;border:0;border-radius:9px;padding:6px 10px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;pointer-events:auto;touch-action:manipulation}
   @media (min-width:900px){ .btn{width:62px;height:62px} .btn.big{width:76px;height:76px} #minimap{width:132px;height:132px} }
   /* گوشی عمودی: دکمه‌های بزرگ دو طرف، HUD جمع‌وجور */
   @media (orientation:portrait) and (max-width:640px){
@@ -2888,20 +2888,25 @@ const clubState={track:0,bars:0,playing:false,inside:false,loaded:-1};
 const clubPlayerEl=document.getElementById('clubPlayer');
 const clubFrameEl=document.getElementById('clubFrame');
 const clubTitleEl=document.getElementById('clubTitle');
-function clubLoadTrack(){
+function clubLoadTrack(fromTap){
   const tr=CLUB_TRACKS[clubState.track];
   const order=CLUB_TRACKS.slice(clubState.track).concat(CLUB_TRACKS.slice(0,clubState.track));
   clubTitleEl.textContent='🎵 شایان یو ـ '+tr.name;
+  /* علت پخش‌نشدن: #clubPlayer کلاس hud داشت و pointer-events:none بود، پس ضربه
+     روی آیکون پخش به یوتیوب نمی‌رسید. حالا pointer-events:auto است و با یک ضربه
+     روی ▶️ خود پخش‌کننده رسمی، آهنگ با صدا پخش می‌شود (پخش خودکار با صدا روی
+     گوشی بدون ضربه کاربر بسته است). */
   clubFrameEl.src='https://www.youtube-nocookie.com/embed/'+tr.youtube+
     '?autoplay=1&rel=0&playsinline=1&loop=1&playlist='+
     order.map(x=>x.youtube).join(',');
   clubState.loaded=clubState.track;
   clubState.playing=true;
-  toast('🎵 آهنگ واقعی شایان یو: «'+tr.name+'»');
+  toast(fromTap?'🎵 آهنگ واقعی شایان یو: «'+tr.name+'»'
+               :'🎵 روی ▶️ وسط پخش‌کننده بزن تا آهنگ شایان یو بخونه');
 }
 function clubChangeTrack(step){
   clubState.track=(clubState.track+step+CLUB_TRACKS.length)%CLUB_TRACKS.length;
-  if(clubState.inside) clubLoadTrack();
+  if(clubState.inside) clubLoadTrack(true);
 }
 document.getElementById('clubPrev').addEventListener('click',()=>clubChangeTrack(-1));
 document.getElementById('clubNext').addEventListener('click',()=>clubChangeTrack(1));
