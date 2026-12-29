@@ -93,6 +93,11 @@
   .taxiDest:active{background:rgba(255,209,102,.75);color:#111}
   #taxiStatus{font-size:13px;color:#ffd166;text-align:center;min-height:18px}
   #fightBtn{background:rgba(160,40,40,.65)}
+  .groupBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;
+    padding:9px 5px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .groupBtn:active{background:rgba(255,209,102,.8);color:#111}
+  #groupStatus{background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.35);border-radius:12px;
+    padding:7px 9px;font-size:13px;line-height:1.8;text-align:center}
   #wanted{top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
     font-size:27px;letter-spacing:5px;color:#ffd166;text-shadow:0 2px 10px #000,0 0 18px rgba(255,60,60,.8);
     display:none;animation:wantPulse .7s infinite alternate}
@@ -151,7 +156,7 @@
 
 <div class="hud" id="topbar">
   <div class="panel" id="title">ARSIN GTA<small>جهان‌باز ارومیه 🇮🇷 ساخته آرسین اکبری</small></div>
-  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️<br>پول <b id="money">۰ تومان</b> 💵<br>ساعت <b id="clock">۱۰:۰۰</b> 🕐<br>فصل <b id="season">زمستان ❄️</b> <span id="temp"></span></div>
+  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️ <b id="hearts">❤️❤️❤️</b><br>پول <b id="money">۰ تومان</b> 💵<br>ساعت <b id="clock">۱۰:۰۰</b> 🕐<br>فصل <b id="season">زمستان ❄️</b> <span id="temp"></span></div>
 </div>
 <div class="hud" id="wanted">★★★★★</div>
 <div class="hud panel" id="mission">🎯 <b>مأموریت:</b> <span id="missionText">به حلقه سبز برس!</span></div>
@@ -183,10 +188,20 @@
   </div>
 </div>
 
-<div id="onlinePanel" style="display:none;position:fixed;z-index:30;top:calc(96px + env(safe-area-inset-top));left:10px;width:min(78vw,300px);background:rgba(10,16,30,.88);color:#fff;border-radius:16px;padding:10px;font-family:inherit">
+<div id="onlinePanel" style="display:none;position:fixed;z-index:30;top:calc(96px + env(safe-area-inset-top));left:10px;width:min(78vw,300px);max-height:calc(100dvh - 112px);overflow-y:auto;background:rgba(10,16,30,.88);color:#fff;border-radius:16px;padding:10px;font-family:inherit">
   <div style="display:flex;justify-content:space-between;align-items:center;font-weight:900">
     <span>👥 آنلاین با دوستان</span><span id="onlineCount">۰ نفر</span></div>
-  <div id="onlineMsgs" style="height:110px;overflow-y:auto;font-size:13px;line-height:1.9;margin:8px 0"></div>
+  <div style="font-weight:900;margin-top:8px">🎮 بازی‌های گروهی شهریاری</div>
+  <div id="groupStatus">یک بازی انتخاب کن؛ دوستان آنلاین هم‌تیمی آبی تو می‌شوند 🔵</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0">
+    <button class="groupBtn" data-group="bomb">💥 جنگ بمباران فومی</button>
+    <button class="groupBtn" data-group="missile">🚀 موشک قلبی</button>
+    <button class="groupBtn" data-group="race">🏁 مسابقه گروهی</button>
+    <button class="groupBtn" data-group="flag">🚩 پرچم تیمی</button>
+    <button class="groupBtn" data-group="treasure">⭐ گنج گروهی</button>
+    <button class="groupBtn" data-group="defend">❤️ دفاع از قلب</button>
+  </div>
+  <div id="onlineMsgs" style="height:82px;overflow-y:auto;font-size:13px;line-height:1.9;margin:8px 0"></div>
   <div style="display:flex;gap:6px">
     <input id="onlineInput" maxlength="90" placeholder="پیام به دوستان..." style="flex:1;font-family:inherit;padding:9px;border-radius:10px;border:0">
     <button id="onlineSend" style="font-family:inherit;font-weight:900;border:0;border-radius:10px;padding:9px 12px;background:#ffb703">بفرست</button>
@@ -213,11 +228,11 @@
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
   <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه؛ هر محله کوچه‌های خودش را دارد با خانه در دو طرف کوچه و مغازه‌های تابلودار بر خیابان اصلی محله.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
-     ۱۵ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار شهریاری کنار خیام، گیم‌نت شهریاری سرداران و جنگ فومی شهریاری در پارک آزادگان؛ پول دربیار، از مغازه‌ها خرید کن و شهر را با روز و شب و ترافیک زنده بگرد!</p>
+     ۲۱ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پول دربیار، از مغازه‌ها خرید کن و شهر را با روز و شب و ترافیک زنده بگرد!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
-  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • G بازی هیجانی 🎯 • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
+  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • G بازی هیجانی و گروهی 🎯 • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
 </div>
 
 <script type="module">
@@ -2940,12 +2955,18 @@ const ACTIVITY_SPOTS={
   escape:{name:'اتاق فرار شهریاری',x:-108,z:-28,doorX:-100.5,doorZ:-28,icon:'🔐'},
   gamenet:{name:'گیم‌نت شهریاری سرداران',x:16,z:-58,doorX:24,doorZ:-58,icon:'🎮'},
   war:{name:'جنگ فومی شهریاری ـ پارک آزادگان',x:-14.4,z:295.2,doorX:-14.4,doorZ:306,icon:'🎯'},
+  bomb:{name:'جنگ بمباران فومی شهریاری',x:-14.4,z:295.2,doorX:-14.4,doorZ:306,icon:'💥'},
+  missile:{name:'موشک قلبی شهریاری',x:-14.4,z:295.2,doorX:-14.4,doorZ:306,icon:'🚀'},
+  race:{name:'مسابقه گروهی آزادگان',x:-14.4,z:306,doorX:-14.4,doorZ:306,icon:'🏁'},
+  flag:{name:'پرچم تیمی شهریاری',x:-14.4,z:295.2,doorX:-14.4,doorZ:306,icon:'🚩'},
+  treasure:{name:'گنج گروهی آزادگان',x:-14.4,z:295.2,doorX:-14.4,doorZ:306,icon:'⭐'},
+  defend:{name:'دفاع از قلب شهریاری',x:-14.4,z:295.2,doorX:-14.4,doorZ:306,icon:'❤️'},
 };
-let activityWins={escape:0,gamenet:0,war:0};
+let activityWins={escape:0,gamenet:0,war:0,bomb:0,missile:0,race:0,flag:0,treasure:0,defend:0};
 try{ activityWins={...activityWins,...JSON.parse(localStorage.getItem('arsinGtaActivityWins')||'{}')}; }catch(e){}
 function saveActivityWins(){ localStorage.setItem('arsinGtaActivityWins',JSON.stringify(activityWins)); }
 function awardActivity(kind,points,amount,msg){
-  activityWins[kind]++; saveActivityWins();
+  activityWins[kind]=(activityWins[kind]||0)+1; saveActivityWins();
   addScore(points); addMoney(amount); toast(msg);
   beep(880,.16); setTimeout(()=>beep(1175,.2),140); setTimeout(()=>beep(1568,.28),300);
 }
@@ -3169,6 +3190,7 @@ function resetWarBots(){
   for(const f of foamBalls){ f.active=false; f.mesh.visible=false; }
 }
 function startWar(){
+  if(typeof groupGame!=='undefined'&&groupGame.mode==='active') endGroup(true,true);
   resetWarBots();
   warGame.mode='active'; warGame.timer=75; warGame.playerScore=0; warGame.rivalScore=0;
   warGame.shield=100; warGame.ammo=12; warGame.reload=0; warGame.cool=0; warGame.invuln=1;
@@ -3246,7 +3268,8 @@ function shootWar(){
   if(warGame.ammo<=0){ warGame.ammo=12; warGame.reload=1.25; toast('🔄 خشاب فومی خالی شد؛ پرش می‌کنم'); }
 }
 function updateWar(dt,t,focus){
-  for(const b of warBots) b.mesh.visible=b.mesh.position.distanceTo(focus)<190;
+  for(const b of warBots) b.mesh.visible=b.mesh.position.distanceTo(focus)<210;
+  if(typeof groupGame!=='undefined'&&groupGame.mode==='active') return;
   if(warGame.mode!=='active'){
     for(const b of warBots){
       b.mesh.position.y=Math.abs(Math.sin(t*2+b.phase))*.03;
@@ -3351,6 +3374,888 @@ function updateWar(dt,t,focus){
   }
 }
 
+
+/* --- بازی‌های گروهی زیاد: بمباران فومی، موشک قلبی، مسابقه، پرچم، گنج و دفاع از قلب ---
+   همه خانوادگی و بدون خون‌اند؛ بمب و موشک فقط فومی/قلبی‌اند و ساختمان خراب نمی‌شود.
+   آنلاین با همان کانال موجود: شروع بازی، امتیاز، موشک/بمب، چک‌پوینت، گنج و پرچم همگام می‌شود.
+   دوستان آنلاین تیم آبی‌اند؛ بات‌های هر گوشی محلی‌اند و امتیاز بات فقط میزبان را حساب می‌کند تا دوبار شمرده نشود. */
+const GROUP_KINDS={
+  bomb:{name:'جنگ بمباران فومی',icon:'💥',timer:105,target:18,
+    help:'از بمب‌های فومی فرار کن، قلب جمع کن و با دکمه بازی موشک قلبی بزن!'},
+  missile:{name:'موشک قلبی',icon:'🚀',timer:120,target:5,
+    help:'برج قلب نارنجی را با موشک فومی بزن و از برج آبی دفاع کن!'},
+  race:{name:'مسابقه گروهی',icon:'🏁',timer:150,target:8,
+    help:'پیاده از همه حلقه‌ها رد شو؛ دوستان آنلاین و بات‌ها هم مسابقه می‌دهند!'},
+  flag:{name:'پرچم تیمی',icon:'🚩',timer:120,target:3,
+    help:'پرچم نارنجی را بردار و به پایگاه آبی برگردان؛ هم‌تیمی‌ها کمکت می‌کنند!'},
+  treasure:{name:'گنج گروهی',icon:'⭐',timer:150,target:8,
+    help:'ستاره‌های گنج پارک‌ها را زودتر از تیم نارنجی جمع کن!'},
+  defend:{name:'دفاع از قلب',icon:'❤️',timer:105,target:5,
+    help:'نگذار تیم نارنجی برج قلب آبی را با توپ و بمب فومی بزند!'},
+};
+const GROUP_BASE={x:ARENA.x,z:ARENA.z+6.2};
+const RIVAL_BASE={x:ARENA.x,z:ARENA.z-6.2};
+const BLUE_TOWER={x:ARENA.x-9.4,z:ARENA.z+5.6};
+const RIVAL_TOWER={x:ARENA.x+9.4,z:ARENA.z-5.6};
+const RACE_POINTS=[[-14.4,306],[24,306],[46.8,295.2],[46.8,276],[12,270],[-28,276],[-52,295.2],[-14.4,306]];
+const TREASURE_POINTS=[[-22,301],[-6,289],[8,306],[32,295.2],[46.8,286],[68.4,291.6],[86.4,286],[24,276]];
+let selectedGroupKind='bomb', pendingGroupKind=null, pendingGroupInvite=null;
+const groupGame={mode:'idle',kind:null,matchId:'',host:true,online:false,timer:0,score:0,rivalScore:0,
+  hearts:3,maxHearts:3,missiles:5,missileCool:0,reloadT:0,invuln:0,bombT:2.4,heartT:7,toastT:0,statusT:0,
+  wave:1,towerHp:12,rivalTowerHp:8,towerCool:0,rivalTowerCool:0,flag:'home',flagX:RIVAL_BASE.x,flagZ:RIVAL_BASE.z,flagReturnT:0,
+  raceIdx:1,raceRank:1,raceFinished:false,onlineScores:{},onlineRace:{},startedAt:0};
+const groupProps=[];
+function groupMat(col,emissive=0,rough=.62){
+  return new THREE.MeshStandardMaterial({color:col,emissive,emissiveIntensity:emissive?.75:0,roughness:rough});
+}
+function makeHeartMesh(scale=1,col=0xff4d7d){
+  const g=new THREE.Group(), mat=groupMat(col,0x9f1239,.42);
+  for(const dx of [-.28,.28]){
+    const s=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),mat);
+    s.position.set(dx,.28,0); s.castShadow=true; g.add(s);
+  }
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(.55,.95,20),mat);
+  cone.rotation.x=Math.PI; cone.position.y=-.28; cone.castShadow=true; g.add(cone);
+  g.scale.setScalar(scale); return g;
+}
+function makeHeartTower(pos,col,label){
+  const g=new THREE.Group(); g.position.set(pos.x,0,pos.z);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.65,3.8,18),groupMat(col,col,.7));
+  base.position.y=1.9; base.castShadow=base.receiveShadow=true; g.add(base);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.55,.13,10,28),groupMat(0xffffff,0x334155,.5));
+  ring.rotation.x=Math.PI/2; ring.position.y=3.85; g.add(ring);
+  const heart=makeHeartMesh(1.25,col===0x2563eb?0xff4d7d:0xff8a3d);
+  heart.position.y=5.05; g.add(heart); g.userData.heart=heart;
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.05),
+    new THREE.MeshStandardMaterial({map:signTex(label,col===0x2563eb?'#1e3a8a':'#7c2d12','#fff',true),
+      emissive:col,emissiveIntensity:.35,side:THREE.DoubleSide}));
+  sign.position.set(0,2.55,1.72); g.add(sign);
+  scene.add(g); groupProps.push(g);
+  colliders.push({x:pos.x,z:pos.z,hw:1.45,hd:1.45});
+  return g;
+}
+const blueTowerMesh=makeHeartTower(BLUE_TOWER,0x2563eb,'❤️ قلب آبی');
+const rivalTowerMesh=makeHeartTower(RIVAL_TOWER,0xf97316,'🧡 قلب نارنجی');
+function makeTeamFlag(pos,col,label){
+  const g=new THREE.Group(); g.position.set(pos.x,0,pos.z);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,4.8,10),poleMat);
+  pole.position.y=2.4; pole.castShadow=true; g.add(pole);
+  const cloth=box(g,2.05,1.2,.08,groupMat(col,col,.78),1.05,4.05,0);
+  cloth.material.side=THREE.DoubleSide;
+  const heart=makeHeartMesh(.55,0xffffff); heart.position.set(1.05,4.05,.12); g.add(heart);
+  g.add(nameLabel(label,col===0x2563eb?'#93c5fd':'#fdba74'));
+  scene.add(g); groupProps.push(g); return g;
+}
+const blueFlagMesh=makeTeamFlag(GROUP_BASE,0x2563eb,'🚩 پایگاه آبی');
+const rivalFlagMesh=makeTeamFlag(RIVAL_BASE,0xf97316,'🚩 پرچم نارنجی');
+{
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(15,3),
+    new THREE.MeshStandardMaterial({map:signTex('🎮 میدان بازی‌های گروهی شهریاری','#312e81','#fde68a'),
+      emissive:0x4338ca,emissiveIntensity:.6,side:THREE.DoubleSide}));
+  sign.position.set(ARENA.x+14.2,4.35,ARENA.z); sign.rotation.y=-Math.PI/2; scene.add(sign); groupProps.push(sign);
+  LANDMARKS.push({name:'میدان بازی‌های گروهی شهریاری',x:ARENA.x,z:ARENA.z},
+    {name:'مسابقه گروهی آزادگان',x:RACE_POINTS[0][0],z:RACE_POINTS[0][1]});
+}
+const raceRings=RACE_POINTS.slice(1).map(([x,z],i)=>{
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.1,.22,12,36),
+    groupMat(i===RACE_POINTS.length-2?0xffd60a:0x22c55e,i===RACE_POINTS.length-2?0xa16207:0x15803d,.45));
+  ring.position.set(x,3.15,z); ring.castShadow=false; ring.visible=false; scene.add(ring); groupProps.push(ring);
+  return ring;
+});
+const treasureStars=TREASURE_POINTS.map(([x,z],i)=>{
+  const star=new THREE.Mesh(new THREE.OctahedronGeometry(.85,0),groupMat(0xffd60a,0xa16207,.35));
+  star.position.set(x,1.65,z); star.castShadow=false; star.visible=false; scene.add(star); groupProps.push(star);
+  return {mesh:star,x,z,active:false,index:i};
+});
+const heartPickups=[[-23,289.5],[-5.8,301],[8,306],[32,295.2]].map(([x,z],i)=>{
+  const mesh=makeHeartMesh(.95); mesh.position.set(x,1.35,z); mesh.visible=false;
+  scene.add(mesh); groupProps.push(mesh);
+  return {mesh,x,z,active:false,index:i,respawnT:0};
+});
+const groupProjectiles=[];
+function makeFoamProjectile(kind,team){
+  const g=new THREE.Group();
+  const col=team==='blue'?0x38bdf8:0xfb923c;
+  if(kind==='missile'){
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,1.45,16),groupMat(0xf8fafc,0x334155,.42));
+    body.rotation.x=Math.PI/2; body.castShadow=true; g.add(body);
+    const nose=new THREE.Mesh(new THREE.ConeGeometry(.27,.62,16),groupMat(col,col,.42));
+    nose.rotation.x=Math.PI/2; nose.position.z=.98; nose.castShadow=true; g.add(nose);
+    for(let i=0;i<4;i++){
+      const fin=box(g,.08,.55,.42,groupMat(col,col,.55),0,0,-.72);
+      fin.rotation.z=i*Math.PI/2;
+      fin.position.x=Math.sin(i*Math.PI/2)*.28; fin.position.y=Math.cos(i*Math.PI/2)*.28;
+    }
+    const heart=makeHeartMesh(.42,0xff4d7d); heart.position.set(0,.38,.05); g.add(heart);
+  }else{
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(.48,18,14),groupMat(col,col,.5));
+    ball.castShadow=true; g.add(ball);
+    const heart=makeHeartMesh(.48,0xffffff); heart.position.y=.48; g.add(heart);
+    for(let i=0;i<4;i++){
+      const fin=box(g,.08,.5,.36,groupMat(0xfacc15,0xa16207,.55),0,.62,0);
+      fin.rotation.z=i*Math.PI/2;
+      fin.position.x=Math.sin(i*Math.PI/2)*.34; fin.position.y=.62+Math.cos(i*Math.PI/2)*.18;
+    }
+  }
+  g.visible=false; scene.add(g); return g;
+}
+for(let i=0;i<20;i++){
+  const missile=makeFoamProjectile('missile','blue'), bomb=makeFoamProjectile('bomb','rival');
+  groupProjectiles.push({mesh:missile,bombMesh:bomb,active:false,kind:'missile',team:'blue',source:'player',
+    visualOnly:false,age:0,dur:1,x0:0,y0:1,z0:0,x1:0,y1:1,z1:0,arc:6});
+}
+const bombWarnings=[];
+for(let i=0;i<12;i++){
+  const ring=new THREE.Mesh(new THREE.RingGeometry(3.55,4.25,36),
+    new THREE.MeshBasicMaterial({color:0xff3040,transparent:true,opacity:.72,side:THREE.DoubleSide,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2; ring.position.y=.18; ring.visible=false; scene.add(ring);
+  bombWarnings.push({mesh:ring,active:false,t:0,x:0,z:0,team:'rival',source:'bot',visualOnly:false});
+}
+const foamPuffs=[];
+for(let i=0;i<16;i++){
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:0,
+    color:0xffffff,depthWrite:false}));
+  sp.visible=false; scene.add(sp); foamPuffs.push({sp,active:false,age:0});
+}
+function sendGroupOnline(payload){
+  if(window.__arsinGroupSend) window.__arsinGroupSend(payload);
+}
+function groupHeartsText(){ return '❤️'.repeat(Math.max(0,groupGame.hearts))+'🤍'.repeat(Math.max(0,groupGame.maxHearts-groupGame.hearts)); }
+function renderGroupStatus(){
+  const el=document.getElementById('groupStatus');
+  const heartsEl=document.getElementById('hearts');
+  if(heartsEl) heartsEl.textContent=groupHeartsText();
+  if(!el) return;
+  if(groupGame.mode!=='active'){
+    el.textContent=pendingGroupInvite
+      ?'👥 دعوت '+pendingGroupInvite.from+': '+GROUP_KINDS[pendingGroupInvite.kind].icon+' '+
+       GROUP_KINDS[pendingGroupInvite.kind].name+'؛ دکمه‌اش را بزن تا وارد شوی'
+      :'یک بازی انتخاب کن؛ دوستان آنلاین هم‌تیمی آبی تو می‌شوند 🔵';
+    return;
+  }
+  const k=GROUP_KINDS[groupGame.kind];
+  let extra='';
+  if(groupGame.kind==='race') extra=' • رتبه '+faNum(groupGame.raceRank)+' • حلقه '+faNum(Math.min(groupGame.raceIdx,RACE_POINTS.length-1))+'/'+faNum(RACE_POINTS.length-1);
+  else if(groupGame.kind==='missile'||groupGame.kind==='defend')
+    extra=' • قلب آبی '+faNum(Math.max(0,groupGame.towerHp))+' • قلب نارنجی '+faNum(Math.max(0,groupGame.rivalTowerHp));
+  else if(groupGame.kind==='flag') extra=' • پرچم: '+(groupGame.flag==='carry'?'دست توست 🚩':groupGame.flag==='remote'?'دست دوستته 👥':groupGame.flag==='dropped'?'افتاده':'سر جاشه');
+  const friends=Object.values(groupGame.onlineScores).slice(0,4)
+    .map(f=>f.name+' ❤️'+faNum(f.hearts??3)).join(' • ');
+  el.textContent=k.icon+' '+k.name+' • آبی '+faNum(groupGame.score)+' ـ نارنجی '+faNum(groupGame.rivalScore)+
+    ' • '+groupHeartsText()+' • 🚀 '+faNum(groupGame.missiles)+' • ⏱️ '+faNum(Math.ceil(groupGame.timer))+extra+
+    (friends?' • 👥 '+friends:'');
+}
+function groupNear(kind){
+  if(kind==='race') return Math.hypot(player.position.x-RACE_POINTS[0][0],player.position.z-RACE_POINTS[0][1])<44;
+  if(kind==='treasure') return Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)<86;
+  return Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)<40;
+}
+function clearGroupProjectiles(){
+  for(const p of groupProjectiles){ p.active=false; p.mesh.visible=false; p.bombMesh.visible=false; }
+  for(const w of bombWarnings){ w.active=false; w.mesh.visible=false; }
+  for(const f of foamBalls){ f.active=false; f.mesh.visible=false; }
+}
+function resetGroupProps(){
+  raceRings.forEach(r=>r.visible=false);
+  treasureStars.forEach(s=>{ s.active=false; s.mesh.visible=false; });
+  heartPickups.forEach(h=>{ h.active=false; h.mesh.visible=false; h.respawnT=0; });
+  rivalFlagMesh.position.set(RIVAL_BASE.x,0,RIVAL_BASE.z);
+  blueFlagMesh.position.set(GROUP_BASE.x,0,GROUP_BASE.z);
+  clearGroupProjectiles();
+}
+function startGroup(kind='bomb',opts={}){
+  if(!GROUP_KINDS[kind]) kind='bomb';
+  if(!started){ toast('اول وارد شهر شو 🎮'); return false; }
+  if((driving||taxiState==='riding'||taxiState==='boarding')&&kind!=='treasure'){
+    toast('برای بازی گروهی اول پیاده شو 🎮'); return false;
+  }
+  if(warGame.mode==='active') endWar(true);
+  if(groupGame.mode==='active') endGroup(true,true);
+  selectedGroupKind=kind; pendingGroupKind=null;
+  if(pendingGroupInvite&&pendingGroupInvite.kind===kind&&!opts.matchId){
+    opts={...opts,matchId:pendingGroupInvite.matchId,host:false,joined:true};
+  }
+  pendingGroupInvite=null;
+  resetWarBots(); resetGroupProps();
+  Object.assign(groupGame,{mode:'active',kind,matchId:opts.matchId||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+    host:opts.host!==false,online:opts.host===false||!!window.__arsinOnlineJoined,timer:GROUP_KINDS[kind].timer,
+    score:0,rivalScore:0,hearts:3,missiles:5,missileCool:0,reloadT:0,invuln:1.2,bombT:2.2,heartT:6,
+    toastT:16,statusT:0,wave:1,towerHp:kind==='defend'?12:8,rivalTowerHp:8,towerCool:0,rivalTowerCool:0,flag:'home',flagX:RIVAL_BASE.x,flagZ:RIVAL_BASE.z,
+    flagReturnT:0,raceIdx:1,raceRank:1,raceFinished:false,onlineScores:{},onlineRace:{},startedAt:performance.now()});
+  playerBlaster.visible=!['race','treasure'].includes(kind);
+  // چیدمان بات‌ها برای هر بازی
+  warBots.forEach((b,i)=>{
+    b.downT=0; b.shootT=1.4+Math.random()*2.2; b.raceIdx=1; b.raceFinished=false;
+    b.raceSpeed=(b.team==='rival'?7.15:6.85)+Math.random()*.75;
+    b.lane=(i%5-2)*1.55;
+    if(kind==='race'){
+      const row=Math.floor(i/5);
+      b.mesh.position.set(RACE_POINTS[0][0]+b.lane,0,RACE_POINTS[0][1]+3.2+row*2.2);
+      b.heading=Math.atan2(RACE_POINTS[1][0]-b.mesh.position.x,RACE_POINTS[1][1]-b.mesh.position.z);
+    }else if(kind==='treasure'){
+      const base=b.team==='rival'?RIVAL_BASE:GROUP_BASE;
+      b.mesh.position.set(base.x+(i%3-1)*3.4,0,base.z+(b.team==='rival'?-1.5:1.5));
+      b.heading=b.team==='rival'?0:Math.PI;
+    }
+    b.mesh.rotation.set(0,b.heading,0);
+    b.target=arenaCoverPoint();
+  });
+  if(kind==='race') raceRings.forEach(r=>r.visible=true);
+  if(kind==='treasure') treasureStars.forEach(s=>{ s.active=true; s.mesh.visible=true; });
+  heartPickups.slice(0,2).forEach(h=>{ h.active=true; h.mesh.visible=true; });
+  const k=GROUP_KINDS[kind];
+  toast(k.icon+' '+k.name+' شروع شد! '+k.help);
+  onlineMsg('بازی گروهی',k.icon+' '+k.name+' شروع شد؛ تیم آبی با هم برنده می‌شویم 🔵');
+  beep(660,.14,'square',.09); setTimeout(()=>beep(990,.18,'square',.09),150);
+  if(opts.remote||opts.joined){
+    sendGroupOnline({sub:'join',kind,matchId:groupGame.matchId,
+      score:0,rivalScore:0,hearts:groupGame.hearts});
+  }else{
+    sendGroupOnline({sub:'start',kind,matchId:groupGame.matchId,
+      score:0,rivalScore:0,hearts:groupGame.hearts});
+  }
+  renderGroupStatus();
+  return true;
+}
+function requestGroup(kind){
+  if(!GROUP_KINDS[kind]) return;
+  selectedGroupKind=kind;
+  if(typeof connectOnline==='function') connectOnline();
+  if(groupGame.mode==='active'&&groupGame.kind===kind){ groupPress(); return; }
+  if(groupNear(kind)){ startGroup(kind); return; }
+  pendingGroupKind=kind;
+  toast(GROUP_KINDS[kind].icon+' '+GROUP_KINDS[kind].name+' در پارک آزادگان است؛ تاکسی می‌گیرم 🚕');
+  renderGroupStatus();
+  if(!driving&&taxiState==='idle'&&typeof callTaxi==='function')
+    callTaxi({name:'🎮 میدان بازی‌های گروهی شهریاری',x:ACTIVITY_SPOTS.war.doorX,z:ACTIVITY_SPOTS.war.doorZ});
+}
+document.querySelectorAll('[data-group]').forEach(btn=>{
+  btn.addEventListener('click',()=>requestGroup(btn.dataset.group));
+});
+function groupWonByScore(){
+  if(groupGame.kind==='defend') return groupGame.towerHp>0;
+  if(groupGame.kind==='missile') return groupGame.rivalTowerHp<=0||groupGame.towerHp>groupGame.rivalTowerHp;
+  if(groupGame.kind==='race') return groupGame.raceFinished&&groupGame.raceRank<=3;
+  return groupGame.score>groupGame.rivalScore;
+}
+function endGroup(cancelled=false,silent=false,remote=false,remoteWon=null){
+  if(groupGame.mode!=='active') return;
+  const kind=groupGame.kind,k=GROUP_KINDS[kind];
+  const won=!cancelled&&(remoteWon!==null?remoteWon:groupWonByScore());
+  const ps=groupGame.score,rs=groupGame.rivalScore,matchId=groupGame.matchId;
+  groupGame.mode='idle'; playerBlaster.visible=false;
+  resetGroupProps(); resetWarBots(); renderGroupStatus();
+  if(cancelled){
+    if(!silent) toast(k.icon+' '+k.name+' لغو شد؛ برگرد پارک آزادگان تا دوباره بازی کنیم');
+    return;
+  }
+  if(!remote&&(!groupGame.online||groupGame.host)) sendGroupOnline({sub:'finish',kind,matchId,won,score:ps,rivalScore:rs,hearts:groupGame.hearts});
+  if(won){
+    awardActivity(kind,420+ps*35,750000+ps*70000,
+      '🏆 '+k.name+' را با تیم آبی بردی! آبی '+faNum(ps)+' ـ نارنجی '+faNum(rs)+' '+k.icon);
+  }else{
+    toast(k.icon+' '+k.name+' تمام شد؛ آبی '+faNum(ps)+' ـ نارنجی '+faNum(rs)+'؛ دوباره تلاش کن!');
+    beep(330,.25,'square',.09);
+  }
+}
+function checkGroupWin(){
+  if(groupGame.mode!=='active') return;
+  const target=GROUP_KINDS[groupGame.kind].target;
+  if(['bomb','flag','treasure'].includes(groupGame.kind)&&
+     (groupGame.score>=target||groupGame.rivalScore>=target)) endGroup(false);
+  else if(groupGame.kind==='missile'&&(groupGame.rivalTowerHp<=0||groupGame.towerHp<=0)) endGroup(false);
+  else if(groupGame.kind==='defend'&&groupGame.towerHp<=0) endGroup(false);
+}
+function groupAddScore(team,delta,source='player',broadcast=true){
+  if(groupGame.mode!=='active'||!delta) return;
+  if(source==='bot'&&groupGame.online&&!groupGame.host) return;
+  if(team==='blue') groupGame.score+=delta; else groupGame.rivalScore+=delta;
+  if(broadcast) sendGroupOnline({sub:'score',kind:groupGame.kind,matchId:groupGame.matchId,
+    team,delta,score:groupGame.score,rivalScore:groupGame.rivalScore,hearts:groupGame.hearts});
+  renderGroupStatus(); checkGroupWin();
+}
+function groupTagBot(bot,source='player'){
+  if(groupGame.mode!=='active'||bot.downT>0) return;
+  bot.downT=4; bot.mesh.rotation.x=-Math.PI/2.15; bot.mesh.position.y=.35;
+  if(bot.team==='rival'){
+    if(['bomb','missile','flag','treasure','defend'].includes(groupGame.kind))
+      groupAddScore('blue',1,source);
+    beep(1180,.14,'square',.08);
+    toast('🎯 تگ فومی! آبی '+faNum(groupGame.score)+' ـ نارنجی '+faNum(groupGame.rivalScore));
+  }else{
+    groupAddScore('rival',1,'bot');
+    toast('🟠 هم‌تیمی تگ شد! آبی '+faNum(groupGame.score)+' ـ نارنجی '+faNum(groupGame.rivalScore));
+  }
+}
+function groupHitPlayer(source='bot'){
+  if(groupGame.mode!=='active'||groupGame.invuln>0||groupGame.kind==='race') return;
+  groupGame.hearts--; groupGame.invuln=1.7; shake=Math.max(shake,.42);
+  beep(180,.16,'square',.1); if(navigator.vibrate) navigator.vibrate(55);
+  if(groupGame.flag==='carry'){
+    groupGame.flag='dropped'; groupGame.flagX=player.position.x; groupGame.flagZ=player.position.z;
+    groupGame.flagReturnT=12;
+    sendGroupOnline({sub:'flag',kind:groupGame.kind,matchId:groupGame.matchId,flag:'dropped',
+      x:+groupGame.flagX.toFixed(1),z:+groupGame.flagZ.toFixed(1)});
+    toast('🚩 پرچم از دستت افتاد! قلبت '+groupHeartsText());
+  }
+  if(groupGame.hearts>0){
+    toast('💔 توپ فومی خوردی! قلبت '+groupHeartsText());
+  }else{
+    groupAddScore('rival',1,source);
+    groupGame.hearts=groupGame.maxHearts; groupGame.invuln=3;
+    player.position.set(GROUP_BASE.x,0,GROUP_BASE.z+3.4); heading=Math.PI; speed=0;
+    toast('❤️ قلب‌هات تمام شد؛ از پایگاه آبی با قلب پر برگشتی!');
+  }
+  sendGroupOnline({sub:'heart',kind:groupGame.kind,matchId:groupGame.matchId,
+    hearts:groupGame.hearts,score:groupGame.score,rivalScore:groupGame.rivalScore});
+  renderGroupStatus();
+}
+function spawnGroupProjectile(kind,team,fromX,fromY,fromZ,toX,toZ,source='player',visualOnly=false){
+  const p=groupProjectiles.find(o=>!o.active); if(!p) return false;
+  const d=Math.max(1,Math.hypot(toX-fromX,toZ-fromZ));
+  p.active=true; p.kind=kind; p.team=team; p.source=source; p.visualOnly=visualOnly;
+  p.age=0; p.dur=kind==='bomb'?.78:THREE.MathUtils.clamp(d/27,.72,1.65);
+  p.x0=fromX; p.y0=fromY; p.z0=fromZ; p.x1=toX; p.y1=.75; p.z1=toZ;
+  p.arc=kind==='bomb'?0:6.5;
+  p.mesh.visible=kind==='missile'; p.bombMesh.visible=kind==='bomb';
+  const mesh=kind==='missile'?p.mesh:p.bombMesh;
+  mesh.position.set(fromX,fromY,fromZ);
+  return true;
+}
+function foamPuff(x,y,z,col){
+  const f=foamPuffs.find(o=>!o.active); if(!f) return;
+  f.active=true; f.age=0; f.sp.visible=true; f.sp.position.set(x,y,z);
+  f.sp.material.color.setHex(col); f.sp.material.opacity=.82; f.sp.scale.set(2.2,1.7,1);
+}
+function damageGroupTower(team,source='player'){
+  if(groupGame.mode!=='active') return;
+  if(source==='bot'&&groupGame.online&&!groupGame.host) return;
+  if(team==='blue'){
+    if(groupGame.rivalTowerCool>0) return;
+    groupGame.rivalTowerCool=1.15;
+  }else{
+    if(groupGame.towerCool>0) return;
+    groupGame.towerCool=1.35;
+  }
+  if(team==='blue'){
+    groupGame.rivalTowerHp=Math.max(0,groupGame.rivalTowerHp-1);
+    toast('🚀 برج قلب نارنجی خورد! قلبش '+faNum(groupGame.rivalTowerHp)+' شد 🧡');
+  }else{
+    groupGame.towerHp=Math.max(0,groupGame.towerHp-1);
+    toast('💥 برج قلب آبی خورد! قلبش '+faNum(groupGame.towerHp)+' شد ❤️');
+  }
+  sendGroupOnline({sub:'tower',kind:groupGame.kind,matchId:groupGame.matchId,
+    towerHp:groupGame.towerHp,rivalTowerHp:groupGame.rivalTowerHp});
+  renderGroupStatus(); checkGroupWin();
+}
+function foamExplode(x,z,team,source='player',visualOnly=false,kind='missile'){
+  foamPuff(x,1.25,z,team==='blue'?0x7dd3fc:0xfdba74);
+  crashSound(.32); beep(team==='blue'?520:300,.18,'square',.07);
+  if(Math.hypot(player.position.x-x,player.position.z-z)<18) shake=Math.max(shake,.3);
+  if(visualOnly||groupGame.mode!=='active') return;
+  const radius=kind==='bomb'?3.65:3.9; let tagged=0;
+  if(team==='blue'){
+    for(const b of warBots)
+      if(tagged<(kind==='bomb'?2:1)&&b.team==='rival'&&b.downT<=0&&Math.hypot(b.mesh.position.x-x,b.mesh.position.z-z)<radius){
+        groupTagBot(b,source); tagged++;
+      }
+    if(['missile','bomb','defend'].includes(groupGame.kind)&&
+       Math.hypot(RIVAL_TOWER.x-x,RIVAL_TOWER.z-z)<radius+1.2)
+      damageGroupTower('blue',source);
+  }else{
+    if(Math.hypot(player.position.x-x,player.position.z-z)<radius) groupHitPlayer(source);
+    for(const b of warBots)
+      if(tagged<(kind==='bomb'?2:1)&&b.team==='mate'&&b.downT<=0&&Math.hypot(b.mesh.position.x-x,b.mesh.position.z-z)<radius){
+        groupTagBot(b,source); tagged++;
+      }
+    if(['missile','bomb','defend'].includes(groupGame.kind)&&
+       Math.hypot(BLUE_TOWER.x-x,BLUE_TOWER.z-z)<radius+1.2)
+      damageGroupTower('rival',source);
+  }
+}
+function launchGroupMissile(source='player',from=null,target=null,visualOnly=false,team='blue'){
+  if(groupGame.mode!=='active') return false;
+  if(source==='player'){
+    if(groupGame.missileCool>0) return false;
+    if(groupGame.missiles<=0){ toast('🚀 موشک قلبی تمام شد؛ قلب جمع کن تا پر شود ❤️'); return false; }
+    groupGame.missiles--; groupGame.missileCool=1.55;
+    if(groupGame.missiles===0) groupGame.reloadT=8;
+  }
+  const fx=from?from.x:player.position.x+Math.sin(heading)*.8;
+  const fz=from?from.z:player.position.z+Math.cos(heading)*.8;
+  let tx,tz;
+  if(target){ tx=target.x; tz=target.z; }
+  else if(team==='blue'&&(groupGame.kind==='missile'||groupGame.kind==='defend')){
+    tx=RIVAL_TOWER.x; tz=RIVAL_TOWER.z;
+  }else{
+    let best=null,bd=1e18;
+    for(const b of warBots){
+      if(b.downT>0) continue;
+      if(team==='blue'&&b.team!=='rival') continue;
+      if(team==='rival'&&b.team!=='mate') continue;
+      const d=Math.hypot(b.mesh.position.x-fx,b.mesh.position.z-fz);
+      if(d<bd){ bd=d; best=b; }
+    }
+    if(best){ tx=best.mesh.position.x; tz=best.mesh.position.z; }
+    else { tx=fx+Math.sin(heading)*28; tz=fz+Math.cos(heading)*28; }
+  }
+  const ok=spawnGroupProjectile('missile',team,fx,1.45,fz,tx,tz,source,visualOnly);
+  if(ok){
+    beep(760,.16,'sawtooth',.06);
+    if(source==='player'&&!visualOnly)
+      sendGroupOnline({sub:'missile',kind:groupGame.kind,matchId:groupGame.matchId,
+        x:+fx.toFixed(1),z:+fz.toFixed(1),tx:+tx.toFixed(1),tz:+tz.toFixed(1),team});
+    renderGroupStatus();
+  }
+  return ok;
+}
+function scheduleFoamBomb(team,tx,tz,source='bot',visualOnly=false){
+  const w=bombWarnings.find(o=>!o.active); if(!w) return false;
+  w.active=true; w.t=1.08; w.x=tx; w.z=tz; w.team=team; w.source=source; w.visualOnly=visualOnly;
+  w.mesh.position.set(tx,.18,tz); w.mesh.material.color.setHex(team==='blue'?0x38bdf8:0xff3040);
+  w.mesh.visible=true;
+  if(!visualOnly&&(source==='player'||groupGame.host))
+    sendGroupOnline({sub:'bomb',kind:groupGame.kind,matchId:groupGame.matchId,
+      tx:+tx.toFixed(1),tz:+tz.toFixed(1),team});
+  return true;
+}
+function groupPress(){
+  if(groupGame.mode!=='active'){ requestGroup(selectedGroupKind); return; }
+  initAudio();
+  if(groupGame.kind==='race'){
+    // دویدن گروهی: یک جهش کوتاه با خنک‌شدن، بدون سلاح
+    if(groupGame.missileCool>0) return;
+    groupGame.missileCool=2.2;
+    player.position.x+=Math.sin(heading)*2.4; player.position.z+=Math.cos(heading)*2.4;
+    collide(player.position,.65); beep(980,.1); toast('🏁 جهش مسابقه!');
+    return;
+  }
+  if(groupGame.kind==='treasure'){
+    let best=null,bd=1e18;
+    for(const s of treasureStars) if(s.active){
+      const d=Math.hypot(player.position.x-s.x,player.position.z-s.z);
+      if(d<bd){ bd=d; best=s; }
+    }
+    toast(best?'⭐ نزدیک‌ترین گنج '+faNum(Math.round(bd))+' متر است':'⭐ گنجی نمانده!');
+    return;
+  }
+  launchGroupMissile('player');
+}
+function moveGroupBot(bot,tx,tz,sp,dt,t,clampArena=true){
+  const dx=tx-bot.mesh.position.x,dz=tz-bot.mesh.position.z,d=Math.hypot(dx,dz);
+  if(d>.25){
+    const want=Math.atan2(dx,dz);
+    let dh=want-bot.heading;
+    while(dh>Math.PI)dh-=Math.PI*2; while(dh<-Math.PI)dh+=Math.PI*2;
+    bot.heading+=THREE.MathUtils.clamp(dh,-3.4*dt,3.4*dt);
+    bot.mesh.position.x+=Math.sin(bot.heading)*Math.min(sp*dt,d);
+    bot.mesh.position.z+=Math.cos(bot.heading)*Math.min(sp*dt,d);
+  }
+  if(clampArena){
+    bot.mesh.position.x=THREE.MathUtils.clamp(bot.mesh.position.x,ARENA.x-ARENA.hw+1,ARENA.x+ARENA.hw-1);
+    bot.mesh.position.z=THREE.MathUtils.clamp(bot.mesh.position.z,ARENA.z-ARENA.hd+1,ARENA.z+ARENA.hd-1);
+  }
+  collide(bot.mesh.position,.5);
+  bot.mesh.rotation.y=bot.heading; bot.mesh.position.y=0;
+  animateWalk(bot.mesh,t+bot.phase,d>.4?1.2:.25);
+  return d;
+}
+function groupBotShoot(bot,dt){
+  if(['race','treasure'].includes(groupGame.kind)) return;
+  bot.shootT-=dt*(groupGame.kind==='defend'?(.85+groupGame.wave*.18):1);
+  if(bot.shootT>0) return;
+  bot.shootT=bot.team==='rival'?1.8+Math.random()*1.7:2.5+Math.random()*2.1;
+  if(bot.team==='rival'){
+    const pd=Math.hypot(player.position.x-bot.mesh.position.x,player.position.z-bot.mesh.position.z);
+    const towerD=Math.hypot(BLUE_TOWER.x-bot.mesh.position.x,BLUE_TOWER.z-bot.mesh.position.z);
+    if(['missile','defend'].includes(groupGame.kind)&&towerD<25&&Math.random()<.55){
+      spawnFoam('rival',bot.mesh.position.x,bot.mesh.position.z,BLUE_TOWER.x,BLUE_TOWER.z,null);
+      bot.mesh.rotation.y=Math.atan2(BLUE_TOWER.x-bot.mesh.position.x,BLUE_TOWER.z-bot.mesh.position.z);
+    }else if(pd<31&&foamLOS(bot.mesh.position.x,bot.mesh.position.z,player.position.x,player.position.z)){
+      spawnFoam('rival',bot.mesh.position.x,bot.mesh.position.z,
+        player.position.x+(Math.random()-.5)*1.8,player.position.z+(Math.random()-.5)*1.8,'player');
+      bot.mesh.rotation.y=Math.atan2(player.position.x-bot.mesh.position.x,player.position.z-bot.mesh.position.z);
+    }
+  }else{
+    const rivals=warBots.filter(o=>o.team==='rival'&&o.downT<=0&&
+      o.mesh.position.distanceTo(bot.mesh.position)<30);
+    if(rivals.length){
+      const o=rivals[Math.floor(Math.random()*rivals.length)];
+      spawnFoam('mate',bot.mesh.position.x,bot.mesh.position.z,
+        o.mesh.position.x+(Math.random()-.5)*1.3,o.mesh.position.z+(Math.random()-.5)*1.3,o);
+      bot.mesh.rotation.y=Math.atan2(o.mesh.position.x-bot.mesh.position.x,o.mesh.position.z-bot.mesh.position.z);
+    }
+  }
+}
+function collectTreasure(star,team,source='player'){
+  if(!star.active||groupGame.mode!=='active'||groupGame.kind!=='treasure') return;
+  star.active=false; star.mesh.visible=false;
+  groupAddScore(team,1,source);
+  if(source==='player'||groupGame.host)
+    sendGroupOnline({sub:'star',kind:groupGame.kind,matchId:groupGame.matchId,index:star.index,team});
+  toast('⭐ گنج جمع شد! آبی '+faNum(groupGame.score)+' ـ نارنجی '+faNum(groupGame.rivalScore));
+  beep(team==='blue'?1320:330,.15);
+}
+function updateGroupBots(dt,t){
+  for(const b of warBots){
+    if(b.downT>0){
+      b.downT-=dt;
+      if(b.downT<=0){
+        const base=b.team==='rival'?RIVAL_BASE:GROUP_BASE;
+        b.mesh.position.set(base.x+(Math.random()-.5)*5,0,base.z);
+        b.mesh.rotation.x=0; b.target=arenaCoverPoint();
+      }
+      continue;
+    }
+    let tx=b.target.x,tz=b.target.z,sp=b.team==='rival'?3.35:3.1,clampArena=true;
+    if(groupGame.kind==='race'){
+      if(b.raceFinished){ animateWalk(b.mesh,t+b.phase,.2); continue; }
+      const pt=RACE_POINTS[Math.min(b.raceIdx,RACE_POINTS.length-1)];
+      tx=pt[0]+b.lane; tz=pt[1]+(b.lane*.35); sp=b.raceSpeed; clampArena=false;
+      const d=moveGroupBot(b,tx,tz,sp,dt,t,false);
+      if(d<3.4){
+        b.raceIdx++;
+        if(b.raceIdx>=RACE_POINTS.length){ b.raceFinished=true; toast('🏁 یک رقیب به خط پایان رسید!'); }
+      }
+      continue;
+    }
+    if(groupGame.kind==='treasure'){
+      const stars=treasureStars.filter(s=>s.active);
+      if(stars.length){
+        stars.sort((a,c)=>Math.hypot(a.x-b.mesh.position.x,a.z-b.mesh.position.z)-
+                           Math.hypot(c.x-b.mesh.position.x,c.z-b.mesh.position.z));
+        tx=stars[0].x; tz=stars[0].z; sp=b.team==='rival'?4.15:3.9; clampArena=false;
+        const d=moveGroupBot(b,tx,tz,sp,dt,t,false);
+        if(d<1.7&&groupGame.host) collectTreasure(stars[0],b.team==='rival'?'rival':'blue','bot');
+      }else animateWalk(b.mesh,t+b.phase,.2);
+      continue;
+    }
+    if(groupGame.kind==='flag'){
+      if(b.team==='rival'){
+        if(groupGame.flag==='carry'){ tx=player.position.x; tz=player.position.z; sp=4.25; }
+        else { tx=RIVAL_BASE.x+(b.phase%3-1)*4; tz=RIVAL_BASE.z+2.5; }
+      }else{
+        tx=player.position.x+(b.phase%3-1)*3.2; tz=player.position.z+2.6; sp=3.7;
+      }
+    }else if(groupGame.kind==='defend'){
+      if(b.team==='rival'){
+        tx=BLUE_TOWER.x+(b.phase%3-1)*4.2; tz=BLUE_TOWER.z-4.6; sp=3.25+groupGame.wave*.28;
+      }else{
+        tx=BLUE_TOWER.x+(b.phase%3-1)*4.5; tz=BLUE_TOWER.z+3.8;
+      }
+    }else if(groupGame.kind==='missile'){
+      if(b.team==='rival'){ tx=BLUE_TOWER.x+(b.phase%3-1)*5; tz=BLUE_TOWER.z-5; }
+      else { tx=RIVAL_TOWER.x+(b.phase%3-1)*5; tz=RIVAL_TOWER.z+5; }
+    }else{ // bomb
+      b.moveT-=dt;
+      if(Math.hypot(b.target.x-b.mesh.position.x,b.target.z-b.mesh.position.z)<1.2||b.moveT<=0){
+        b.target=arenaCoverPoint(); b.moveT=2.5+Math.random()*3;
+      }
+      tx=b.target.x; tz=b.target.z;
+    }
+    moveGroupBot(b,tx,tz,sp,dt,t,clampArena);
+    groupBotShoot(b,dt);
+    if(groupGame.kind==='flag'&&b.team==='rival'&&groupGame.flag==='carry'&&
+       Math.hypot(b.mesh.position.x-player.position.x,b.mesh.position.z-player.position.z)<1.45)
+      groupHitPlayer('bot');
+  }
+}
+function updateGroupFoam(dt){
+  for(const f of foamBalls){
+    if(!f.active) continue;
+    f.age+=dt;
+    if(f.target&&typeof f.target==='object'&&f.target.downT<=0&&f.homing>0){
+      f.x1+=(f.target.mesh.position.x-f.x1)*f.homing;
+      f.z1+=(f.target.mesh.position.z-f.z1)*f.homing;
+    }
+    const k=Math.min(1,f.age/f.dur);
+    f.mesh.position.set(f.x0+(f.x1-f.x0)*k,
+      f.y0+(f.y1-f.y0)*k+Math.sin(k*Math.PI)*.72,
+      f.z0+(f.z1-f.z0)*k);
+    let hit=false;
+    if(f.team==='rival'){
+      if(Math.hypot(f.mesh.position.x-player.position.x,f.mesh.position.z-player.position.z)<1.05){
+        groupHitPlayer('bot'); hit=true;
+      }else{
+        for(const b of warBots)
+          if(b.team==='mate'&&b.downT<=0&&
+             Math.hypot(f.mesh.position.x-b.mesh.position.x,f.mesh.position.z-b.mesh.position.z)<1.05){
+            groupTagBot(b,'bot'); hit=true; break;
+          }
+      }
+    }else{
+      for(const b of warBots)
+        if(b.team==='rival'&&b.downT<=0&&
+           Math.hypot(f.mesh.position.x-b.mesh.position.x,f.mesh.position.z-b.mesh.position.z)<1.05){
+          groupTagBot(b,f.team==='player'?'player':'bot'); hit=true; break;
+        }
+    }
+    if(!hit&&k>=1&&['missile','defend','bomb'].includes(groupGame.kind)){
+      if(f.team==='rival'&&Math.hypot(f.mesh.position.x-BLUE_TOWER.x,f.mesh.position.z-BLUE_TOWER.z)<2.1)
+        damageGroupTower('rival','bot');
+      if(f.team!=='rival'&&Math.hypot(f.mesh.position.x-RIVAL_TOWER.x,f.mesh.position.z-RIVAL_TOWER.z)<2.1)
+        damageGroupTower('blue',f.team==='player'?'player':'bot');
+    }
+    if(hit||k>=1){ f.active=false; f.mesh.visible=false; }
+  }
+}
+function updateGroupProjectiles(dt){
+  for(const w of bombWarnings){
+    if(!w.active) continue;
+    w.t-=dt; const s=1+Math.sin(performance.now()/90)*.07; w.mesh.scale.set(s,s,1);
+    if(w.t<=0){
+      w.active=false; w.mesh.visible=false;
+      spawnGroupProjectile('bomb',w.team,w.x,27,w.z,w.x,w.z,w.source,w.visualOnly);
+      beep(240,.22,'sawtooth',.05);
+    }
+  }
+  for(const p of groupProjectiles){
+    if(!p.active) continue;
+    p.age+=dt; const k=Math.min(1,p.age/p.dur);
+    const x=p.x0+(p.x1-p.x0)*k, z=p.z0+(p.z1-p.z0)*k;
+    const y=p.kind==='bomb' ? p.y0+(p.y1-p.y0)*(k*k)
+      : p.y0+(p.y1-p.y0)*k+Math.sin(k*Math.PI)*p.arc;
+    const mesh=p.kind==='missile'?p.mesh:p.bombMesh;
+    mesh.position.set(x,y,z);
+    const nk=Math.min(1,k+.035);
+    const nx=p.x0+(p.x1-p.x0)*nk,nz=p.z0+(p.z1-p.z0)*nk;
+    const ny=p.kind==='bomb' ? p.y0+(p.y1-p.y0)*(nk*nk)
+      : p.y0+(p.y1-p.y0)*nk+Math.sin(nk*Math.PI)*p.arc;
+    if(Math.hypot(nx-x,ny-y,nz-z)>.001) mesh.lookAt(nx,ny,nz);
+    if(k>=1){
+      p.active=false; mesh.visible=false;
+      foamExplode(p.x1,p.z1,p.team,p.source,p.visualOnly,p.kind);
+    }
+  }
+  for(const f of foamPuffs){
+    if(!f.active) continue;
+    f.age+=dt; const k=f.age/.75;
+    if(k>=1){ f.active=false; f.sp.visible=false; continue; }
+    const s=2.2+k*6.5; f.sp.scale.set(s,s*.72,1);
+    f.sp.material.opacity=.82*(1-k); f.sp.position.y=1.25+k*1.5;
+  }
+}
+function updateGroup(dt,t,focus){
+  const nearHub=focus&&Math.hypot(focus.x-ARENA.x,focus.z-ARENA.z)<215;
+  for(const o of groupProps){
+    if(o===blueTowerMesh||o===rivalTowerMesh) continue;
+    if(raceRings.includes(o)) o.visible=!!nearHub&&groupGame.mode==='active'&&groupGame.kind==='race';
+    else if(treasureStars.some(s=>s.mesh===o)){
+      const star=treasureStars.find(s=>s.mesh===o);
+      o.visible=!!nearHub&&groupGame.mode==='active'&&groupGame.kind==='treasure'&&star.active;
+    }else if(heartPickups.some(h=>h.mesh===o)){
+      const heart=heartPickups.find(h=>h.mesh===o);
+      o.visible=!!nearHub&&groupGame.mode==='active'&&heart.active;
+    }else o.visible=!!nearHub;
+  }
+  blueTowerMesh.visible=rivalTowerMesh.visible=!!nearHub;
+  if(nearHub){
+    const pulse=1+Math.sin(t*3.2)*.08;
+    blueTowerMesh.userData.heart.scale.setScalar(1.25*pulse);
+    rivalTowerMesh.userData.heart.scale.setScalar(1.25*(2-pulse));
+    blueTowerMesh.userData.heart.rotation.y=t*.8;
+    rivalTowerMesh.userData.heart.rotation.y=-t*.8;
+  }
+  if(groupGame.mode!=='active'){
+    if(pendingGroupKind&&started&&!driving&&taxiState==='idle'&&groupNear(pendingGroupKind))
+      startGroup(pendingGroupKind);
+    return;
+  }
+  if((driving||taxiState==='riding'||taxiState==='boarding')&&groupGame.kind!=='treasure'){
+    endGroup(true); return;
+  }
+  const leaveDist=groupGame.kind==='race'?190:groupGame.kind==='treasure'?170:52;
+  if(Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)>leaveDist){
+    endGroup(true); return;
+  }
+  groupGame.timer-=dt; groupGame.missileCool=Math.max(0,groupGame.missileCool-dt);
+  groupGame.invuln=Math.max(0,groupGame.invuln-dt);
+  groupGame.towerCool=Math.max(0,(groupGame.towerCool||0)-dt);
+  groupGame.rivalTowerCool=Math.max(0,(groupGame.rivalTowerCool||0)-dt);
+  groupGame.statusT-=dt; groupGame.toastT-=dt;
+  if(groupGame.reloadT>0){
+    groupGame.reloadT-=dt;
+    if(groupGame.reloadT<=0){ groupGame.missiles=Math.max(groupGame.missiles,3); toast('🚀 موشک قلبی دوباره پر شد!'); }
+  }
+  if(groupGame.kind==='defend'){
+    const newWave=1+Math.min(2,Math.floor((GROUP_KINDS.defend.timer-groupGame.timer)/35));
+    if(newWave>groupGame.wave){ groupGame.wave=newWave; toast('❤️ موج '+faNum(newWave)+' دفاع از قلب آمد!'); beep(520,.2,'square',.09); }
+  }
+  // بمباران فومی: هشدار قرمز، بعد بمب قلبی از آسمان؛ بدون خرابی و بدون خون
+  if(groupGame.host&&['bomb','missile','defend'].includes(groupGame.kind)){
+    groupGame.bombT-=dt;
+    if(groupGame.bombT<=0){
+      groupGame.bombT=groupGame.kind==='bomb'?3.15+Math.random()*1.35:4.2+Math.random()*1.9;
+      const mates=warBots.filter(b=>b.team==='mate'&&b.downT<=0);
+      const rivalTarget=Math.random()<.58?player.position:
+        Math.random()<.55&&mates.length?mates[Math.floor(Math.random()*mates.length)].mesh.position:BLUE_TOWER;
+      scheduleFoamBomb('rival',rivalTarget.x+(Math.random()-.5)*2.4,
+        rivalTarget.z+(Math.random()-.5)*2.4,'bot');
+      if(groupGame.host&&Math.random()<.38){
+        const rivals=warBots.filter(b=>b.team==='rival'&&b.downT<=0);
+        const blueTarget=groupGame.kind==='missile'&&Math.random()<.45?RIVAL_TOWER:
+          rivals.length?rivals[Math.floor(Math.random()*rivals.length)].mesh.position:RIVAL_TOWER;
+        scheduleFoamBomb('blue',blueTarget.x+(Math.random()-.5)*2,
+          blueTarget.z+(Math.random()-.5)*2,'bot');
+      }
+    }
+  }
+  // قلب‌های جان و موشک
+  groupGame.heartT-=dt;
+  for(const h of heartPickups){
+    if(h.active){
+      h.mesh.visible=!!nearHub; h.mesh.rotation.y=t*2.2;
+      h.mesh.position.y=1.35+Math.sin(t*3+h.index)*.18;
+      if(!driving&&Math.hypot(player.position.x-h.x,player.position.z-h.z)<1.8){
+        h.active=false; h.mesh.visible=false; h.respawnT=14;
+        groupGame.hearts=Math.min(groupGame.maxHearts,groupGame.hearts+1);
+        groupGame.missiles=Math.min(8,groupGame.missiles+1);
+        playerHp=Math.min(100,playerHp+25); renderHp();
+        toast('❤️ قلب گرفتی! قلبت '+groupHeartsText()+' و موشک +۱ 🚀');
+        beep(1175,.16);
+        sendGroupOnline({sub:'heart',kind:groupGame.kind,matchId:groupGame.matchId,
+          hearts:groupGame.hearts,score:groupGame.score,rivalScore:groupGame.rivalScore});
+        renderGroupStatus();
+      }
+    }else if(h.respawnT>0){
+      h.respawnT-=dt;
+      if(h.respawnT<=0&&heartPickups.filter(o=>o.active).length<2){ h.active=true; h.mesh.visible=true; }
+    }
+  }
+  // پرچم تیمی
+  if(groupGame.kind==='flag'){
+    if(groupGame.flag==='carry'){
+      rivalFlagMesh.position.set(player.position.x,0,player.position.z);
+      if(Math.hypot(player.position.x-GROUP_BASE.x,player.position.z-GROUP_BASE.z)<3.2){
+        groupGame.flag='home'; rivalFlagMesh.position.set(RIVAL_BASE.x,0,RIVAL_BASE.z);
+        groupAddScore('blue',1,'player');
+        sendGroupOnline({sub:'flag',kind:groupGame.kind,matchId:groupGame.matchId,flag:'score'});
+        toast('🚩 پرچم را رساندی! آبی '+faNum(groupGame.score)+' ـ نارنجی '+faNum(groupGame.rivalScore));
+        beep(1320,.2);
+      }
+    }else{
+      const fx=groupGame.flag==='dropped'?groupGame.flagX:RIVAL_BASE.x;
+      const fz=groupGame.flag==='dropped'?groupGame.flagZ:RIVAL_BASE.z;
+      rivalFlagMesh.position.set(fx,0,fz);
+      if(['home','dropped'].includes(groupGame.flag)&&Math.hypot(player.position.x-fx,player.position.z-fz)<2.4){
+        groupGame.flag='carry';
+        sendGroupOnline({sub:'flag',kind:groupGame.kind,matchId:groupGame.matchId,flag:'carry'});
+        toast('🚩 پرچم نارنجی دست توست! برگرد پایگاه آبی!');
+        beep(1046,.16);
+      }
+      if(groupGame.flag==='dropped'){
+        groupGame.flagReturnT-=dt;
+        if(groupGame.flagReturnT<=0){ groupGame.flag='home'; toast('🚩 پرچم به پایگاه نارنجی برگشت'); }
+      }
+    }
+  }
+  // مسابقه گروهی
+  if(groupGame.kind==='race'){
+    raceRings.forEach((ring,i)=>{
+      ring.visible=!!nearHub;
+      const current=i===groupGame.raceIdx-1;
+      ring.material.color.setHex(current?0xffd60a:i<groupGame.raceIdx-1?0x64748b:0x22c55e);
+      ring.material.emissive.setHex(current?0xa16207:0x15803d);
+      const s=current?1+Math.sin(t*6)*.08:1; ring.scale.set(s,s,s);
+      ring.rotation.y=t*.7;
+    });
+    if(!groupGame.raceFinished){
+      const pt=RACE_POINTS[Math.min(groupGame.raceIdx,RACE_POINTS.length-1)];
+      if(Math.hypot(player.position.x-pt[0],player.position.z-pt[1])<4.2){
+        groupGame.raceIdx++; beep(1046,.13);
+        sendGroupOnline({sub:'race',kind:groupGame.kind,matchId:groupGame.matchId,
+          idx:groupGame.raceIdx,finished:groupGame.raceIdx>=RACE_POINTS.length});
+        if(groupGame.raceIdx>=RACE_POINTS.length){
+          groupGame.raceFinished=true;
+          toast('🏁 به خط پایان رسیدی! رتبه‌ات '+faNum(groupGame.raceRank)+' شد');
+          endGroup(false); return;
+        }
+        toast('🏁 حلقه '+faNum(groupGame.raceIdx-1)+' رد شد! برو حلقه بعدی');
+      }
+    }
+    const next=RACE_POINTS[Math.min(groupGame.raceIdx,RACE_POINTS.length-1)];
+    const playerProgress=groupGame.raceIdx-Math.hypot(player.position.x-next[0],player.position.z-next[1])/120;
+    let rank=1;
+    for(const b of warBots){
+      const bp=RACE_POINTS[Math.min(b.raceIdx||1,RACE_POINTS.length-1)];
+      const progress=(b.raceIdx||1)-Math.hypot(b.mesh.position.x-bp[0],b.mesh.position.z-bp[1])/120;
+      if(progress>playerProgress) rank++;
+    }
+    for(const r of Object.values(groupGame.onlineRace)) if((r.idx||1)>groupGame.raceIdx) rank++;
+    groupGame.raceRank=rank;
+  }
+  // گنج گروهی
+  if(groupGame.kind==='treasure'){
+    for(const s of treasureStars){
+      if(!s.active) continue;
+      s.mesh.visible=!!nearHub; s.mesh.rotation.y=t*2.6;
+      s.mesh.position.y=1.65+Math.sin(t*3+s.index)*.22;
+      if(Math.hypot(player.position.x-s.x,player.position.z-s.z)<2.1)
+        collectTreasure(s,'blue','player');
+    }
+  }
+  updateGroupBots(dt,t);
+  updateGroupFoam(dt);
+  updateGroupProjectiles(dt);
+  if(groupGame.statusT<=0){ groupGame.statusT=.45; renderGroupStatus(); }
+  if(groupGame.toastT<=0){
+    groupGame.toastT=16;
+    const k=GROUP_KINDS[groupGame.kind];
+    toast(k.icon+' آبی '+faNum(groupGame.score)+' ـ نارنجی '+faNum(groupGame.rivalScore)+
+      ' • '+groupHeartsText()+' • '+faNum(Math.ceil(groupGame.timer))+' ثانیه');
+  }
+  if(groupGame.timer<=0) endGroup(false);
+}
+function receiveGroupOnline(p){
+  if(!p||!p.sub||!GROUP_KINDS[p.kind]) return;
+  const name=displayName(p.name);
+  if(p.sub==='start'){
+    if(groupGame.mode==='active'&&groupGame.matchId===p.matchId) return;
+    pendingGroupInvite={kind:p.kind,matchId:p.matchId,from:name,at:Date.now()};
+    onlineMsg('بازی گروهی',name+' دعوتت کرد: '+GROUP_KINDS[p.kind].icon+' '+GROUP_KINDS[p.kind].name);
+    toast('👥 '+name+' بازی گروهی شروع کرد: '+GROUP_KINDS[p.kind].name);
+    if(started&&groupGame.mode!=='active'&&groupNear(p.kind))
+      startGroup(p.kind,{remote:true,matchId:p.matchId,host:false});
+    renderGroupStatus(); return;
+  }
+  if(p.sub==='join'){
+    onlineMsg('بازی گروهی',name+' وارد تیم آبی شد 🔵');
+    toast('👥 '+name+' وارد بازی گروهی شد!');
+    return;
+  }
+  if(groupGame.mode!=='active'||p.matchId!==groupGame.matchId) return;
+  if(p.sub==='score'){
+    if(p.team==='blue') groupGame.score+=p.delta||0; else groupGame.rivalScore+=p.delta||0;
+    groupGame.onlineScores[p.id]={name,hearts:p.hearts??3,score:p.score};
+    renderGroupStatus(); checkGroupWin();
+  }else if(p.sub==='missile'){
+    spawnGroupProjectile('missile',p.team||'blue',p.x,1.45,p.z,p.tx,p.tz,'remote',true);
+  }else if(p.sub==='bomb'){
+    scheduleFoamBomb(p.team||'rival',p.tx,p.tz,'remote',true);
+  }else if(p.sub==='race'){
+    groupGame.onlineRace[p.id]={name,idx:p.idx,finished:p.finished};
+    onlineMsg('مسابقه',name+' به حلقه '+faNum(Math.max(1,(p.idx||1)-1))+' رسید 🏁');
+    renderGroupStatus();
+  }else if(p.sub==='star'){
+    const star=treasureStars[p.index];
+    if(star){ star.active=false; star.mesh.visible=false; }
+  }else if(p.sub==='flag'){
+    if(p.flag==='dropped'){ groupGame.flag='dropped'; groupGame.flagX=p.x; groupGame.flagZ=p.z; }
+    else if(p.flag==='score'){ groupGame.flag='home'; }
+    else if(p.flag==='carry'&&groupGame.flag!=='carry'){ groupGame.flag='remote'; }
+    renderGroupStatus();
+  }else if(p.sub==='tower'){
+    groupGame.towerHp=p.towerHp; groupGame.rivalTowerHp=p.rivalTowerHp;
+    renderGroupStatus(); checkGroupWin();
+  }else if(p.sub==='heart'){
+    groupGame.onlineScores[p.id]={name,hearts:p.hearts,score:p.score};
+    renderGroupStatus();
+  }else if(p.sub==='finish'){
+    groupGame.score=p.score; groupGame.rivalScore=p.rivalScore;
+    endGroup(false,false,true,!!p.won);
+  }
+}
+
 /* --- دکمه هیجان و به‌روزرسانی همه بازی‌ها --- */
 function activityContext(zoneName){
   if(zoneName&&zoneName.includes('اتاق فرار'))
@@ -3360,9 +4265,20 @@ function activityContext(zoneName){
   if(zoneName&&zoneName.includes('گیم‌نت'))
     return {priority:true,label:gamenetGame.mode==='go'?'⚡<small>بزن!</small>'
       :gamenetGame.mode==='wait'?'⏳<small>صبر کن</small>':'🎮<small>مسابقه واکنش</small>',run:funAction};
-  if(Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)<24)
-    return {priority:true,label:warGame.mode==='active'?'🎯<small>شلیک فومی</small>'
-      :'🎯<small>شروع جنگ فومی</small>',run:funAction};
+  if(groupGame.mode==='active'){
+    const k=GROUP_KINDS[groupGame.kind];
+    const label=groupGame.kind==='race'?'🏁<small>جهش مسابقه</small>'
+      :groupGame.kind==='treasure'?'⭐<small>گنج کجاست؟</small>'
+      :groupGame.kind==='bomb'?'🚀<small>موشک قلبی</small>'
+      :k.icon+'<small>'+k.name+'</small>';
+    return {priority:true,label,run:funAction};
+  }
+  if(Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)<28){
+    const step=typeof currentStep==='function'?currentStep():null;
+    const kind=step&&step.type==='activity'&&GROUP_KINDS[step.activity]?step.activity:selectedGroupKind;
+    const k=GROUP_KINDS[kind];
+    return {priority:true,label:k.icon+'<small>شروع '+k.name+'</small>',run:funAction};
+  }
   return null;
 }
 function funAction(){
@@ -3374,7 +4290,12 @@ function funAction(){
   const zoneName=activityZoneName();
   if(zoneName&&zoneName.includes('اتاق فرار')){ escapePress(); return; }
   if(zoneName&&zoneName.includes('گیم‌نت')){ gamenetPress(); return; }
-  if(Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)<24){ shootWar(); return; }
+  if(groupGame.mode==='active'){ groupPress(); return; }
+  if(Math.hypot(player.position.x-ARENA.x,player.position.z-ARENA.z)<28){
+    const step=typeof currentStep==='function'?currentStep():null;
+    const kind=step&&step.type==='activity'&&GROUP_KINDS[step.activity]?step.activity:selectedGroupKind;
+    startGroup(kind); return;
+  }
   let best=null,bd=1e18;
   for(const k in ACTIVITY_SPOTS){
     const a=ACTIVITY_SPOTS[k],d=Math.hypot(player.position.x-a.x,player.position.z-a.z);
@@ -3430,6 +4351,7 @@ function updateActivities(dt,t,focus,zoneName){
     }
   }
   updateWar(dt,t,focus);
+  updateGroup(dt,t,focus);
   const ctx=started&&!driving?activityContext(zoneName):null;
   const label=ctx?ctx.label:'🎯<small>بازی</small>';
   if(label!==funBtnLabel){
@@ -3448,6 +4370,11 @@ function activityObjective(kind){
     ?' • آبی '+faNum(warGame.playerScore)+' ـ نارنجی '+faNum(warGame.rivalScore)+
      ' • سپر '+faNum(warGame.shield)+' • ⏱️ '+faNum(Math.ceil(warGame.timer))
     :' • دکمه 🎯 بازی را بزن';
+  if(GROUP_KINDS[kind]) return groupGame.mode==='active'&&groupGame.kind===kind
+    ?' • آبی '+faNum(groupGame.score)+' ـ نارنجی '+faNum(groupGame.rivalScore)+
+     ' • '+groupHeartsText()+' • 🚀 '+faNum(groupGame.missiles)+
+     ' • ⏱️ '+faNum(Math.ceil(groupGame.timer))
+    :' • دکمه 🎯 بازی یا پنل 👥 آنلاین را بزن';
   return '';
 }
 window.ARSIN_ACTIVITIES={spots:ACTIVITY_SPOTS,
@@ -3456,7 +4383,13 @@ window.ARSIN_ACTIVITIES={spots:ACTIVITY_SPOTS,
   get gamenet(){return {...gamenetGame};},
   get war(){return {...warGame,bots:warBots.length,rivals:warBots.filter(b=>b.team==='rival').length,
     mates:warBots.filter(b=>b.team==='mate').length};},
-  funAction,startEscape,startGamenet,startWar,shootWar};
+  get group(){return {...groupGame,selected:selectedGroupKind,pending:pendingGroupKind,
+    bots:warBots.length,projectiles:groupProjectiles.filter(p=>p.active).length,
+    warnings:bombWarnings.filter(w=>w.active).length,
+    stars:treasureStars.filter(s=>s.active).length};},
+  funAction,startEscape,startGamenet,startWar,shootWar,
+  startGroup,requestGroup,groupPress,endGroup,launchGroupMissile,scheduleFoamBomb,
+  receiveGroupOnline,updateGroup};
 
 /* ============ مراحل داستانی، پول و مأموریت‌های آزاد ============ */
 const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -3526,6 +4459,24 @@ const STORY=[
   {title:'🎯 جنگ فومی شهریاری',reward:550,money:1100000,steps:[
     {text:'به میدان جنگ فومی پارک آزادگان برو',type:'goto',x:ACTIVITY_SPOTS.war.doorX,z:ACTIVITY_SPOTS.war.doorZ},
     {text:'با تیم آبی جنگ فومی را ببر',type:'activity',activity:'war',x:ACTIVITY_SPOTS.war.x,z:ACTIVITY_SPOTS.war.z}]},
+  {title:'💥 جنگ بمباران فومی',reward:650,money:1300000,steps:[
+    {text:'به میدان بازی‌های گروهی پارک آزادگان برو',type:'goto',x:ACTIVITY_SPOTS.bomb.doorX,z:ACTIVITY_SPOTS.bomb.doorZ},
+    {text:'جنگ بمباران فومی را با قلب و موشک قلبی ببر',type:'activity',activity:'bomb',x:ACTIVITY_SPOTS.bomb.x,z:ACTIVITY_SPOTS.bomb.z}]},
+  {title:'🚀 موشک قلبی',reward:650,money:1300000,steps:[
+    {text:'به میدان بازی‌های گروهی برو',type:'goto',x:ACTIVITY_SPOTS.missile.doorX,z:ACTIVITY_SPOTS.missile.doorZ},
+    {text:'برج قلب نارنجی را با موشک فومی بزن',type:'activity',activity:'missile',x:ACTIVITY_SPOTS.missile.x,z:ACTIVITY_SPOTS.missile.z}]},
+  {title:'🏁 مسابقه گروهی',reward:600,money:1200000,steps:[
+    {text:'به خط شروع مسابقه گروهی آزادگان برو',type:'goto',x:ACTIVITY_SPOTS.race.doorX,z:ACTIVITY_SPOTS.race.doorZ},
+    {text:'در مسابقه گروهی جزو سه نفر اول شو',type:'activity',activity:'race',x:ACTIVITY_SPOTS.race.x,z:ACTIVITY_SPOTS.race.z}]},
+  {title:'🚩 پرچم تیمی',reward:650,money:1300000,steps:[
+    {text:'به میدان بازی‌های گروهی برو',type:'goto',x:ACTIVITY_SPOTS.flag.doorX,z:ACTIVITY_SPOTS.flag.doorZ},
+    {text:'پرچم تیمی را با هم‌تیمی‌ها ببر',type:'activity',activity:'flag',x:ACTIVITY_SPOTS.flag.x,z:ACTIVITY_SPOTS.flag.z}]},
+  {title:'⭐ گنج گروهی',reward:600,money:1200000,steps:[
+    {text:'به پارک آزادگان برو',type:'goto',x:ACTIVITY_SPOTS.treasure.doorX,z:ACTIVITY_SPOTS.treasure.doorZ},
+    {text:'گنج‌های گروهی را زودتر از تیم نارنجی جمع کن',type:'activity',activity:'treasure',x:ACTIVITY_SPOTS.treasure.x,z:ACTIVITY_SPOTS.treasure.z}]},
+  {title:'❤️ دفاع از قلب',reward:700,money:1400000,steps:[
+    {text:'به میدان بازی‌های گروهی برو',type:'goto',x:ACTIVITY_SPOTS.defend.doorX,z:ACTIVITY_SPOTS.defend.doorZ},
+    {text:'از برج قلب آبی در برابر بمب‌های فومی دفاع کن',type:'activity',activity:'defend',x:ACTIVITY_SPOTS.defend.x,z:ACTIVITY_SPOTS.defend.z}]},
 ];
 let mission=null, missionStep=0, missionTimer=0, missionPoint=0, missionTaxiFlag=false, missionTextT=0, missionActivityBase=0;
 let contextAction=null;
@@ -3540,11 +4491,11 @@ function endlessMission(){
   if(kind==='visit') return {title:'🗺️ گشت '+hood.name,reward:200+40*lvl,money:300000+80000*lvl,
     steps:[{text:'به محله '+hood.name+' برو',type:'goto',x:hood.x,z:hood.z}]};
   if(kind==='fun'){
-    const acts=['escape','gamenet','war'];
+    const acts=['escape','gamenet','war','bomb','missile','race','flag','treasure','defend'];
     const act=acts[Math.floor(missionsDone/4)%acts.length], spot=ACTIVITY_SPOTS[act];
     return {title:spot.icon+' '+spot.name,reward:380+60*lvl,money:700000+120000*lvl,steps:[
       {text:'به '+spot.name+' برو',type:'goto',x:spot.doorX,z:spot.doorZ},
-      {text:act==='escape'?'سه سرنخ را پیدا کن و فرار کن':act==='gamenet'?'مسابقه واکنش را ببر':'جنگ فومی را با تیم آبی ببر',
+      {text:act==='escape'?'سه سرنخ را پیدا کن و فرار کن':act==='gamenet'?'مسابقه واکنش را ببر':act==='war'?'جنگ فومی را با تیم آبی ببر':GROUP_KINDS[act].help,
        type:'activity',activity:act,x:spot.x,z:spot.z}]};
   }
   return {title:'📦 تحویل بار',reward:220+40*lvl,money:350000+80000*lvl,steps:[
@@ -4057,6 +5008,13 @@ const taxiDests=[{name:'🏠 خانه ما ـ درستکار',x:-118.8,z:230.4},
   {name:'🔐 اتاق فرار شهریاری',x:ACTIVITY_SPOTS.escape.doorX,z:ACTIVITY_SPOTS.escape.doorZ},
   {name:'🎮 گیم‌نت شهریاری سرداران',x:ACTIVITY_SPOTS.gamenet.doorX,z:ACTIVITY_SPOTS.gamenet.doorZ},
   {name:'🎯 جنگ فومی شهریاری',x:ACTIVITY_SPOTS.war.doorX,z:ACTIVITY_SPOTS.war.doorZ},
+  {name:'🎮 میدان بازی‌های گروهی شهریاری',x:ACTIVITY_SPOTS.bomb.doorX,z:ACTIVITY_SPOTS.bomb.doorZ},
+  {name:'💥 جنگ بمباران فومی',x:ACTIVITY_SPOTS.bomb.doorX,z:ACTIVITY_SPOTS.bomb.doorZ},
+  {name:'🚀 موشک قلبی',x:ACTIVITY_SPOTS.missile.doorX,z:ACTIVITY_SPOTS.missile.doorZ},
+  {name:'🏁 مسابقه گروهی آزادگان',x:ACTIVITY_SPOTS.race.doorX,z:ACTIVITY_SPOTS.race.doorZ},
+  {name:'🚩 پرچم تیمی',x:ACTIVITY_SPOTS.flag.doorX,z:ACTIVITY_SPOTS.flag.doorZ},
+  {name:'⭐ گنج گروهی',x:ACTIVITY_SPOTS.treasure.doorX,z:ACTIVITY_SPOTS.treasure.doorZ},
+  {name:'❤️ دفاع از قلب',x:ACTIVITY_SPOTS.defend.doorX,z:ACTIVITY_SPOTS.defend.doorZ},
   {name:'پارک ائللر باغی',x:PARK.x,z:PARK.z},{name:'بازار تاریخی',x:-81,z:-3.6},
   {name:'دریاچه ارومیه',x:410.4,z:75.6}];
 function renderTaxiList(q=''){
@@ -4113,7 +5071,9 @@ function drawMinimap(px,pz){
   for(const L of LANDMARKS){ mm.beginPath(); mm.arc(X(L.x),Y(L.z),3,0,7); mm.fill(); }
   for(const [ax,az,acol] of [[ACTIVITY_SPOTS.escape.x,ACTIVITY_SPOTS.escape.z,'#e879f9'],
       [ACTIVITY_SPOTS.gamenet.x,ACTIVITY_SPOTS.gamenet.z,'#38bdf8'],
-      [ACTIVITY_SPOTS.war.x,ACTIVITY_SPOTS.war.z,'#fb923c']]){
+      [ACTIVITY_SPOTS.war.x,ACTIVITY_SPOTS.war.z,'#fb923c'],
+      [ACTIVITY_SPOTS.bomb.x+10,ACTIVITY_SPOTS.bomb.z,'#f472b6'],
+      [ACTIVITY_SPOTS.race.x,ACTIVITY_SPOTS.race.z+8,'#4ade80']]){
     mm.fillStyle=acol; mm.beginPath(); mm.arc(X(ax),Y(az),5,0,7); mm.fill();
     mm.strokeStyle='#fff'; mm.lineWidth=1.5; mm.stroke();
   }
@@ -4138,6 +5098,8 @@ function drawMinimap(px,pz){
   mm.fillStyle='#f0abfc'; mm.fillText('🔐 اتاق فرار',X(ACTIVITY_SPOTS.escape.x),Y(ACTIVITY_SPOTS.escape.z-13));
   mm.fillStyle='#7dd3fc'; mm.fillText('🎮 گیم‌نت',X(ACTIVITY_SPOTS.gamenet.x),Y(ACTIVITY_SPOTS.gamenet.z-13));
   mm.fillStyle='#fdba74'; mm.fillText('🎯 جنگ فومی',X(ACTIVITY_SPOTS.war.x),Y(ACTIVITY_SPOTS.war.z+17));
+  mm.fillStyle='#f9a8d4'; mm.fillText('🎮 بازی گروهی',X(ACTIVITY_SPOTS.bomb.x+12),Y(ACTIVITY_SPOTS.bomb.z-13));
+  mm.fillStyle='#86efac'; mm.fillText('🏁 مسابقه',X(ACTIVITY_SPOTS.race.x),Y(ACTIVITY_SPOTS.race.z+22));
   mm.shadowBlur=0;
   mm.fillStyle='#fff'; mm.font='bold 11px Tahoma'; mm.fillText('شمال ↑',S-28,14);
   mm.strokeStyle='rgba(77,255,136,.75)'; mm.lineWidth=2; mm.setLineDash([5,4]);
@@ -4630,7 +5592,7 @@ const clock=new THREE.Clock();
 
 /* ============ آنلاین با دوستان (Supabase Realtime) ============ */
 const remotePlayers=new Map();
-let onlineChan=null, onlineId=Math.random().toString(36).slice(2,10), onlineName='', onlineSendT=0;
+let onlineChan=null, onlineId=Math.random().toString(36).slice(2,10), onlineName='', onlineSendT=0, pendingGroupBroadcast=null;
 /* faNum در بخش مراحل تعریف شده */
 function cleanChat(t){ return String(t).slice(0,90)
   .replace(/(کیر|کص|جنده|حرومزاده|مادرجنده|کسکش|بیناموس)/g,'***').trim(); }
@@ -4650,10 +5612,13 @@ function displayName(name){
 function remoteAvatar(id,name){
   let rp=remotePlayers.get(id);
   if(!rp){
-    const mesh=person(pick(pedCols)[0],0x2b3a55);
+    const mesh=person(pick(pedCols)[0],0x2563eb);
     mesh.add(nameLabel(displayName(name),displayName(name).includes('خواهر')?'#ff9ec4':'#22d3ee'));
+    const teamRing=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,8,24),
+      new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0284c7,emissiveIntensity:.8,roughness:.5}));
+    teamRing.rotation.x=Math.PI/2; teamRing.position.y=.09; mesh.add(teamRing);
     mesh.position.set(SQUARE.x+14,0,SQUARE.z+26); scene.add(mesh);
-    rp={mesh,name:displayName(name),tx:SQUARE.x+14,tz:SQUARE.z+26,heading:0,phase:Math.random()*9,last:performance.now()};
+    rp={mesh,name:displayName(name),team:'blue',hearts:3,groupKind:null,tx:SQUARE.x+14,tz:SQUARE.z+26,heading:0,phase:Math.random()*9,last:performance.now()};
     remotePlayers.set(id,rp);
     toast('👥 '+rp.name+' وارد شهر شد!');
     onlineMsg('بازی',rp.name+' وارد شهر شد');
@@ -4688,6 +5653,11 @@ function connectOnline(){
       joined=true;
       sendRaw({topic:'realtime:arsin-gta-urmia',event:'presence',ref:String(++ref),
         payload:{type:'presence',event:'track',payload:{name:onlineName,at:Date.now()}}});
+      window.__arsinOnlineJoined=true;
+      if(pendingGroupBroadcast&&window.__arsinGroupSend){
+        const queued=pendingGroupBroadcast; pendingGroupBroadcast=null;
+        window.__arsinGroupSend(queued);
+      }
       toast('👥 آنلاین شدی '+displayName(onlineName)+'! دوستات رو صدا کن');
       onlineMsg('بازی','وصل شدی؛ هرکی لینک بازی رو باز کنه اینجا می‌بینیش');
       return;
@@ -4698,8 +5668,13 @@ function connectOnline(){
       if(m.payload.event==='pos'){
         const rp=remoteAvatar(payload.id,payload.name);
         rp.tx=payload.x; rp.tz=payload.z; rp.heading=payload.h; rp.last=performance.now();
+        rp.hearts=payload.gh??rp.hearts; rp.groupKind=payload.gk||null;
+        if(payload.gk&&groupGame.mode==='active'&&payload.gm===groupGame.matchId)
+          groupGame.onlineScores[payload.id]={name:displayName(payload.name),hearts:payload.gh??3,score:payload.gs};
         rp.mesh.visible=true;
         document.getElementById('onlineCount').textContent=faNum(remotePlayers.size+1)+' نفر';
+      }else if(m.payload.event==='group'){
+        receiveGroupOnline(payload);
       }else if(m.payload.event==='chat'){
         const rp=remoteAvatar(payload.id,payload.name);
         onlineMsg(displayName(payload.name),cleanChat(payload.text));
@@ -4717,7 +5692,7 @@ function connectOnline(){
       }
     }
   };
-  ws.onclose=()=>{ joined=false; if(hb) clearInterval(hb); onlineChan=null; };
+  ws.onclose=()=>{ joined=false; window.__arsinOnlineJoined=false; if(hb) clearInterval(hb); onlineChan=null; };
   ws.onerror=()=>{ try{ws.close();}catch(e){} };
 }
 function updateOnline(dt,t){
@@ -4736,9 +5711,17 @@ function updateOnline(dt,t){
     onlineSendT=.16;
     const f=driving?driving.mesh.position:player.position;
     onlineChan.send({type:'broadcast',event:'pos',
-      payload:{id:onlineId,name:onlineName,x:+f.x.toFixed(1),z:+f.z.toFixed(1),h:+heading.toFixed(2)}});
+      payload:{id:onlineId,name:onlineName,x:+f.x.toFixed(1),z:+f.z.toFixed(1),h:+heading.toFixed(2),
+        gk:groupGame.mode==='active'?groupGame.kind:null,
+        gm:groupGame.mode==='active'?groupGame.matchId:null,
+        gs:groupGame.score,gr:groupGame.rivalScore,gh:groupGame.hearts,gi:groupGame.raceIdx}});
   }
 }
+window.__arsinGroupSend=payload=>{
+  if(onlineChan&&window.__arsinOnlineJoined) onlineChan.send({type:'broadcast',event:'group',
+    payload:{id:onlineId,name:onlineName,...payload}});
+  else if(payload.sub==='start'||payload.sub==='join') pendingGroupBroadcast=payload;
+};
 const onlinePanel=document.getElementById('onlinePanel');
 document.getElementById('onlineBtn').addEventListener('click',()=>{
   const open=onlinePanel.style.display!=='block';
@@ -5411,7 +6394,10 @@ window.ARSIN_TEST={NEIGHBORHOODS,ROADS_V,ROADS_H,DIAG_ROADS,CITY,HALF,HOME,SQUAR
   taxiRouteTo,taxiStep,snapToRoad,isSeriousCrime,addWanted,
   getWanted:()=>wanted,getCops:()=>cops.map(c=>({mode:c.mode,visible:c.mesh.visible})),
   getStarted:()=>started,getCamMode:()=>camMode,cycleCamera,season:()=>window.ARSIN_SEASON,updatePolice:(dt,t)=>updatePoliceFightTalk(dt,t),fabric:()=>window.ARSIN_FABRIC,
-  signBoards:()=>SIGN_BOARDS.length,segments:()=>FABRIC_SEGMENTS,activities:()=>window.ARSIN_ACTIVITIES};
+  signBoards:()=>SIGN_BOARDS.length,segments:()=>FABRIC_SEGMENTS,activities:()=>window.ARSIN_ACTIVITIES,group:()=>window.ARSIN_ACTIVITIES.group,
+  playerPos:()=>({x:player.position.x,z:player.position.z,heading}),
+  setPlayer:(x,z,h)=>{player.position.set(x,0,z); if(h!==undefined){heading=h; player.rotation.y=h;}},
+  groupBots:()=>warBots.map(b=>({team:b.team,x:b.mesh.position.x,z:b.mesh.position.z,downT:b.downT,raceIdx:b.raceIdx}))};
 animate();
 
 function onResize(){
