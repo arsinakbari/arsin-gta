@@ -151,6 +151,7 @@
     <button class="btn" id="fightBtn">👊<small>دعوا</small></button>
     <button class="btn" id="voiceBtn">🔊<small>صدا</small></button>
     <button class="btn" id="phoneBtn">📱<small>گوشی</small></button>
+    <button class="btn" id="onlineBtn">👥<small>آنلاین</small></button>
     <button class="btn" id="talkBtn">💬<small>حرف بزن</small></button>
     <button class="btn" id="enterBtn">🚗<small>سوار/پیاده</small></button>
     <button class="btn" id="btnNitro">🔥<small>نیترو</small></button>
@@ -161,6 +162,15 @@
   </div>
 </div>
 
+<div id="onlinePanel" style="display:none;position:fixed;z-index:30;top:calc(96px + env(safe-area-inset-top));left:10px;width:min(78vw,300px);background:rgba(10,16,30,.88);color:#fff;border-radius:16px;padding:10px;font-family:inherit">
+  <div style="display:flex;justify-content:space-between;align-items:center;font-weight:900">
+    <span>👥 آنلاین با دوستان</span><span id="onlineCount">۰ نفر</span></div>
+  <div id="onlineMsgs" style="height:110px;overflow-y:auto;font-size:13px;line-height:1.9;margin:8px 0"></div>
+  <div style="display:flex;gap:6px">
+    <input id="onlineInput" maxlength="90" placeholder="پیام به دوستان..." style="flex:1;font-family:inherit;padding:9px;border-radius:10px;border:0">
+    <button id="onlineSend" style="font-family:inherit;font-weight:900;border:0;border-radius:10px;padding:9px 12px;background:#ffb703">بفرست</button>
+  </div>
+</div>
 <div id="social">
   <div id="socialHead"><span id="socialTitle">📱 گوشی آرسین</span><button id="socialClose">✕</button></div>
   <div id="contacts"></div>
@@ -177,6 +187,8 @@
   <h1>ARSIN <span>GTA</span></h1>
   <p>نقشه ارومیه: خیابان امام، خیام، میدان انقلاب، پارک ائل‌گلی و دریاچه ارومیه.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
      پیاده بگرد، سوار ماشین شو، داخل مغازه‌ها و خانه برو و به حلقه‌های سبز برس تا امتیاز بگیری!</p>
+  <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
+    style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
   <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا<br>با مامان و بابا تو خونه حرف بزن، سارا تو چایخانه‌ست ❤️</div>
 </div>
@@ -217,12 +229,12 @@ const pick = arr => arr[Math.floor(rnd()*arr.length)];
 
 const IS_MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth<820;
 const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE?1.35:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE?1.6:2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.18;
+renderer.toneMappingExposure = 1.22;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('game').appendChild(renderer.domElement);
 
@@ -237,7 +249,7 @@ camera.position.set(0, 8, 26);
 const sun = new THREE.DirectionalLight(0xffe9c4, 3.6);
 sun.position.set(180, 260, 120);
 sun.castShadow = true;
-sun.shadow.mapSize.set(IS_MOBILE?1024:2048, IS_MOBILE?1024:2048); sun.shadow.normalBias=.03; sun.shadow.radius=5;
+sun.shadow.mapSize.set(IS_MOBILE?1536:2048, IS_MOBILE?1024:2048); sun.shadow.normalBias=.03; sun.shadow.radius=5;
 sun.shadow.camera.left = -130; sun.shadow.camera.right = 130;
 sun.shadow.camera.top = 130; sun.shadow.camera.bottom = -130;
 sun.shadow.camera.far = 700; sun.shadow.bias = -0.0004;
@@ -324,14 +336,26 @@ const asphaltTex = makeTex(1024,1024,(g,w,h)=>{
   g.fillStyle='rgba(245,240,220,.92)';
   for(let y=8;y<h;y+=128){ g.fillRect(w/2-4,y,8,64); }
   noise(g,w,h,900,['#33363b'],1,4,.8);
-  g.fillStyle='rgba(250,250,245,.85)'; g.fillRect(14,0,6,h); g.fillRect(w-20,0,6,h);
+  g.fillStyle='rgba(250,250,245,.92)'; g.fillRect(14,0,7,h); g.fillRect(w-21,0,7,h);
+  for(let i=0;i<7;i++){ const x=rr(90,w-90),y=rnd()*h; // دریچه فاضلاب
+    g.fillStyle='#22252a'; g.beginPath(); g.arc(x,y,26,0,7); g.fill();
+    g.strokeStyle='#4c525a'; g.lineWidth=5; g.beginPath(); g.arc(x,y,22,0,7); g.stroke();
+    g.lineWidth=3; for(let k=-14;k<=14;k+=9){ g.beginPath();g.moveTo(x-18,y+k);g.lineTo(x+18,y+k);g.stroke(); } }
+  for(let i=0;i<10;i++){ g.globalAlpha=.28; g.fillStyle='#202329'; // وصله آسفالت
+    g.fillRect(rnd()*w,rnd()*h,rr(70,190),rr(36,90)); }
+  g.globalAlpha=1;
 },1,26);
 const sidewalkTex = makeTex(512,512,(g,w,h)=>{
-  g.fillStyle='#9aa0a3'; g.fillRect(0,0,w,h);
+  g.fillStyle='#a8adb0'; g.fillRect(0,0,w,h);
+  for(let y=0;y<8;y++) for(let x=0;x<8;x++){ g.fillStyle=(x+y)%2?'rgba(255,255,255,.10)':'rgba(0,0,0,.07)';
+    g.fillRect(x*64,y*64,64,64); }
   noise(g,w,h,3500,['#878d90','#aeb4b6','#7c8285'],1,3,.5);
   g.strokeStyle='rgba(70,74,77,.8)'; g.lineWidth=3;
-  for(let i=0;i<=4;i++){ g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.stroke();
+  for(let i=0;i<=8;i++){ g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.stroke();
                          g.beginPath();g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke(); }
+  g.fillStyle='#d9a92c'; g.fillRect(w/2-26,0,52,h); // مسیر نابینایان
+  g.fillStyle='#b98a1d';
+  for(let y=16;y<h;y+=42) for(const dx of [-14,14]){ g.beginPath();g.arc(w/2+dx,y,8,0,7);g.fill(); }
 },2,40);
 const grassTex = makeTex(512,512,(g,w,h)=>{
   g.fillStyle='#5d8a43'; g.fillRect(0,0,w,h);
@@ -356,6 +380,25 @@ function facadeTex(base, brick){
       g.beginPath();g.moveTo(fx,fy+38);g.lineTo(fx+60,fy+38);g.stroke();
       if(rnd()<.4){ g.fillStyle='#cfd4d6'; g.fillRect(fx+8,fy+84,44,20); }
     }
+    // بالکن و نرده بعضی پنجره‌ها، پرده و سایه‌بان
+    for(let fy=52; fy<h-80; fy+=112) for(let fx=36; fx<w-60; fx+=104){
+      if(rnd()<.45){ g.fillStyle='rgba(255,250,238,.82)'; g.fillRect(fx+3,fy+3,24,70); }
+      if(rnd()<.38){ g.strokeStyle='rgba(35,40,48,.9)'; g.lineWidth=3;
+        g.strokeRect(fx-10,fy+58,80,30);
+        for(let bx=fx-6;bx<fx+68;bx+=9){ g.beginPath();g.moveTo(bx,fy+58);g.lineTo(bx,fy+88);g.stroke(); } }
+    }
+    g.fillStyle='rgba(255,255,255,.28)'; g.fillRect(0,0,w,16); // قرنیز بالا
+    g.fillStyle='rgba(0,0,0,.25)'; g.fillRect(0,16,w,8);
+    // طبقه همکف: ویترین مغازه با قاب و سایه‌بان
+    g.fillStyle='#2a2f36'; g.fillRect(0,h-118,w,118);
+    for(let fx=22;fx<w-90;fx+=128){
+      const gr2=g.createLinearGradient(fx,h-92,fx+96,h-18);
+      gr2.addColorStop(0,'#cfe8f2'); gr2.addColorStop(.55,'#6f93a8'); gr2.addColorStop(1,'#38505f');
+      g.fillStyle=gr2; g.fillRect(fx,h-92,96,72);
+      g.strokeStyle='#e8e4da'; g.lineWidth=5; g.strokeRect(fx,h-92,96,72);
+      g.fillStyle='rgba(20,83,45,.9)'; g.beginPath();
+      g.moveTo(fx-8,h-96); g.lineTo(fx+104,h-96); g.lineTo(fx+92,h-76); g.lineTo(fx+4,h-76); g.closePath(); g.fill();
+    }
     g.fillStyle='rgba(0,0,0,.22)'; g.fillRect(0,h-26,w,26);
   });
 }
@@ -370,11 +413,15 @@ const facadeN=facades.map(t=>derivedMap(t,'normal',1.5));
 const facadeR=facades.map(t=>derivedMap(t,'rough',.9));
 const facadeAO=facades.map(t=>derivedMap(t,'ao',1.1));
 function signTex(text, bg='#14532d', fg='#fff'){
-  return makeTex(512,128,(g,w,h)=>{
-    g.fillStyle=bg; g.fillRect(0,0,w,h);
-    g.strokeStyle=fg; g.lineWidth=6; g.strokeRect(8,8,w-16,h-16);
-    g.fillStyle=fg; g.font='bold 54px Tahoma'; g.textAlign='center'; g.textBaseline='middle';
-    g.fillText(text, w/2, h/2+2);
+  return makeTex(1024,256,(g,w,h)=>{
+    const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,bg); gr.addColorStop(1,'#0b1220');
+    g.fillStyle=gr; g.fillRect(0,0,w,h);
+    g.strokeStyle=fg; g.lineWidth=10; g.strokeRect(14,14,w-28,h-28);
+    g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle';
+    let fs=118; g.font='bold '+fs+'px Tahoma, Arial';
+    while(g.measureText(text).width>w-90 && fs>40){ fs-=6; g.font='bold '+fs+'px Tahoma, Arial'; }
+    g.shadowColor='rgba(0,0,0,.55)'; g.shadowBlur=6; g.shadowOffsetY=4;
+    g.fillText(text, w/2, h/2+4);
   });
 }
 
@@ -530,8 +577,10 @@ const ENTERABLE_SPOTS=[
   {name:'کبابی',type:'kabab',x:84,z:24,face:-1,col:'#7c2d12'},
   {name:'چایخانه',type:'tea',x:-54,z:24,face:1,col:'#581c87'},
   {name:'خانه مسکونی',type:'home',x:-54,z:-16,face:1,col:'#713f12'},
+  {name:'کلاب رقص',type:'club',x:84,z:76,face:-1,col:'#6d28d9'},
 ];
 const doors=[], interiorLights=[], enterableZones=[];
+let clubDisco=null; const clubLights=[];
 function building(x,z,w,d,h){
   const fi=Math.floor(rnd()*facades.length), tex=facades[fi];
   const side=new THREE.MeshStandardMaterial({map:tex,normalMap:facadeN[fi],normalScale:new THREE.Vector2(.55,.55),
@@ -615,7 +664,7 @@ function tableSet(parent,x,z){
 }
 function furnishInterior(g,type,addCol){
   const goods=[0xd64545,0xf2b134,0x3aa655,0x2e7fc2,0xe8e3d8,0x8e5bb5,0xe06a9a];
-  if(type!=='home'){
+  if(type!=='home'&&type!=='club'){
     box(g,4.6,1.05,.9,woodMat,3.6,.53,2.6);
     box(g,4.8,.09,1.05,darkWoodMat,3.6,1.1,2.6);
     addCol(3.6,2.6,2.4,.55);
@@ -674,6 +723,31 @@ function furnishInterior(g,type,addCol){
     box(g,1.7,.55,2.6,new THREE.MeshStandardMaterial({color:0xd8e2ea,roughness:.95}),6.2,.4,2.2);
     box(g,1.7,.9,.18,darkWoodMat,6.2,.75,.95); addCol(6.2,2.2,.95,1.4);
     tableSet(g,2.6,2.4); addCol(2.6,2.4,1.1,.7);
+  }
+  if(type==='club'){
+    const stage=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.7,.35,36),
+      new THREE.MeshPhysicalMaterial({color:0x1b1030,roughness:.25,clearcoat:1,envMapIntensity:1.6}));
+    stage.position.set(-2.4,.18,-.4); stage.receiveShadow=true; g.add(stage);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(3.45,.07,10,48),
+      new THREE.MeshStandardMaterial({color:0xff2ea6,emissive:0xff2ea6,emissiveIntensity:2.4}));
+    ring.rotation.x=Math.PI/2; ring.position.set(-2.4,.38,-.4); g.add(ring);
+    box(g,4.8,1.1,1.0,darkWoodMat,4.8,.55,-3.8); addCol(4.8,-3.8,2.5,.6); // میز دی‌جی
+    box(g,2.2,.16,.8,steelMat,4.8,1.2,-3.8);
+    for(const sx of [3.2,6.4]){ box(g,.9,1.9,.9,new THREE.MeshStandardMaterial({color:0x14161a,roughness:.88}),sx,.95,-4.4); addCol(sx,-4.4,.55,.55);
+      const cone=new THREE.Mesh(new THREE.CircleGeometry(.34,24),
+        new THREE.MeshStandardMaterial({color:0x333a44,roughness:.6}));
+      cone.position.set(sx,1.25,-3.93); g.add(cone); }
+    const disco=new THREE.Mesh(new THREE.SphereGeometry(.55,24,18),
+      new THREE.MeshPhysicalMaterial({color:0xdfe8ff,roughness:.08,metalness:.9,clearcoat:1,envMapIntensity:2.4}));
+    disco.position.set(-2.4,3.25,-.4); g.add(disco); clubDisco=disco;
+    const cols=[0xff2ea6,0x22d3ee,0xfacc15,0x7c3aed];
+    cols.forEach((c,i)=>{ const l=new THREE.PointLight(c,0,18,1.8);
+      l.position.set(-5+i*2.2,3.1,-.4+(i%2?2.4:-2.4)); g.add(l); clubLights.push(l); });
+    const neon=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.5),
+      new THREE.MeshStandardMaterial({map:signTex('🎵 کلاب رقص 🎵','#3b0764','#f0abfc'),
+        emissive:0x86198f,emissiveIntensity:.9}));
+    neon.position.set(-1.6,2.75,-5.22); g.add(neon);
+    for(let i=0;i<5;i++) tableSet(g,-6.2+i*2.9,3.4);
   }
   for(const lx of [-4,0,4]){
     const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,22,16),
@@ -1043,6 +1117,39 @@ for(let i=0;i<46;i++){
   const ped={mesh,target:pedDestination(),heading:rnd()*Math.PI*2,
     speed:rr(1.05,2.15),phase:rnd()*9,fall:0,dodge:0,dodgeDir:1,cool:0,stuck:0,lastX:start.x,lastZ:start.z};
   scene.add(mesh); peds.push(ped);
+}
+
+/* رقصنده‌های کلاب رقص (بدون محتوای جنسی؛ فقط رقص و موسیقی) */
+const dancers=[];
+for(let i=0;i<8;i++){
+  const [sc,pc]=pick(pedCols), mesh=person(sc,pc);
+  const a=i/8*Math.PI*2;
+  mesh.position.set(84+Math.cos(a)*rr(1.2,2.4),.36,76-2.4+Math.sin(a)*rr(1.2,2.4));
+  mesh.rotation.y=rnd()*6.3; scene.add(mesh);
+  dancers.push({mesh,phase:rnd()*9,baseY:.36});
+}
+let clubBeatT=0, clubBeatN=0;
+function updateClub(dt,t,insideClub){
+  if(clubDisco) clubDisco.rotation.y+=dt*(insideClub?2.2:.4);
+  clubLights.forEach((l,i)=>{ l.intensity=insideClub?(26+22*Math.sin(t*6+i*1.7)):0; });
+  for(const d of dancers){
+    const u=d.mesh.userData,l=u.limbs,b=Math.sin(t*7+d.phase);
+    d.mesh.position.y=d.baseY+Math.abs(Math.sin(t*7+d.phase))*.16;
+    d.mesh.rotation.y+=dt*.7;
+    l.armL.shoulder.rotation.x=-2.6+b*.55; l.armR.shoulder.rotation.x=-2.6-b*.55;
+    l.armL.elbow.rotation.x=-.5-Math.abs(b)*.7; l.armR.elbow.rotation.x=-.5-Math.abs(b)*.7;
+    l.legL.hip.rotation.x=b*.35; l.legR.hip.rotation.x=-b*.35;
+    u.body.rotation.z=b*.1; u.body.rotation.y=b*.22; u.head.rotation.z=b*.12;
+  }
+  if(insideClub && started){
+    clubBeatT-=dt;
+    if(clubBeatT<=0){ clubBeatT=.42; clubBeatN++;
+      beep(clubBeatN%4===0?98:131,.16,'sine',.22);          // بیس
+      if(clubBeatN%2===0) beep(6200,.04,'square',.025);      // های‌هت
+      const notes=[523,587,659,784,659,587];
+      beep(notes[clubBeatN%notes.length],.18,'triangle',.07); // ملودی
+    }
+  }
 }
 
 /* ============ ماشین‌های ایرانی ============ */
@@ -1631,6 +1738,9 @@ function drawMinimap(px,pz){
   for(const c of cops){ if(c.mode==='off') continue;
     mm.fillStyle=Math.floor(performance.now()/300)%2?'#ff3040':'#3060ff';
     mm.beginPath(); mm.arc(ox+c.mesh.position.x*scale,ox+c.mesh.position.z*scale,6,0,7); mm.fill(); }
+  if(typeof remotePlayers!=='undefined') for(const rp of remotePlayers.values()){
+    mm.fillStyle='#22d3ee'; mm.beginPath();
+    mm.arc(ox+rp.mesh.position.x*scale,ox+rp.mesh.position.z*scale,6,0,7); mm.fill(); }
   mm.save();
   mm.translate(ox+px*scale,ox+pz*scale); mm.rotate(-heading);
   mm.fillStyle='#ffd166'; mm.strokeStyle='#111'; mm.lineWidth=2;
@@ -1689,16 +1799,44 @@ function pickFaVoice(){
   return faVoice;
 }
 if('speechSynthesis' in window){ pickFaVoice(); speechSynthesis.onvoiceschanged=pickFaVoice; }
+const TTS_URL='https://utsvimdvoubtaomocoex.supabase.co/functions/v1/tts';
+const TTS_KEY='sb_publishable_W2WlOhqkcY63ZmLnbB6AEw_5q3_-Tpb';
+const ttsCache=new Map(); let ttsAudio=null, ttsBusy=false;
+async function speakServerFa(clean,pitch){
+  if(ttsBusy) return; ttsBusy=true;
+  try{
+    let url=ttsCache.get(clean);
+    if(!url){
+      const ctrl=new AbortController(); const to=setTimeout(()=>ctrl.abort(),9000);
+      const r=await fetch(TTS_URL,{method:'POST',
+        headers:{'Content-Type':'application/json','apikey':TTS_KEY,'Authorization':'Bearer '+TTS_KEY},
+        body:JSON.stringify({text:clean.slice(0,180)}),signal:ctrl.signal});
+      clearTimeout(to);
+      if(!r.ok) throw new Error(r.status);
+      const blob=await r.blob();
+      if(!blob||blob.size<500) throw new Error('empty');
+      url=URL.createObjectURL(blob);
+      if(ttsCache.size>30) ttsCache.clear();
+      ttsCache.set(clean,url);
+    }
+    if(!voiceOn) return;
+    if(!ttsAudio) ttsAudio=new Audio();
+    ttsAudio.pause(); ttsAudio.src=url;
+    ttsAudio.playbackRate=pitch>1.1?1.12:.94;
+    await ttsAudio.play();
+  }catch(e){ /* آفلاین/خطا: فقط حباب فارسی می‌ماند */ }
+  finally{ ttsBusy=false; }
+}
 function speakFa(text,pitch=1){
-  if(!voiceOn||!('speechSynthesis' in window)) return;
-  // هر بار دوباره بررسی کن؛ صداها ممکن است دیر لود شوند
-  if(!pickFaVoice()) return; // صدای فارسی نیست => سکوت، فقط حباب
+  if(!voiceOn) return;
   // ایموجی و هر حرف انگلیسی/لاتین حذف می‌شود تا هیچ جمله انگلیسی گفته نشود
   const clean=String(text)
     .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'')
     .replace(/[A-Za-z]+/g,' ')
     .replace(/\s+/g,' ').trim();
   if(!clean||!/[؀-ۿ]/.test(clean)) return;
+  // اول صدای فارسی گوشی؛ اگر نبود، صدای سرور Arsin AI (فارسی واقعی)
+  if(!('speechSynthesis' in window) || !pickFaVoice()){ speakServerFa(clean,pitch); return; }
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(clean);
@@ -1711,9 +1849,9 @@ const voiceBtn=document.getElementById('voiceBtn');
 function renderVoiceBtn(){ voiceBtn.innerHTML=(voiceOn?'🔊':'🔇')+'<small>صدا</small>'; }
 voiceBtn.addEventListener('click',()=>{
   voiceOn=!voiceOn; localStorage.setItem('arsinVoice',voiceOn?'1':'0');
-  if(!voiceOn&&'speechSynthesis' in window) speechSynthesis.cancel();
+  if(!voiceOn){ if('speechSynthesis' in window) speechSynthesis.cancel(); if(ttsAudio) ttsAudio.pause(); }
   renderVoiceBtn();
-  toast(!voiceOn?'🔇 صدای مردم قطع شد':(pickFaVoice()?'🔊 صدای فارسی مردم روشن شد':'💬 صدای فارسی تو گوشی نیست؛ فقط حباب حرف می‌بینی'));
+  toast(!voiceOn?'🔇 صدای مردم قطع شد':'🔊 صدای فارسی مردم روشن شد');
 });
 renderVoiceBtn();
 const femaleNames=['مریم','زهرا','فاطمه','نگار','لیلا','مامان','سارا'];
@@ -1722,26 +1860,26 @@ function pitchFor(e){ return (e.role==='sara'||e.role==='mama'||femaleNames.incl
 function say(e,text,dur=3.2,voice=false){
   if(!e||!e.mesh) return;
   if(!e.bubble){
-    const c=document.createElement('canvas'); c.width=512; c.height=160;
+    const c=document.createElement('canvas'); c.width=1024; c.height=320;
     const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace;
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
     sp.scale.set(3.5,1.09,1); sp.position.y=2.85; sp.visible=false;
     e.mesh.add(sp); e.bubble={sp,c,tex};
   }
   const {c,tex,sp}=e.bubble, g=c.getContext('2d');
-  g.clearRect(0,0,512,160);
-  g.fillStyle='rgba(255,255,255,.96)';
-  g.beginPath(); g.roundRect(14,10,484,112,34); g.fill();
-  g.beginPath(); g.moveTo(232,118); g.lineTo(280,118); g.lineTo(256,152); g.closePath(); g.fill();
-  g.strokeStyle='rgba(20,30,50,.25)'; g.lineWidth=4;
-  g.beginPath(); g.roundRect(14,10,484,112,34); g.stroke();
-  g.fillStyle='#16202e'; g.font='bold 40px Tahoma'; g.textAlign='center'; g.textBaseline='middle';
+  g.clearRect(0,0,1024,320);
+  g.fillStyle='rgba(255,255,255,.97)';
+  g.beginPath(); g.roundRect(28,20,968,224,68); g.fill();
+  g.beginPath(); g.moveTo(464,236); g.lineTo(560,236); g.lineTo(512,304); g.closePath(); g.fill();
+  g.strokeStyle='rgba(20,30,50,.3)'; g.lineWidth=8;
+  g.beginPath(); g.roundRect(28,20,968,224,68); g.stroke();
+  g.fillStyle='#16202e'; g.font='bold 80px Tahoma, Arial'; g.textAlign='center'; g.textBaseline='middle';
   const words=text.split(' '); let line='',lines=[];
   for(const w of words){ if((line+' '+w).trim().length>20){ lines.push(line.trim()); line=w; } else line+=' '+w; }
   if(line.trim()) lines.push(line.trim());
   lines=lines.slice(0,2);
-  lines.forEach((l,i)=>g.fillText(l,256,lines.length===1?66:44+i*46));
-  tex.needsUpdate=true; sp.visible=true; e.bubbleT=dur;
+  lines.forEach((l,i)=>g.fillText(l,512,lines.length===1?132:88+i*92));
+  tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); tex.needsUpdate=true; sp.visible=true; e.bubbleT=dur;
   if(voice) speakFa(text,pitchFor(e));
 }
 const ambientLines=['امروز ارومیه چه هواییه! ☀️','بریم پارک ائل‌گلی؟ 🌳','دریاچه ارومیه رو دیدی؟ 🌊',
@@ -2005,7 +2143,7 @@ const camPos=new THREE.Vector3(0,9,30), camLook=new THREE.Vector3();
 let started=false, currentZone=null, steerSmooth=0;
 document.getElementById('playBtn').addEventListener('click',()=>{
   document.getElementById('start').style.display='none';
-  started=true; initAudio(); beep(880,.15);
+  started=true; initAudio(); beep(880,.15); connectOnline();
   toast('به ارومیه خوش اومدی! 🇮🇷');
 });
 
@@ -2032,6 +2170,133 @@ composer.addPass(new OutputPass());
 const speedFx=document.getElementById('speedFx');
 let frameEMA=1/60, adaptTimer=0, qualityStep=0;
 const clock=new THREE.Clock();
+
+/* ============ آنلاین با دوستان (Supabase Realtime) ============ */
+const remotePlayers=new Map();
+let onlineChan=null, onlineId=Math.random().toString(36).slice(2,10), onlineName='', onlineSendT=0;
+const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function cleanChat(t){ return String(t).slice(0,90)
+  .replace(/(کیر|کص|جنده|حرومزاده|مادرجنده|کسکش|بیناموس)/g,'***').trim(); }
+function onlineMsg(name,text,mine=false){
+  const box=document.getElementById('onlineMsgs'); if(!box) return;
+  const d=document.createElement('div');
+  d.textContent=(mine?'تو':name)+': '+text;
+  if(mine) d.style.color='#ffd166';
+  box.appendChild(d); while(box.children.length>40) box.firstChild.remove();
+  box.scrollTop=box.scrollHeight;
+}
+function remoteAvatar(id,name){
+  let rp=remotePlayers.get(id);
+  if(!rp){
+    const mesh=person(pick(pedCols)[0],0x2b3a55);
+    mesh.add(nameLabel(name||'دوست','#22d3ee'));
+    mesh.position.set(14,0,26); scene.add(mesh);
+    rp={mesh,name:name||'دوست',tx:14,tz:26,heading:0,phase:Math.random()*9,last:performance.now()};
+    remotePlayers.set(id,rp);
+    toast('👥 '+rp.name+' وارد شهر شد!');
+    onlineMsg('بازی',rp.name+' وارد شهر شد');
+  }
+  return rp;
+}
+function connectOnline(){
+  if(onlineChan) return;
+  onlineName=(document.getElementById('playerName').value||localStorage.getItem('arsinGtaName')||'آرسین').trim().slice(0,16)||'آرسین';
+  localStorage.setItem('arsinGtaName',onlineName);
+  // اتصال مستقیم WebSocket به Supabase Realtime (بدون کتابخانه خارجی)
+  const KEY='sb_publishable_W2WlOhqkcY63ZmLnbB6AEw_5q3_-Tpb';
+  let ws, ref=0, hb=null, joined=false;
+  const sendRaw=o=>{ try{ ws.send(JSON.stringify(o)); }catch(e){} };
+  const chan={
+    send(msg){ if(joined) sendRaw({topic:'realtime:arsin-gta-urmia',event:'broadcast',
+      payload:{type:'broadcast',event:msg.event,payload:msg.payload},ref:String(++ref)}); }
+  };
+  onlineChan=chan;
+  try{
+    ws=new WebSocket('wss://utsvimdvoubtaomocoex.supabase.co/realtime/v1/websocket?apikey='+KEY+'&vsn=1.0.0');
+  }catch(e){ onlineChan=null; toast('آنلاین وصل نشد 🌐'); return; }
+  ws.onopen=()=>{
+    sendRaw({topic:'realtime:arsin-gta-urmia',event:'phx_join',ref:String(++ref),payload:{
+      config:{broadcast:{ack:false,self:false},presence:{key:onlineId},private:false},
+      access_token:KEY}});
+    hb=setInterval(()=>sendRaw({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)}),25000);
+  };
+  ws.onmessage=ev=>{
+    let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
+    if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok'&&!joined){
+      joined=true;
+      sendRaw({topic:'realtime:arsin-gta-urmia',event:'presence',ref:String(++ref),
+        payload:{type:'presence',event:'track',payload:{name:onlineName,at:Date.now()}}});
+      toast('👥 آنلاین شدی '+onlineName+'! دوستات رو صدا کن');
+      onlineMsg('بازی','وصل شدی؛ هرکی لینک بازی رو باز کنه اینجا می‌بینیش');
+      return;
+    }
+    if(m.event==='broadcast'&&m.payload){
+      const payload=m.payload.payload||{};
+      if(!payload.id||payload.id===onlineId) return;
+      if(m.payload.event==='pos'){
+        const rp=remoteAvatar(payload.id,payload.name);
+        rp.tx=payload.x; rp.tz=payload.z; rp.heading=payload.h; rp.last=performance.now();
+        rp.mesh.visible=true;
+        document.getElementById('onlineCount').textContent=faNum(remotePlayers.size+1)+' نفر';
+      }else if(m.payload.event==='chat'){
+        const rp=remoteAvatar(payload.id,payload.name);
+        onlineMsg(payload.name,cleanChat(payload.text));
+        say({mesh:rp.mesh,name:payload.name,role:'friend',bubbleT:0},cleanChat(payload.text),3.4,true);
+      }
+    }
+    if(m.event==='presence_state'&&m.payload){
+      document.getElementById('onlineCount').textContent=
+        faNum(Object.keys(m.payload).length)+' نفر';
+    }
+    if(m.event==='presence_diff'&&m.payload&&m.payload.leaves){
+      for(const key of Object.keys(m.payload.leaves)){
+        const rp=remotePlayers.get(key);
+        if(rp){ scene.remove(rp.mesh); remotePlayers.delete(key); onlineMsg('بازی',rp.name+' رفت'); }
+      }
+    }
+  };
+  ws.onclose=()=>{ joined=false; if(hb) clearInterval(hb); onlineChan=null; };
+  ws.onerror=()=>{ try{ws.close();}catch(e){} };
+}
+function updateOnline(dt,t){
+  for(const [id,rp] of remotePlayers){
+    const dx=rp.tx-rp.mesh.position.x, dz=rp.tz-rp.mesh.position.z;
+    const d=Math.hypot(dx,dz);
+    rp.mesh.position.x+=dx*Math.min(1,dt*7); rp.mesh.position.z+=dz*Math.min(1,dt*7);
+    rp.mesh.rotation.y=rp.heading;
+    animateWalk(rp.mesh,t+rp.phase,d>.25?1:0);
+    if(rp.bubbleT>0){ rp.bubbleT-=dt; if(rp.bubble&&rp.bubbleT<=0) rp.bubble.sp.visible=false; }
+    if(performance.now()-rp.last>12000){ scene.remove(rp.mesh); remotePlayers.delete(id); }
+  }
+  if(!onlineChan||!started) return;
+  onlineSendT-=dt;
+  if(onlineSendT<=0){
+    onlineSendT=.16;
+    const f=driving?driving.mesh.position:player.position;
+    onlineChan.send({type:'broadcast',event:'pos',
+      payload:{id:onlineId,name:onlineName,x:+f.x.toFixed(1),z:+f.z.toFixed(1),h:+heading.toFixed(2)}});
+  }
+}
+const onlinePanel=document.getElementById('onlinePanel');
+document.getElementById('onlineBtn').addEventListener('click',()=>{
+  const open=onlinePanel.style.display!=='block';
+  onlinePanel.style.display=open?'block':'none';
+  if(open) connectOnline();
+});
+function sendOnlineChat(){
+  const inp=document.getElementById('onlineInput');
+  const text=cleanChat(inp.value); if(!text) return;
+  inp.value=''; onlineMsg(onlineName,text,true);
+  say({mesh:player,name:onlineName,role:'me',bubbleT:0},text,3,false);
+  if(onlineChan) onlineChan.send({type:'broadcast',event:'chat',
+    payload:{id:onlineId,name:onlineName,text}});
+  else connectOnline();
+}
+document.getElementById('onlineSend').addEventListener('click',sendOnlineChat);
+document.getElementById('onlineInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter') sendOnlineChat(); e.stopPropagation(); });
+document.getElementById('playerName').value=localStorage.getItem('arsinGtaName')||'';
+
 function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
@@ -2204,6 +2469,8 @@ function animate(){
     il.light.intensity=Math.hypot(focus.x-il.x,focus.z-il.z)<42?55:0;
   const zone=!driving?enterableZones.find(z=>
     Math.abs(player.position.x-z.x)<z.hw && Math.abs(player.position.z-z.z)<z.hd):null;
+  updateClub(dt,t,!!zone&&zone.name==='کلاب رقص');
+  updateOnline(dt,t);
   const inside=!!zone;
   if(started && zone && currentZone!==zone.name){ currentZone=zone.name; toast('وارد '+zone.name+' شدی 🏠'); beep(740,.12); }
   if(started && !zone && currentZone){ currentZone=null; toast('از ساختمان اومدی بیرون 🚶'); }
@@ -2239,7 +2506,7 @@ function animate(){
     adaptTimer=0;
     if(frameEMA>.024 && qualityStep<2){
       qualityStep++;
-      const pr=[Math.min(devicePixelRatio,IS_MOBILE?1.35:2),1.15,1][qualityStep];
+      const pr=[Math.min(devicePixelRatio,IS_MOBILE?1.6:2),1.3,1.05][qualityStep];
       renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
       composer.setSize(innerWidth,innerHeight);
       if(qualityStep===2) bloom.enabled=false;
