@@ -75,6 +75,20 @@
     font-weight:900;font-size:14px;cursor:pointer;color:#111}
   #callBtn{background:#1f9d55;color:#fff}
   #talkBtn{display:none;background:rgba(31,157,85,.75)}
+  #taxiBtn{background:rgba(180,140,0,.75)}
+  #taxiPanel{position:fixed;z-index:45;inset:auto 12px calc(104px + env(safe-area-inset-bottom)) 12px;max-width:460px;margin:auto;
+    background:rgba(10,16,32,.95);border:1px solid rgba(255,209,102,.45);border-radius:20px;padding:12px;display:none;flex-direction:column;gap:9px;
+    box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  #taxiPanel.open{display:flex}
+  #taxiHead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px}
+  #taxiHead button{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+  #taxiSearch{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;
+    padding:10px 15px;font-family:inherit;font-size:14px;outline:none}
+  #taxiList{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow-y:auto;max-height:44vh;padding:2px}
+  .taxiDest{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:13px;
+    padding:10px 6px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .taxiDest:active{background:rgba(255,209,102,.75);color:#111}
+  #taxiStatus{font-size:13px;color:#ffd166;text-align:center;min-height:18px}
   #fightBtn{background:rgba(160,40,40,.65)}
   #wanted{top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
     font-size:27px;letter-spacing:5px;color:#ffd166;text-shadow:0 2px 10px #000,0 0 18px rgba(255,60,60,.8);
@@ -96,7 +110,7 @@
     .btn{width:56px;height:56px;font-size:21px}
     .btn.big{width:68px;height:68px;font-size:25px}
     .actions{bottom:calc(94px + env(safe-area-inset-bottom))}
-    .actions .btn{width:48px;height:48px;font-size:18px}
+    .actions{gap:4px} .actions .btn{width:42px;height:42px;font-size:16px} .actions .btn small{font-size:7px}
     #speed{bottom:calc(158px + env(safe-area-inset-bottom));left:10px;padding:5px 8px;font-size:11px}
     #speed b{font-size:21px}
     #toast{white-space:normal;width:92vw;font-size:15px}
@@ -116,7 +130,7 @@
     .btn.big{width:62px;height:62px;font-size:23px}
     .steer,.pedals{bottom:calc(10px + env(safe-area-inset-bottom))}
     .actions{bottom:calc(84px + env(safe-area-inset-bottom))}
-    .actions .btn{width:44px;height:44px;font-size:17px}
+    .actions{gap:4px} .actions .btn{width:40px;height:40px;font-size:15px} .actions .btn small{font-size:7px}
     #speed{bottom:calc(140px + env(safe-area-inset-bottom));left:10px;padding:4px 7px;font-size:11px}
     #speed b{font-size:19px}
     #social{bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -150,6 +164,7 @@
   <div class="cluster actions">
     <button class="btn" id="fightBtn">👊<small>دعوا</small></button>
     <button class="btn" id="voiceBtn">🔊<small>صدا</small></button>
+    <button class="btn" id="taxiBtn">🚕<small>تاکسی</small></button>
     <button class="btn" id="phoneBtn">📱<small>گوشی</small></button>
     <button class="btn" id="onlineBtn">👥<small>آنلاین</small></button>
     <button class="btn" id="talkBtn">💬<small>حرف بزن</small></button>
@@ -171,6 +186,12 @@
     <button id="onlineSend" style="font-family:inherit;font-weight:900;border:0;border-radius:10px;padding:9px 12px;background:#ffb703">بفرست</button>
   </div>
 </div>
+<div id="taxiPanel">
+  <div id="taxiHead"><span>🚕 تاکسی ارومیه — کجا می‌ری؟</span><button id="taxiClose">✕</button></div>
+  <input id="taxiSearch" placeholder="محله رو جستجو کن... (مثلاً درستکار)">
+  <div id="taxiList"></div>
+  <div id="taxiStatus"></div>
+</div>
 <div id="social">
   <div id="socialHead"><span id="socialTitle">📱 گوشی آرسین</span><button id="socialClose">✕</button></div>
   <div id="contacts"></div>
@@ -185,12 +206,12 @@
 
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
-  <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، محله‌های دانشکده، استادان، شیخ‌تپه، ساحلی و خانه‌های مسکونی واقعی‌تر.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
+  <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
      پیاده بگرد، سوار ماشین شو، داخل مغازه‌ها و خانه برو و به حلقه‌های سبز برس تا امتیاز بگیری!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
-  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا<br>با مامان و بابا تو خونه استادان حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
+  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • X تاکسی<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️<br>داده نقشه: © OpenStreetMap contributors</div>
 </div>
 
 <script type="module">
@@ -233,7 +254,37 @@ const DIAG_ROADS=[
   {name:'بلوار والفجر',x1:-38,z1:82,x2:104,z2:56,w:18,col:'#0e4d6e',trade:['کافه ساحلی','رستوران','هتل','بستنی‌فروشی','آبمیوه']},
   {name:'بلوار امام علی',x1:-116,z1:95,x2:-198,z2:154,w:18,col:'#334155',trade:['سوپرمارکت','نانوایی','رستوران','داروخانه']},
   {name:'بلوار مولوی',x1:-85,z1:72,x2:-85,z2:198,w:17,col:'#475569',trade:['سوپرمارکت','نانوایی','داروخانه','رستوران','میوه‌فروشی']},
-  {name:'بلوار حسنی',x1:-143,z1:28,x2:-143,z2:104,w:15,col:'#581c87',trade:['کافه','قنادی','بوتیک','رستوران','داروخانه']}];
+  {name:'بلوار حسنی',x1:-143,z1:28,x2:-143,z2:104,w:15,col:'#581c87',trade:['کافه','قنادی','بوتیک','رستوران','داروخانه']},
+  // جنوب مرکز: درستکار از فضلا و دانشکده و مولوی می‌گذرد؛ رودکی از چهارراه درستکار تا فلکه رودکی
+  {name:'بلوار درستکار',x1:-60,z1:54,x2:-104,z2:172,w:18,col:'#0f766e',trade:['رستوران','کافه','بوتیک','سوپرمارکت','داروخانه','قنادی']},
+  {name:'خیابان فضلا ۱',x1:-84,z1:92,x2:-120,z2:126,w:13,col:'#0f766e',trade:['رستوران','کافه','سوپرمارکت','نانوایی']},
+  {name:'خیابان فضلا ۲',x1:-76,z1:112,x2:-114,z2:148,w:13,col:'#115e59',trade:['رستوران امین','تالار وحدت','کافه','داروخانه']},
+  {name:'بلوار رودکی',x1:-88,z1:132,x2:-198,z2:180,w:17,col:'#7c2d12',trade:['سوپرمارکت','ادویه‌فروشی','چای و برنج','نانوایی','داروخانه','رستوران']},
+  {name:'خیابان امام رضا ۱',x1:-50,z1:94,x2:-96,z2:150,w:15,col:'#9a3412',trade:['سوپرمارکت','رستوران','داروخانه','میوه‌فروشی']},
+  {name:'بلوار عدالت',x1:-96,z1:150,x2:-38,z2:198,w:16,col:'#334155',trade:['سوپرمارکت','کافه','رستوران','داروخانه']},
+  {name:'خیابان راهنمایی',x1:-116,z1:116,x2:-60,z2:170,w:14,col:'#475569',trade:['باشگاه ورزشی','سوپرمارکت','نانوایی','کافه']},
+  {name:'خیابان فارابی',x1:-34,z1:160,x2:-94,z2:134,w:14,col:'#155e75',trade:['داروخانه','کلینیک','سوپرمارکت','رستوران']},
+  {name:'خیابان امین',x1:-85,z1:130,x2:-130,z2:102,w:14,col:'#581c87',trade:['سوپرمارکت','کافه','نانوایی','بوتیک']},
+  {name:'بلوار جام‌جم',x1:-150,z1:86,x2:-212,z2:172,w:17,col:'#1d4ed8',trade:['سوپرمارکت','کافه','رستوران','داروخانه','بوتیک']},
+  {name:'بلوار باهنر',x1:-150,z1:86,x2:-88,z2:-112,w:17,col:'#155e75',trade:['رستوران','سوپرمارکت','داروخانه','کافه','موبایل']},
+  {name:'بلوار سربازان گمنام (برق)',x1:-126,z1:8,x2:-68,z2:-98,w:16,col:'#b45309',trade:['درمانگاه','ساختمان پزشکان','بانک','داروخانه','باشگاه ورزشی']},
+  {name:'بلوار ورزش',x1:-114,z1:-34,x2:-72,z2:-120,w:16,col:'#166534',trade:['ورزشگاه غدیر','استخر هفت تیر','ساختمان پزشکان','مرکز خرید ژابیز','داروخانه']},
+  {name:'بلوار شورا',x1:-143,z1:56,x2:-98,z2:-20,w:15,col:'#713f12',trade:['سوپرمارکت','رستوران','کافه','داروخانه']},
+  {name:'خیابان ارتش',x1:-104,z1:-2,x2:-64,z2:-94,w:15,col:'#374151',trade:['سوپرمارکت','داروخانه','رستوران','موبایل']},
+  {name:'خیابان معلم',x1:-172,z1:32,x2:-126,z2:84,w:14,col:'#475569',trade:['مدرسه','سوپرمارکت','نانوایی','کتاب‌فروشی']},
+  {name:'خیابان آهندوست ـ عمار ـ سلطانی',x1:-178,z1:72,x2:-108,z2:-8,w:15,col:'#581c87',trade:['سوپرمارکت','کافه','داروخانه','رستوران']},
+  {name:'بلوار سعدی',x1:-22,z1:130,x2:64,z2:180,w:16,col:'#831843',trade:['بوتیک','کافه','قنادی','رستوران','سوپرمارکت']},
+  {name:'خیابان فردوسی',x1:16,z1:90,x2:92,z2:152,w:15,col:'#155e75',trade:['بیمارستان میلاد','داروخانه','رستوران','سوپرمارکت']},
+  {name:'بلوار بهداری ـ میرداماد',x1:30,z1:148,x2:122,z2:198,w:16,col:'#0e7490',trade:['داروخانه','کلینیک','سوپرمارکت','نانوایی','میوه‌فروشی']},
+  {name:'خیابان بعثت (عسگرآبادی)',x1:-30,z1:-2,x2:46,z2:-40,w:14,col:'#92400e',trade:['بازار','فرش‌فروشی','مسگری','خشکبار','پوشاک']},
+  {name:'خیابان باکری',x1:-64,z1:18,x2:-4,z2:54,w:14,col:'#713f12',trade:['بیمارستان عارفیان','داروخانه','سوپرمارکت','رستوران']},
+  {name:'خیابان طالقانی',x1:-90,z1:-26,x2:-26,z2:-80,w:14,col:'#7c2d12',trade:['سوپرمارکت','نانوایی','داروخانه','میوه‌فروشی']},
+  {name:'خیابان مدنی',x1:-60,z1:-56,x2:20,z2:-106,w:14,col:'#475569',trade:['سوپرمارکت','نانوایی','داروخانه','رستوران']},
+  {name:'خیابان بنی‌هاشم (باغمیشه)',x1:26,z1:-22,x2:106,z2:-90,w:15,col:'#14532d',trade:['مصلی','سوپرمارکت','میوه‌فروشی','نانوایی']},
+  {name:'خیابان شیخ شلتوت (دیک‌قالا)',x1:70,z1:-94,x2:154,z2:-152,w:15,col:'#374151',trade:['سوپرمارکت','نانوایی','داروخانه','رستوران']},
+  {name:'خیابان گلستان',x1:38,z1:-68,x2:114,z2:-120,w:14,col:'#166534',trade:['سوپرمارکت','کافه','نانوایی','میوه‌فروشی']},
+  {name:'بلوار رسالت',x1:52,z1:-134,x2:144,z2:-76,w:16,col:'#334155',trade:['سوپرمارکت','رستوران','داروخانه','موبایل']},
+  {name:'بلوار ولایت',x1:96,z1:-30,x2:172,z2:-96,w:16,col:'#1e3a8a',trade:['سوپرمارکت','رستوران','داروخانه','کافه']}];
 function distToSeg(x,z,r){
   const dx=r.x2-r.x1,dz=r.z2-r.z1,L2=dx*dx+dz*dz;
   const t=Math.max(0,Math.min(1,((x-r.x1)*dx+(z-r.z1)*dz)/L2));
@@ -252,9 +303,49 @@ const NEIGHBORHOODS=[
   {name:'مولوی',x:-86,z:112,type:'apartment'},{name:'شیخ‌تپه',x:-14,z:120,type:'house'},
   {name:'آزادگان',x:-10,z:116,type:'mixed'},{name:'ساحلی ـ پرواز',x:54,z:36,type:'house'},
   {name:'البرز',x:48,z:112,type:'house'},{name:'ساوالان',x:88,z:76,type:'house'},
-  {name:'شهرک فرهنگیان',x:-202,z:26,type:'apartment'},{name:'گلشهر',x:-206,z:148,type:'apartment'},
+  {name:'شهرک فرهنگیان',x:-202,z:26,type:'apartment'},{name:'گلشهر ۱',x:-206,z:138,type:'apartment'},
   {name:'ولیعصر',x:-34,z:-62,type:'mixed'},{name:'دخانیات ـ کشتارگاه',x:-88,z:-78,type:'mixed'},
-  {name:'شهرک دانشگاه',x:-190,z:104,type:'apartment'},{name:'آهندوست',x:-178,z:72,type:'house'}];
+  {name:'شهرک دانشگاه',x:-190,z:104,type:'apartment'},{name:'آهندوست',x:-178,z:72,type:'house'},
+  // درستکار و جنوب مرکز و بقیه محله‌های مهم شهر
+  {name:'درستکار',x:-88,z:118,type:'apartment'},{name:'فضلا',x:-104,z:106,type:'apartment'},
+  {name:'امام رضا',x:-70,z:124,type:'apartment'},{name:'عدالت',x:-66,z:178,type:'apartment'},
+  {name:'رودکی',x:-144,z:164,type:'apartment'},{name:'شهرک پرواز',x:-152,z:184,type:'apartment'},
+  {name:'شهرک فرشته',x:-116,z:196,type:'apartment'},{name:'راهنمایی',x:-90,z:150,type:'mixed'},
+  {name:'فارابی',x:-60,z:152,type:'mixed'},{name:'امین',x:-110,z:114,type:'apartment'},
+  {name:'فدک',x:-118,z:138,type:'apartment'},{name:'جام‌جم',x:-184,z:130,type:'apartment'},
+  {name:'گلشهر ۲',x:-214,z:168,type:'apartment'},{name:'پل قویون',x:-152,z:84,type:'apartment'},
+  {name:'بدیعی',x:-170,z:106,type:'apartment'},{name:'کوی کهرم',x:-166,z:60,type:'house'},
+  {name:'معلم',x:-150,z:52,type:'apartment'},{name:'آلتمیش‌تنف',x:-146,z:32,type:'mixed'},
+  {name:'عمار',x:-130,z:16,type:'mixed'},{name:'شورا',x:-120,z:16,type:'mixed'},
+  {name:'پنجراه',x:-106,z:-4,type:'mixed'},{name:'آپادانا',x:-94,z:-52,type:'apartment'},
+  {name:'برق',x:-84,z:-74,type:'mixed'},{name:'ورزش',x:-94,z:-82,type:'mixed'},
+  {name:'ارتش',x:-82,z:-48,type:'mixed'},{name:'سعدی',x:16,z:148,type:'apartment'},
+  {name:'فردوسی',x:54,z:120,type:'apartment'},{name:'بهداری',x:30,z:160,type:'apartment'},
+  {name:'شهرک بهداری',x:66,z:180,type:'apartment'},{name:'آزادگان ۱',x:-30,z:164,type:'mixed'},
+  {name:'آزادگان ۲',x:34,z:192,type:'apartment'},{name:'امام‌زاده',x:4,z:132,type:'mixed'},
+  {name:'میثم',x:26,z:86,type:'mixed'},{name:'ارشلو',x:20,z:58,type:'house'},
+  {name:'مافی',x:94,z:30,type:'mixed'},{name:'ریحان‌آباد',x:120,z:-16,type:'mixed'},
+  {name:'براعتی',x:78,z:98,type:'mixed'},{name:'شهرک ایثار',x:150,z:152,type:'apartment'},
+  {name:'شهرک اندیشه',x:106,z:180,type:'apartment'},{name:'شهرک شاهد',x:134,z:118,type:'apartment'},
+  {name:'گلمان',x:130,z:198,type:'mixed'},{name:'بالانج',x:186,z:98,type:'house'},
+  {name:'شهرک امیریه',x:170,z:70,type:'apartment'},{name:'رسالت',x:98,z:-106,type:'mixed'},
+  {name:'ولایت',x:144,z:-46,type:'mixed'},{name:'دیک‌قالا',x:106,z:-124,type:'mixed'},
+  {name:'باغمیشه ـ بنی‌هاشم',x:66,z:-60,type:'mixed'},{name:'شهرک ولیعصر',x:-54,z:-150,type:'apartment'},
+  {name:'شهرک فجر',x:-174,z:-36,type:'apartment'},{name:'طرزیلو',x:-198,z:-18,type:'mixed'},
+  {name:'قهوه‌قاباغی',x:-188,z:8,type:'mixed'},{name:'باغچاباشی',x:-192,z:46,type:'mixed'},
+  {name:'موتورباشی',x:-26,z:-144,type:'mixed'},{name:'توپراق‌قلعه',x:-6,z:-166,type:'mixed'},
+  {name:'بند',x:-214,z:192,type:'house'},{name:'سومون‌آباد',x:-36,z:106,type:'mixed'},
+  // محله‌های قدیمی هسته تاریخی
+  {name:'بازارباش',x:-48,z:6,type:'old'},{name:'یوردشاه',x:-80,z:18,type:'old'},
+  {name:'هزاران',x:-56,z:-16,type:'old'},{name:'دلگشا',x:-44,z:-34,type:'old'},
+  {name:'تندیرچیلر',x:10,z:-20,type:'old'},{name:'شورشورا',x:24,z:4,type:'old'},
+  {name:'جارچی‌باشی',x:-38,z:30,type:'old'},{name:'آغداش',x:-58,z:-54,type:'old'},
+  {name:'درویشلر',x:-74,z:-38,type:'old'},{name:'نووگئچر',x:-68,z:-10,type:'old'},
+  {name:'حافظ',x:-70,z:0,type:'old'},{name:'عسگرخان',x:-94,z:-24,type:'old'},
+  {name:'دوققوز پله',x:-86,z:-36,type:'old'},{name:'هفت آسیاب',x:-18,z:-84,type:'old'},
+  {name:'دوه‌چیلر',x:2,z:-36,type:'old'},{name:'دره‌چایی',x:-106,z:-98,type:'old'},
+  {name:'سویوق‌بولاق',x:-18,z:-54,type:'old'},{name:'بعثت',x:6,z:-26,type:'old'},
+  {name:'طالقانی',x:-62,z:-66,type:'old'},{name:'مدنی',x:-30,z:-72,type:'old'}];
 function nearestNeighborhood(x,z){
   let best=NEIGHBORHOODS[0],bd=1e18;
   for(const n of NEIGHBORHOODS){ const d=(x-n.x)*(x-n.x)+(z-n.z)*(z-n.z); if(d<bd){bd=d;best=n;} }
@@ -265,12 +356,22 @@ const ALLEYS_V = [-156,-80,-15,53,128];
 const ALLEYS_H = [-148,-77,-7,50,141];
 const PARK = {x:41,z:61,hw:29,hd:34}; // پارک ائللر باغی، شرق مرکز و کنار شهرچای/والفجر
 const PARK2 = {x:-116,z:95,hw:21,hd:18}; // پارک دانشجو (گوللر باغی)، جنوب‌غرب مرکز
+const PARK3 = {x:-118,z:122,hw:15,hd:11}; // پارک صفایی، کنار بلوار درستکار در محله مولوی
+const EXTRA_PARKS=[
+  {name:'پارک صفایی',...PARK3},{name:'پارک گلشهر',x:-200,z:154,hw:14,hd:11},
+  {name:'پارک فرهنگ',x:-190,z:44,hw:13,hd:10},{name:'پارک جنگلی',x:154,z:-166,hw:18,hd:13},
+  {name:'پارک آزادگان',x:-8,z:164,hw:13,hd:9},{name:'پارک بهداری',x:48,z:162,hw:12,hd:9},
+  {name:'پارک میثم',x:38,z:94,hw:11,hd:8},{name:'جویزلی باغ',x:118,z:-110,hw:12,hd:9},
+  {name:'پارک رودکی',x:-160,z:172,hw:12,hd:9},{name:'پارک سعدی',x:26,z:162,hw:11,hd:8}];
 const SQUARE = {x:-78,z:28,r:25};        // میدان انقلاب (ایالت)
 const LANDMARK_ZONES=[[-96,12,17,11],[-62,52,13,11],[-45,-2,22,16],[-30,-14,11,11],[-38,14,11,11],[-66,24,10,10],[-36,31,10,10],
-  [-73,63,13,11],[90,54,14,11],[-158,78,17,13],[-132,-18,15,11],[-37,-13,16,16],[-58,34,15,15],[24,71,14,14],[-85,185,15,15]];
+  [-73,63,13,11],[90,54,14,11],[-158,78,17,13],[-132,-18,15,11],[-37,-13,16,16],[-58,34,15,15],[24,71,14,14],[-85,185,15,15],
+  [-78,108,13,13],[-108,128,13,11],[-72,150,14,11],[64,126,14,11],[-52,84,13,11],[-102,-66,13,11],[-84,-92,17,12],
+  [-150,86,14,14],[-92,142,14,14],[-144,164,14,14],[96,-76,15,12],[-210,188,16,12]];
 const inPark=(x,z,m=0)=>Math.abs(x-PARK.x)<PARK.hw+m && Math.abs(z-PARK.z)<PARK.hd+m;
 const inSquare=(x,z,m=0)=>Math.hypot(x-SQUARE.x,z-SQUARE.z)<SQUARE.r+m;
 const inPark2=(x,z,m=0)=>Math.abs(x-PARK2.x)<PARK2.hw+m && Math.abs(z-PARK2.z)<PARK2.hd+m;
+const inExtraPark=(x,z,m=0)=>EXTRA_PARKS.some(P=>Math.abs(x-P.x)<P.hw+m && Math.abs(z-P.z)<P.hd+m);
 let seed = 7;
 const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
 const rr = (a,b) => a + rnd()*(b-a);
@@ -461,8 +562,11 @@ const grassN=derivedMap(grassTex,'normal',1.4), grassR=derivedMap(grassTex,'roug
 const facadeN=facades.map(t=>derivedMap(t,'normal',1.5));
 const facadeR=facades.map(t=>derivedMap(t,'rough',.9));
 const facadeAO=facades.map(t=>derivedMap(t,'ao',1.1));
-function signTex(text, bg='#14532d', fg='#fff'){
-  return makeTex(1024,256,(g,w,h)=>{
+const signTexCache={};
+function signTex(text, bg='#14532d', fg='#fff', small=false){
+  const key=text+'|'+bg+'|'+fg+'|'+small;
+  if(signTexCache[key]) return signTexCache[key];
+  const tex=makeTex(small?512:1024,small?128:256,(g,w,h)=>{
     const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,bg); gr.addColorStop(1,'#0b1220');
     g.fillStyle=gr; g.fillRect(0,0,w,h);
     g.strokeStyle=fg; g.lineWidth=10; g.strokeRect(14,14,w-28,h-28);
@@ -472,6 +576,7 @@ function signTex(text, bg='#14532d', fg='#fff'){
     g.shadowColor='rgba(0,0,0,.55)'; g.shadowBlur=6; g.shadowOffsetY=4;
     g.fillText(text, w/2, h/2+4);
   });
+  signTexCache[key]=tex; return tex;
 }
 
 /* ============ آسمان، کوه، دریاچه ============ */
@@ -606,6 +711,15 @@ park2Ground.receiveShadow=true; scene.add(park2Ground);
 const park2Sign=new THREE.Mesh(new THREE.PlaneGeometry(15,3),
   new THREE.MeshStandardMaterial({map:signTex('پارک دانشجو (گوللر باغی)','#14532d'),side:THREE.DoubleSide}));
 park2Sign.position.set(PARK2.x,3.6,PARK2.z-PARK2.hd-2); scene.add(park2Sign);
+for(const P of EXTRA_PARKS){
+  const pg=new THREE.Mesh(new THREE.PlaneGeometry(P.hw*2,P.hd*2),
+    new THREE.MeshStandardMaterial({map:grassTex,normalMap:grassN,aoMap:grassAO,roughness:1}));
+  pg.rotation.x=-Math.PI/2; pg.position.set(P.x,.088,P.z); pg.receiveShadow=true; scene.add(pg);
+  strip(4,P.hd*2,P.x,P.z,true,walkMat,.112); strip(4,P.hw*2,P.x,P.z,false,walkMat,.116);
+  const ps=new THREE.Mesh(new THREE.PlaneGeometry(13,2.6),
+    new THREE.MeshStandardMaterial({map:signTex(P.name,'#14532d','#fff',true),side:THREE.DoubleSide}));
+  ps.position.set(P.x,3.4,P.z-P.hd-2); scene.add(ps);
+}
 // رودخانه شهرچای: از جنوب‌غرب شهر به گوللر باغی، جنوب مرکز، ائللر باغی و شرق می‌رود
 const riverMat=new THREE.MeshPhysicalMaterial({color:0x2e86b8,roughness:.08,metalness:.12,transparent:true,opacity:.88,clearcoat:1,envMapIntensity:1.7});
 const RIVER=[[-232,166],[-174,132],[-116,104],[-62,96],[-8,88],[41,78],[96,64],[154,52],[224,42]];
@@ -668,7 +782,7 @@ const ENTERABLE_SPOTS=[
   {name:'داروخانه مدرس',type:'pharmacy',x:-112,z:-88,face:1,col:'#155e75'},
   {name:'کبابی ائللر باغی',type:'kabab',x:80,z:61,face:-1,col:'#7c2d12'},
   {name:'چایخانه بازار',type:'tea',x:-18,z:18,face:-1,col:'#581c87'},
-  {name:'خانه ما ـ استادان',type:'home',x:-108,z:82,face:-1,col:'#713f12'},
+  {name:'خانه ما ـ درستکار',type:'home',x:-66,z:128,face:-1,col:'#0f766e'},
   {name:'کلاب رقص آزادگان',type:'club',x:35,z:152,face:-1,col:'#6d28d9'},
 ];
 const doors=[], interiorLights=[], enterableZones=[];
@@ -757,7 +871,7 @@ for(let gx=-HALF+24; gx<HALF-18; gx+=26) for(let gz=-HALF+24; gz<HALF-18; gz+=26
   if(ROADS_H.some(r=>Math.abs(gz-r.p)<r.w/2+13)) continue;
   if(ALLEYS_V.some(p=>Math.abs(gx-p)<11)||ALLEYS_H.some(p=>Math.abs(gz-p)<11)) continue;
   if(DIAG_ROADS.some(r=>distToSeg(gx,gz,r)<r.w/2+13)) continue;
-  if(inPark(gx,gz,14)||inPark2(gx,gz,10)||inSquare(gx,gz,12)||gx>188) continue;
+  if(inPark(gx,gz,14)||inPark2(gx,gz,10)||inExtraPark(gx,gz,9)||inSquare(gx,gz,12)||gx>188) continue;
   if(LANDMARK_ZONES.some(L=>Math.abs(gx-L[0])<L[2]+8&&Math.abs(gz-L[1])<L[3]+8)) continue;
   if(ENTERABLE_SPOTS.some(e=>Math.abs(gx-e.x)<24 && Math.abs(gz-e.z)<24)) continue;
   if(rnd()<.14) continue;
@@ -1025,9 +1139,39 @@ landmark('موزه تاریخ طبیعی',90,54,19,13,10,0xd8e2ea,'#14532d');
 landmark('پردیس شهر دانشگاه ارومیه',-158,78,24,15,12,0xd8e2ea,'#1e3a8a');
 landmark('بیمارستان امام خمینی',-132,-18,21,14,15,0xf0f4f6,'#155e75');
 landmark('هتل ساحل ـ والفجر',58,42,18,13,16,0xe8e0d0,'#0e4d6e');
+landmark('برج درستکار',-78,108,16,16,52,0xe8e2d4,'#0f766e');
+landmark('تالار وحدت ارشاد',-108,128,18,13,12,0xd8cfc0,'#581c87');
+landmark('بیمارستان امام رضا',-72,150,20,14,18,0xf0f4f6,'#155e75');
+landmark('بیمارستان میلاد',64,126,19,14,17,0xeef4f6,'#155e75');
+landmark('بیمارستان شمس',-52,84,18,13,15,0xf0f4f6,'#155e75');
+landmark('بیمارستان آذربایجان',-102,-66,18,13,15,0xeef4f6,'#155e75');
+landmark('بیمارستان مطهری',-30,72,17,13,14,0xf0f4f6,'#155e75');
+landmark('بیمارستان عارفیان',-28,38,17,13,14,0xeef4f6,'#155e75');
+landmark('ورزشگاه غدیر',-84,-92,26,18,13,0xd8e2ea,'#166534');
+landmark('استخر هفت تیر',-72,-104,16,12,9,0xcfe6f2,'#0e4d6e');
+landmark('مصلای امام خمینی',96,-76,22,16,14,0xe8dcc4,'#14532d','mosque');
+landmark('دانشگاه صنعتی ارومیه',-210,188,24,15,13,0xd8e2ea,'#1e3a8a');
+landmark('استانداری آذربایجان غربی',-114,-14,20,13,13,0xe8e0d0,'#334155');
+landmark('مرکز خرید ژابیز',-96,-56,17,12,12,0xe2d5bf,'#b45309');
+landmark('مجتمع تجاری عازمی',-120,34,17,12,16,0xe8e2d4,'#581c87');
+landmark('ساختمان استاد شهریار',-46,50,16,12,15,0xd8cfc0,'#713f12');
+landmark('دبیرستان امام',-102,-20,18,12,10,0xe8dcc4,'#1e3a8a');
+// مدرسه‌های محله‌ها (ساختمان مدرسه با نام محله؛ نام دقیق همه مدرسه‌ها در داده آزاد نیست)
+for(const [sx,sz,sh] of [[-196,20,'فرهنگیان'],[-200,146,'گلشهر'],[-96,104,'درستکار'],[-76,166,'مولوی'],
+    [-136,58,'استادان'],[-152,88,'دانشکده'],[-18,150,'آزادگان'],[42,172,'بهداری'],[-136,176,'رودکی'],
+    [8,138,'سعدی'],[44,108,'فردوسی'],[-44,-140,'ولیعصر'],[-76,-64,'برق'],[-104,-76,'ورزش'],
+    [88,-96,'رسالت'],[118,166,'اندیشه'],[-168,-28,'شهرک فجر'],[140,132,'شاهد']])
+  landmark('مدرسه '+sh,sx,sz,15,11,9,0xf0e2c8,'#1e3a8a');
 // میدان‌های واقعی شهر با جای نسبی درست
 for(const [mx,mz,mr,mname] of [[-37,-13,15,'میدان ولایت فقیه'],[-58,34,14,'میدان خیام'],
-    [24,71,13,'میدان میثم'],[-85,185,14,'میدان مولوی'],[-73,4,11,'میدان امام حسین']]){
+    [24,71,13,'میدان میثم'],[-85,185,14,'میدان مولوی'],[-73,4,11,'میدان امام حسین'],
+    [-92,142,13,'فلکه درستکار'],[-144,164,13,'فلکه رودکی'],[-70,124,11,'میدان امام رضا'],
+    [-150,86,13,'پل قویون'],[-94,-52,11,'چهارراه آپادانا'],[-68,-98,11,'فلکه خیرین'],
+    [-76,-112,11,'فلکه ورزش'],[18,158,12,'فلکه بهداری'],[-88,-114,11,'میدان ساعت'],
+    [-42,158,12,'میدان آذربایجان'],[-154,124,12,'میدان امام علی'],[-106,-4,11,'پنجراه'],
+    [-74,-16,10,'میدان گول‌اوستو'],[-86,-36,10,'میدان دوققوز پله'],[-18,-54,10,'میدان سویوق‌بولاق'],
+    [-104,-36,10,'چهارراه مخابرات'],[-42,72,10,'چهارراه آذربایجان'],[88,28,10,'چهارراه مافی'],
+    [-58,66,10,'چهارراه اطلاعات'],[112,84,11,'فلکه امیرکبیر'],[-104,-64,10,'میدان سلطانی']]){
   const disc=new THREE.Mesh(new THREE.CircleGeometry(mr,56),roadMat);
   disc.rotation.x=-Math.PI/2; disc.position.set(mx,.082,mz); disc.receiveShadow=true; scene.add(disc);
   const isl=new THREE.Mesh(new THREE.CylinderGeometry(5.2,5.7,.7,40),
@@ -1035,12 +1179,13 @@ for(const [mx,mz,mr,mname] of [[-37,-13,15,'میدان ولایت فقیه'],[-5
   isl.position.set(mx,.35,mz); isl.receiveShadow=true; scene.add(isl);
   colliders.push({x:mx,z:mz,hw:5.7,hd:5.7});
   const ms=new THREE.Mesh(new THREE.PlaneGeometry(12,2.4),
-    new THREE.MeshStandardMaterial({map:signTex(mname,'#14532d'),side:THREE.DoubleSide}));
+    new THREE.MeshStandardMaterial({map:signTex(mname,'#14532d','#fff',true),side:THREE.DoubleSide}));
   ms.position.set(mx,3,mz+mr+2); scene.add(ms);
   LANDMARKS.push({name:mname,x:mx,z:mz});
 }
 LANDMARKS.push({name:'میدان انقلاب (ایالت)',x:SQUARE.x,z:SQUARE.z},{name:'پارک ائللر باغی',x:PARK.x,z:PARK.z},
-  {name:'پارک دانشجو',x:PARK2.x,z:PARK2.z},{name:'دریاچه ارومیه',x:238,z:42},{name:'رودخانه شهرچای',x:72,z:76});
+  {name:'پارک دانشجو',x:PARK2.x,z:PARK2.z},{name:'دریاچه ارومیه',x:238,z:42},{name:'رودخانه شهرچای',x:72,z:76},
+  ...EXTRA_PARKS.map(P=>({name:P.name,x:P.x,z:P.z})));
 
 /* سایه تماس (AO) زیر ماشین و آدم: جایی که جسم به زمین می‌چسبد تیره‌تر است */
 const blobTex=(()=>{ const c=document.createElement('canvas'); c.width=c.height=128;
@@ -1060,7 +1205,7 @@ function streetSign(name,x,z,rot){
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,4.8,16),poleMat);
   pole.position.y=2.4; pole.castShadow=true; g.add(pole);
   const board=new THREE.Mesh(new THREE.BoxGeometry(7.2,1.6,.12),
-    new THREE.MeshStandardMaterial({map:signTex(name,'#14532d')}));
+    new THREE.MeshStandardMaterial({map:signTex(name,'#14532d','#fff',true)}));
   board.position.y=4.3; board.castShadow=true; g.add(board);
   g.position.set(x,0,z); g.rotation.y=rot; scene.add(g);
 }
@@ -1078,9 +1223,151 @@ for(const n of NEIGHBORHOODS){
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,5.6,14),poleMat);
   pole.position.y=2.8; pole.castShadow=true; g.add(pole);
   const board=new THREE.Mesh(new THREE.BoxGeometry(10.5,2,.14),
-    new THREE.MeshStandardMaterial({map:signTex('محله '+n.name,'#713f12'),emissive:0x1c1206}));
+    new THREE.MeshStandardMaterial({map:signTex('محله '+n.name,'#713f12','#fff',true),emissive:0x1c1206}));
   board.position.y=5.1; board.castShadow=true; g.add(board);
   g.position.set(n.x+9,0,n.z+9); g.rotation.y=.35; scene.add(g);
+}
+// کوچه‌های نام‌دار ارومیه با تابلو و کوچه کوتاه؛ جای نسبی کنار محله/خیابان خودشان
+const NAMED_ALLEYS=[
+  ['کوی ۳ درستکار',-82,128],
+  ['کوی ۲۲ فضلا',-100,120],
+  ['فضلا ۱',-96,108],
+  ['فضلا ۲',-92,130],
+  ['کوی دادگستری',-142,78],
+  ['کوی کهرم ـ اساتید',-160,66],
+  ['کوی مهندسین',-104,108],
+  ['کوی افق',-98,118],
+  ['کوی ارمغان',-116,104],
+  ['کوی زینال‌زاده',-88,-70],
+  ['کوچه شهید نعمتی',-100,-10],
+  ['تمدن کوچه‌سی',-50,62],
+  ['درویشلر کوچه‌سی',-70,-32],
+  ['بابایئو کوچه‌سی',-34,22],
+  ['مهدی چوخورو',-54,-48],
+  ['کوی مسجد مناره',-64,-18],
+  ['رودکی ـ آبشناسان',-120,150],
+  ['رودکی ـ پورمصطفی',-128,154],
+  ['رودکی ـ پیام',-136,158],
+  ['رودکی ـ جنت',-148,170],
+  ['رودکی ـ حسن‌نژاد',-156,174],
+  ['رودکی ـ لاله',-164,178],
+  ['رودکی ـ زرین',-172,182],
+  ['رودکی ـ زعفرانیه',-180,186],
+  ['رودکی ـ سهند',-116,146],
+  ['رودکی ـ متین',-124,148],
+  ['رودکی ـ نارون',-132,152],
+  ['رودکی ـ هدایت',-140,160],
+  ['بهداری ـ اندیشه',36,166],
+  ['بهداری ـ انعام',42,170],
+  ['بهداری ـ بهارستان',50,174],
+  ['بهداری ـ پروین اعتصامی',58,178],
+  ['بهداری ـ جامی ۱',66,182],
+  ['بهداری ـ سنگی',74,186],
+  ['بهداری ـ دکتر حسابی',82,190],
+  ['بهداری ـ سروستان',90,192],
+  ['بهداری ـ شیخلو',24,168],
+  ['بهداری ـ گلباد',32,174],
+  ['بهداری ـ محتشم',40,180],
+  ['بهداری ـ مهدوی',48,186],
+  ['بهداری ـ مهستان',56,190],
+  ['بهداری ـ میرداماد',64,194],
+  ['سعدی ـ آذرنیوش',0,140],
+  ['سعدی ـ بوستان',8,146],
+  ['سعدی ـ حضرت‌پور',16,152],
+  ['سعدی ـ خدادوست',24,158],
+  ['سعدی ـ کبودان',32,164],
+  ['سعدی ـ کوی کیوان',40,170],
+  ['سعدی ـ گلستان',48,176],
+  ['والفجر ـ فلاحی ۱',2,70],
+  ['والفجر ـ فلاحی ۲',12,66],
+  ['والفجر ـ فلاحی ۳',22,62],
+  ['والفجر ـ صداوسیما',52,54],
+  ['والفجر ـ مخابرات',66,50],
+  ['والفجر ـ فرهنگ',-24,80],
+  ['گلشهر ـ انتظام',-198,132],
+  ['گلشهر ـ گلبانگ',-204,142],
+  ['گلشهر ـ گلشن',-210,152],
+  ['گلشهر ـ شقایق غربی',-206,162],
+  ['امین ـ الفت',-102,110],
+  ['امین ـ ارغوان',-108,106],
+  ['امین ـ ارمغان',-114,102],
+  ['امین ـ صبا',-96,116],
+  ['امین ـ صداقت',-90,122],
+  ['امین ـ دیانت',-120,98],
+  ['برق ـ امنیت‌طلب',-80,-62],
+  ['برق ـ یاسر',-86,-84],
+  ['برق ـ نشاط',-74,-90],
+  ['باهنر ـ حر',-132,-6],
+  ['باهنر ـ شهید انبی',-124,-28],
+  ['باهنر ـ مصطفی‌زاده',-116,-50],
+  ['باهنر ـ پوررشید',-140,28],
+  ['جام‌جم ـ حجاب',-164,104],
+  ['استادان ـ نسترن',-124,52],
+  ['استادان ـ ۱۴ متری دوم',-120,64],
+  ['ارشاد ـ شفا',-100,-8],
+  ['ارشاد ـ ۲۲ بهمن',-96,8],
+  ['فرهنگیان ـ امید',-182,36],
+  ['فرهنگیان ـ عطار',-178,52],
+  ['فرهنگیان ـ جنوبی',-188,-6],
+  ['آزادگان ـ هادی',14,96],
+  ['میثم ـ هادی',30,78],
+  ['رسالت ـ محراب',84,-116],
+  ['رسالت ـ گلدیس',104,-98]];
+for(let i=0;i<NAMED_ALLEYS.length;i++){ const [an,ax,az]=NAMED_ALLEYS[i], ang=(i%4)*Math.PI/4;
+  diagStrip(ax-Math.sin(ang)*11,az-Math.cos(ang)*11,ax+Math.sin(ang)*11,az+Math.cos(ang)*11,5.5,alleyMat,.058);
+  streetSign(an,ax+4,az+4,ang);
+}
+// مغازه‌ها و راسته‌های معروف هر خیابان با تابلو
+const FAMOUS_SHOPS=[
+  ['راسته زرگران',-40,-8,'#92400e'],
+  ['راسته مسگران',-46,2,'#92400e'],
+  ['راسته چاقوسازان',-36,4,'#92400e'],
+  ['راسته فرش‌فروشان',-52,-4,'#92400e'],
+  ['راسته بذرفروشان',-42,-16,'#92400e'],
+  ['راسته بلورفروشان',-34,-10,'#92400e'],
+  ['راسته کفاشان',-50,8,'#92400e'],
+  ['راسته بزازان',-38,12,'#92400e'],
+  ['راسته عطاران',-30,-6,'#92400e'],
+  ['نقل و حلوای حاج خانم سپهر',-64,22,'#b45309'],
+  ['نقل و حلوای قاسمی',-56,-2,'#b45309'],
+  ['نقل و حلوای فائقی',-50,-8,'#b45309'],
+  ['میوه‌فروشی‌های عطایی',-52,-30,'#14532d'],
+  ['پوشاک خیام',-58,16,'#831843'],
+  ['کتاب‌فروشی‌های دانشکده',-104,66,'#1e3a8a'],
+  ['کافه‌های استادان',-124,44,'#581c87'],
+  ['رستوران امین ـ فضلا ۲',-98,124,'#0f766e'],
+  ['داروخانه دکتر پارسا ـ مولوی ۲',-80,138,'#155e75'],
+  ['درمانگاه فارابی ـ برق',-78,-80,'#b45309'],
+  ['بانک ملت ـ برق',-82,-68,'#1e3a8a'],
+  ['مرکز خرید ژابیز',-92,-50,'#b45309'],
+  ['داروخانه‌های مدرس',-118,-104,'#155e75'],
+  ['فست‌فودهای آزادگان',-6,172,'#9a3412'],
+  ['کافه‌های ساحلی',162,44,'#0e4d6e'],
+  ['ادویه هزار طعم ـ رودکی',-146,158,'#7c2d12'],
+  ['چای و برنج بحرپیما',-152,162,'#7c2d12'],
+  ['چای و قهوه آذری',-138,154,'#7c2d12'],
+  ['مجتمع مسکونی ستارخان ـ جام‌جم',-168,112,'#1d4ed8'],
+  ['مجتمع جام‌جم گلشهر',-208,158,'#1d4ed8'],
+  ['بوتیک‌های سعدی',20,154,'#831843'],
+  ['رستوران‌های فردوسی',58,128,'#155e75'],
+  ['کلینیک‌های بهداری',52,178,'#0e7490'],
+  ['طلافروشی‌های امام',-70,34,'#92400e'],
+  ['پاساژهای امام خمینی',-60,40,'#92400e'],
+  ['آجیل و خشکبار منتظری',14,-6,'#713f12'],
+  ['موبایل و کامپیوتر سرداران',-20,-36,'#374151'],
+  ['هتل‌های کاشانی',-34,68,'#7c2d12'],
+  ['قنادی‌های استادان',-132,76,'#581c87'],
+  ['کافه دانشجو ـ بهشتی',-60,96,'#1e3a8a'],
+  ['رستوران‌های والفجر',44,58,'#0e4d6e'],
+  ['سوپرمارکت‌های گلشهر',-202,150,'#1d4ed8'],
+  ['نانوایی‌های فرهنگیان',-190,14,'#b45309'],
+  ['داروخانه‌های ارشاد',-92,-2,'#155e75']];
+for(const [sn,sx,sz,scol] of FAMOUS_SHOPS){
+  const board=new THREE.Mesh(new THREE.BoxGeometry(11,2.2,.14),
+    new THREE.MeshStandardMaterial({map:signTex(sn,scol,'#fff',true),emissive:0x1a1a1a}));
+  board.position.set(sx,4.6,sz); board.rotation.y=.3; board.castShadow=true; scene.add(board);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,4.4,10),poleMat);
+  pole.position.set(sx,2.2,sz); scene.add(pole);
 }
 const lampHead=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:.7});
 for(const rv of ROADS_V) for(let t=-HALF+30;t<HALF;t+=52) for(const s of [-1,1]){ const p=rv.p;
@@ -1109,6 +1396,8 @@ for(const rv of ROADS_V) for(let t=-HALF+18;t<HALF-10;t+=24){
   tree(rv.p-rv.w/2-4.6,t,rr(.85,1.3)); tree(rv.p+rv.w/2+4.6,t+12,rr(.85,1.3));
 }
 for(let i=0;i<46;i++) tree(PARK.x+rr(-PARK.hw+4,PARK.hw-4),PARK.z+rr(-PARK.hd+4,PARK.hd-4),rr(1,1.7));
+for(const P of EXTRA_PARKS) for(let i=0;i<9;i++)
+  tree(P.x+rr(-P.hw+3,P.hw-3),P.z+rr(-P.hd+3,P.hd-3),rr(.9,1.5));
 for(let i=0;i<70;i++){ const x=rr(-HALF,HALF),z=rr(-HALF,HALF);
   if(!ROADS_V.some(r=>Math.abs(x-r.p)<15)&&!ROADS_H.some(r=>Math.abs(z-r.p)<15)&&!inSquare(x,z,4)) tree(x,z,rr(.9,1.5)); }
 
@@ -1328,7 +1617,7 @@ function pedDestination(){
   for(let tries=0;tries<24;tries++){
     const kind=rnd(); let x,z;
     if(kind<.2){ x=PARK.x+rr(-PARK.hw+3,PARK.hw-3); z=PARK.z+rr(-PARK.hd+3,PARK.hd-3); }
-    else if(kind<.27){ x=PARK2.x+rr(-PARK2.hw+3,PARK2.hw-3); z=PARK2.z+rr(-PARK2.hd+3,PARK2.hd-3); }
+    else if(kind<.27){ const P=rnd()<.5?PARK2:PARK3; x=P.x+rr(-P.hw+3,P.hw-3); z=P.z+rr(-P.hd+3,P.hd-3); }
     else if(kind<.34){ const a=rnd()*Math.PI*2, r=rr(12,SQUARE.r-2);
       x=SQUARE.x+Math.cos(a)*r; z=SQUARE.z+Math.sin(a)*r; }
     else if(kind<.48){ x=rr(222,248); z=rr(-190,190); }               // ساحل دریاچه ارومیه
@@ -1615,11 +1904,13 @@ function nameLabel(text,color='#ffd166'){
   const c=document.createElement('canvas'); c.width=256; c.height=72;
   const g=c.getContext('2d');
   g.fillStyle='rgba(8,12,24,.72)'; g.beginPath(); g.roundRect(28,8,200,54,26); g.fill();
-  g.fillStyle=color; g.font='bold 34px Tahoma'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle=color; g.textAlign='center'; g.textBaseline='middle';
+  let nfs=34; g.font='bold '+nfs+'px Tahoma';
+  while(g.measureText(text).width>196 && nfs>15){ nfs-=2; g.font='bold '+nfs+'px Tahoma'; }
   g.fillText(text,128,37);
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
-  sp.scale.set(2.6,.73,1); sp.position.y=2.45; return sp;
+  sp.scale.set(text.length>10?3.9:2.6,.73,1); sp.position.y=2.45; return sp;
 }
 const npcs=[];
 function addNPC(name,role,shirt,pants,x,z,scale=1){
@@ -1630,14 +1921,14 @@ function addNPC(name,role,shirt,pants,x,z,scale=1){
   const npc={name,role,mesh,msgs:[],phase:Math.random()*9,homeX:x,homeZ:z};
   npcs.push(npc); return npc;
 }
-const mama=addNPC('مامان','mama',0x8e5bb5,0x3a2b55,-107,85);
-const baba=addNPC('بابا','baba',0x44546a,0x222831,-107,88);
+const mama=addNPC('مامان','mama',0x8e5bb5,0x3a2b55,-65,131);
+const baba=addNPC('بابا','baba',0x44546a,0x222831,-65,134);
 const sara=addNPC('سارا','sara',0xe06a9a,0x5b2b44,-20,15);
 const ali=addNPC('علی','ali',0x2e7fc2,0x222222,-70,44);
 let baby=null;
 function spawnBaby(){
   if(baby) return;
-  baby=addNPC('آوا 👶','baby',0xffc2d4,0xfff3f6,-106,88,.48);
+  baby=addNPC('آوا 👶','baby',0xffc2d4,0xfff3f6,-64,134,.48);
 }
 const pedNames=['رضا','مریم','حسین','زهرا','امیر','فاطمه','محمد','نگار','سعید','لیلا'];
 peds.forEach((pd,i)=>{ pd.name=pedNames[i%pedNames.length]; pd.msgs=[]; pd.role='ped'; });
@@ -1648,7 +1939,7 @@ let stage=localStorage.getItem('arsinStage')||'friend'; // friend|close|married|
 function saveFamily(){ localStorage.setItem('arsinHearts',hearts); localStorage.setItem('arsinStage',stage); }
 function applyStage(){
   if(stage==='married'||stage==='baby'){
-    sara.mesh.position.set(-106.5,0,87.5); sara.homeX=-106.5; sara.homeZ=87.5;
+    sara.mesh.position.set(-65.5,0,133.5); sara.homeX=-65.5; sara.homeZ=133.5;
   }
   if(stage==='baby') spawnBaby();
 }
@@ -1770,12 +2061,12 @@ function saraAction(kind){
   if(kind==='party'){
     pushMsg('sys','🎉 مهمانی خانوادگی در خانه: مامان، بابا و سارا دور هم جمع شدند.');
     addScore(150,'🎉 مهمانی خانوادگی +۱۵۰');
-    mama.mesh.position.set(-107,0,85); baba.mesh.position.set(-107,0,89);
+    mama.mesh.position.set(-65,0,131); baba.mesh.position.set(-65,0,135);
     sara.mesh.position.set(-105,0,87);
     for(let i=0;i<14;i++){ // بادکنک
       const b=new THREE.Mesh(new THREE.SphereGeometry(.32,22,16),
         new THREE.MeshStandardMaterial({color:[0xd64545,0xf2b134,0x3aa655,0x2e7fc2,0xe06a9a][i%5],roughness:.35}));
-      b.position.set(-106+rr(-4,4),rr(2.4,3.3),87+rr(-5,5)); scene.add(b);
+      b.position.set(-66+rr(-4,4),rr(2.4,3.3),128+rr(-5,5)); scene.add(b);
     }
   }
   if(kind==='baby'){
@@ -1838,6 +2129,8 @@ scene.add(target);
 function newMission(){
   const spots=[...ROADS_V.map(r=>[r.p+rr(-3,3),rr(-HALF+40,HALF-40)]),
                ...ROADS_H.map(r=>[rr(-HALF+40,HALF-40),r.p+rr(-3,3)]),
+               ...DIAG_ROADS.map(r=>[(r.x1+r.x2)/2,(r.z1+r.z2)/2]),
+               ...EXTRA_PARKS.map(P=>[P.x,P.z]),...LANDMARKS.map(L=>[L.x+8,L.z+8]),
                [PARK.x,PARK.z],[SQUARE.x+14,SQUARE.z+10],[228,42]];
   const [mx,mz]=pick(spots); target.position.set(mx,0,mz);
   document.getElementById('missionText').textContent =
@@ -1920,6 +2213,7 @@ addEventListener('blur',()=>{ for(const k in input) input[k]=false;
 document.addEventListener('visibilitychange',()=>{ if(document.hidden)
   for(const k in input) input[k]=false; });
 document.getElementById('enterBtn').addEventListener('click',()=>toggleCar());
+addEventListener('keydown',e=>{ if(e.code==='KeyX') document.getElementById('taxiBtn').click(); });
 
 let toastTimer=0;
 function toast(msg){
@@ -1929,6 +2223,7 @@ function toast(msg){
 }
 function toggleCar(){
   if(!started) return;
+  if(taxiState==='riding'||taxiState==='boarding'){ toast('تو تاکسی هستی 🚕'); return; }
   initAudio();
   if(driving){
     const p=driving.mesh.position;
@@ -1950,6 +2245,213 @@ function toggleCar(){
   } else toast('ماشینی نزدیکت نیست! کنار یه ماشین وایسا 🚗');
 }
 
+
+/* ============ تاکسی ارومیه ============ */
+const taxiMesh=makeCar(0xffd60a,0);
+taxiMesh.visible=false; scene.add(taxiMesh);
+{ // تابلوی تاکسی روی سقف + راننده
+  const sign=new THREE.Mesh(new THREE.BoxGeometry(1.15,.42,.5),
+    new THREE.MeshStandardMaterial({map:signTex('تاکسی','#ffd60a','#111',true),emissive:0x554400}));
+  sign.position.set(0,1.82,-.28); taxiMesh.add(sign);
+  const torso=new THREE.Mesh(new THREE.BoxGeometry(.52,.62,.34),
+    new THREE.MeshStandardMaterial({color:0x1f3a5f,roughness:.8}));
+  torso.position.set(-.38,.92,-.1); taxiMesh.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.21,18,14),
+    new THREE.MeshStandardMaterial({color:0xe8b48c,roughness:.7}));
+  head.position.set(-.38,1.42,-.1); taxiMesh.add(head);
+}
+const taxi={mesh:taxiMesh,heading:0,speed:0,name:'تاکسی ارومیه',traffic:false,damage:0,cool:0,isTaxi:true};
+let taxiState='idle'; // idle|coming|boarding|riding
+let taxiRoute=[], taxiDest=null, taxiFare=0, taxiDist=0;
+function nearestRoadPoint(x,z){
+  let best=null,bd=1e18;
+  const consider=(px,pz,dx,dz)=>{ const d=Math.hypot(x-px,z-pz);
+    if(d<bd){ bd=d; best={x:px,z:pz,dx,dz}; } };
+  for(const r of ROADS_V) consider(r.p,THREE.MathUtils.clamp(z,-HALF,HALF),0,1);
+  for(const r of ROADS_H) consider(THREE.MathUtils.clamp(x,-HALF,HALF),r.p,1,0);
+  for(const r of DIAG_ROADS){
+    const dx=r.x2-r.x1,dz=r.z2-r.z1,L=Math.hypot(dx,dz);
+    const t=Math.max(0,Math.min(1,((x-r.x1)*dx+(z-r.z1)*dz)/(L*L)));
+    consider(r.x1+t*dx,r.z1+t*dz,dx/L,dz/L);
+  }
+  return best;
+}
+// گراف خیابان‌ها برای مسیر تاکسی (تقاطع محورها و خیابان‌های قطری)
+const taxiGraph=(()=>{ const nodes=[],edges=new Map(),key=(x,z)=>Math.round(x)+','+Math.round(z);
+  const addNode=(x,z)=>{ const k=key(x,z);
+    if(!edges.has(k)){ edges.set(k,[]); nodes.push({x,z,k}); } return k; };
+  const link=(a,b)=>{ const A=nodes.find(n=>n.k===a),B=nodes.find(n=>n.k===b);
+    const d=Math.hypot(A.x-B.x,A.z-B.z);
+    edges.get(a).push({to:b,d}); edges.get(b).push({to:a,d}); };
+  const chain=pts=>{ pts.sort((a,b)=>a.t-b.t);
+    for(let i=0;i<pts.length-1;i++) link(addNode(pts[i].x,pts[i].z),addNode(pts[i+1].x,pts[i+1].z)); };
+  for(const r of ROADS_V){ const pts=[{x:r.p,z:-HALF,t:-HALF},{x:r.p,z:HALF,t:HALF}];
+    for(const h of ROADS_H) pts.push({x:r.p,z:h.p,t:h.p});
+    for(const d of DIAG_ROADS){ const dx=d.x2-d.x1,dz=d.z2-d.z1;
+      if(Math.abs(dx)<.01) continue; const t=(r.p-d.x1)/dx;
+      if(t>=0&&t<=1) pts.push({x:r.p,z:d.z1+t*dz,t:d.z1+t*dz}); }
+    chain(pts); }
+  for(const r of ROADS_H){ const pts=[{x:-HALF,z:r.p,t:-HALF},{x:HALF,z:r.p,t:HALF}];
+    for(const v of ROADS_V) pts.push({x:v.p,z:r.p,t:v.p});
+    for(const d of DIAG_ROADS){ const dx=d.x2-d.x1,dz=d.z2-d.z1;
+      if(Math.abs(dz)<.01) continue; const t=(r.p-d.z1)/dz;
+      if(t>=0&&t<=1) pts.push({x:d.x1+t*dx,z:r.p,t:d.x1+t*dx}); }
+    chain(pts); }
+  for(const d of DIAG_ROADS){ const dx=d.x2-d.x1,dz=d.z2-d.z1;
+    const pts=[{x:d.x1,z:d.z1,t:0},{x:d.x2,z:d.z2,t:1}];
+    for(const v of ROADS_V){ if(Math.abs(dx)<.01) continue; const t=(v.p-d.x1)/dx;
+      if(t>=0&&t<=1) pts.push({x:v.p,z:d.z1+t*dz,t}); }
+    for(const h of ROADS_H){ if(Math.abs(dz)<.01) continue; const t=(h.p-d.z1)/dz;
+      if(t>=0&&t<=1) pts.push({x:d.x1+t*dx,z:h.p,t}); }
+    chain(pts); }
+  return {nodes,edges};
+})();
+function taxiRouteTo(fromX,fromZ,toX,toZ){
+  // A* روی گراف خیابان‌ها + اتصال نقطه شروع/پایان به نزدیک‌ترین تقاطع‌ها
+  const {nodes,edges}=taxiGraph;
+  const near=(x,z)=>nodes.map(n=>({n,d:Math.hypot(n.x-x,n.z-z)}))
+    .sort((a,b)=>a.d-b.d).slice(0,4);
+  const startK='__s',goalK='__g';
+  const adj=new Map(); const addE=(a,b,d)=>{ if(!adj.has(a))adj.set(a,[]);
+    adj.get(a).push({to:b,d}); };
+  for(const [k,list] of edges) for(const e of list) addE(k,e.to,e.d);
+  for(const {n,d} of near(fromX,fromZ)){ addE(startK,n.k,d); addE(n.k,startK,d); }
+  for(const {n,d} of near(toX,toZ)){ addE(goalK,n.k,d); addE(n.k,goalK,d); }
+  addE(startK,goalK,Math.hypot(toX-fromX,toZ-fromZ)*1.6);
+  const pos=new Map(nodes.map(n=>[n.k,n]));
+  pos.set(startK,{x:fromX,z:fromZ}); pos.set(goalK,{x:toX,z:toZ});
+  const open=new Map([[startK,0]]),came=new Map(),gs=new Map([[startK,0]]);
+  while(open.size){
+    let cur=null,bf=1e18;
+    for(const [k,f] of open) if(f<bf){ bf=f; cur=k; }
+    if(cur===goalK) break;
+    open.delete(cur);
+    for(const e of adj.get(cur)||[]){
+      const g=gs.get(cur)+e.d;
+      if(g<(gs.get(e.to)??1e18)){ gs.set(e.to,g); came.set(e.to,cur);
+        const P=pos.get(e.to);
+        open.set(e.to,g+Math.hypot(P.x-toX,P.z-toZ)); }
+    }
+  }
+  const path=[]; let k=goalK;
+  while(k){ const P=pos.get(k); path.unshift({x:P.x,z:P.z}); k=came.get(k); }
+  return path;
+}
+function callTaxi(dest){
+  if(!started) return;
+  if(driving){ toast('اول از ماشین پیاده شو، بعد تاکسی بگیر 🚕'); return; }
+  if(taxiState!=='idle'){ toast('تاکسی تو راهه 🚕'); return; }
+  const inside=enterableZones.some(z=>Math.abs(player.position.x-z.x)<z.hw&&Math.abs(player.position.z-z.z)<z.hd);
+  if(inside){ toast('بیا بیرون ساختمان، تاکسی اونجا میاد 🚕'); return; }
+  taxiDest=dest;
+  const pick=nearestRoadPoint(player.position.x,player.position.z);
+  const drop=nearestRoadPoint(dest.x,dest.z);
+  taxiDist=0;
+  const route=taxiRouteTo(pick.x,pick.z,drop.x,drop.z);
+  for(let i=1;i<route.length;i++)
+    taxiDist+=Math.hypot(route[i].x-route[i-1].x,route[i].z-route[i-1].z);
+  taxiFare=Math.round((20000+taxiDist*350)/1000)*1000;
+  taxi.rideRoute=route; taxi.pick=pick; taxi.drop=drop;
+  if(!taxiMesh.visible){ // تاکسی از سر خیابان می‌آید
+    taxiMesh.position.set(pick.x-pick.dx*58,0,pick.z-pick.dz*58);
+    taxi.heading=Math.atan2(pick.dx,pick.dz); taxiMesh.visible=true;
+  }
+  taxiRoute=taxiRouteTo(taxiMesh.position.x,taxiMesh.position.z,pick.x,pick.z);
+  taxiRoute.push({x:player.position.x+(pick.x-player.position.x)*.55,
+                  z:player.position.z+(pick.z-player.position.z)*.55});
+  taxiState='coming'; taxi.speed=0;
+  toast('🚕 تاکسی داره میاد... مقصد: '+dest.name);
+  beep(740,.12);
+}
+function cancelTaxi(){
+  if(taxiState==='idle') return;
+  if(taxiState==='riding'||taxiState==='boarding'){
+    player.visible=true;
+    player.position.set(taxiMesh.position.x+Math.cos(taxi.heading)*2.6,0,
+                        taxiMesh.position.z-Math.sin(taxi.heading)*2.6);
+    heading=taxi.heading; speed=0;
+  }
+  taxiState='idle'; taxiRoute=[]; taxi.speed=0;
+  toast('تاکسی لغو شد 🚕');
+}
+function updateTaxi(dt){
+  if(taxiState==='idle') return;
+  const pos=taxiMesh.position;
+  if(taxiState==='boarding'){
+    const dx=pos.x-player.position.x,dz=pos.z-player.position.z,d=Math.hypot(dx,dz);
+    if(d>1.6){ player.position.x+=dx/d*5*dt; player.position.z+=dz/d*5*dt;
+      heading=Math.atan2(dx,dz); player.rotation.y=heading; animateWalk(player,performance.now()/180,1); }
+    else { taxiState='riding'; player.visible=false;
+      taxiRoute=taxi.rideRoute.slice();
+      taxiRoute.push({x:taxi.drop.x,z:taxi.drop.z});
+      toast('🚕 بریم '+taxiDest.name+'! کرایه '+taxiFare.toLocaleString('fa-IR')+' تومان');
+      beep(880,.12); }
+    return;
+  }
+  if(!taxiRoute.length){ taxi.speed=0; return; }
+  const wp=taxiRoute[0];
+  const dx=wp.x-pos.x,dz=wp.z-pos.z,d=Math.hypot(dx,dz);
+  const last=taxiRoute.length===1;
+  if(d<(last?2.0:4.5)){ taxiRoute.shift();
+    if(!taxiRoute.length){
+      taxi.speed=0;
+      if(taxiState==='coming'){ taxiState='boarding';
+        toast('🚕 تاکسی رسید! سوار شو'); beep(520,.18,'square',.1);
+        setTimeout(()=>beep(520,.18,'square',.1),260); }
+      else if(taxiState==='riding'){
+        taxiState='idle'; player.visible=true;
+        player.position.set(pos.x+Math.cos(taxi.heading)*2.6,0,pos.z-Math.sin(taxi.heading)*2.6);
+        heading=taxi.heading; speed=0;
+        toast('🚕 رسیدی به '+taxiDest.name+'! کرایه '+taxiFare.toLocaleString('fa-IR')+' تومان');
+        beep(880,.14); setTimeout(()=>beep(1175,.18),150);
+      }
+    }
+    return;
+  }
+  const want=Math.atan2(dx,dz);
+  let dh=want-taxi.heading;
+  while(dh>Math.PI)dh-=Math.PI*2; while(dh<-Math.PI)dh+=Math.PI*2;
+  taxi.heading+=THREE.MathUtils.clamp(dh,-1.9*dt,1.9*dt);
+  const targetSpeed=last?Math.min(24,4+d*.55):24;
+  taxi.speed+=THREE.MathUtils.clamp(targetSpeed-taxi.speed,-26*dt,13*dt);
+  pos.x+=Math.sin(taxi.heading)*taxi.speed*dt;
+  pos.z+=Math.cos(taxi.heading)*taxi.speed*dt;
+  taxiMesh.rotation.y=taxi.heading;
+  for(const w of taxiMesh.userData.wheels) w.rotation.x+=taxi.speed*dt/.37;
+  if(taxiState==='riding'){
+    player.position.copy(pos); heading=taxi.heading; speed=taxi.speed;
+  }
+}
+// پنل تاکسی: لیست همه محله‌ها + جاهای مهم
+const taxiPanel=document.getElementById('taxiPanel');
+const taxiList=document.getElementById('taxiList');
+const taxiDests=[{name:'🏠 خانه ما ـ درستکار',x:-66,z:128},
+  {name:'میدان انقلاب (ایالت)',x:SQUARE.x,z:SQUARE.z},
+  ...NEIGHBORHOODS.map(n=>({name:'محله '+n.name,x:n.x,z:n.z})),
+  ...EXTRA_PARKS.map(P=>({name:P.name,x:P.x,z:P.z})),
+  {name:'پارک ائللر باغی',x:PARK.x,z:PARK.z},{name:'بازار تاریخی',x:-45,z:-2},
+  {name:'دریاچه ارومیه',x:228,z:42}];
+function renderTaxiList(q=''){
+  taxiList.innerHTML='';
+  for(const dest of taxiDests){
+    if(q && !dest.name.includes(q)) continue;
+    const b=document.createElement('button');
+    b.className='taxiDest'; b.textContent=dest.name;
+    b.addEventListener('click',()=>{ taxiPanel.classList.remove('open'); callTaxi(dest); });
+    taxiList.appendChild(b);
+  }
+  document.getElementById('taxiStatus').textContent=
+    taxiState==='idle'?'':(taxiState==='riding'?'🚕 تو تاکسی هستی — برای پیاده شدن دوباره تاکسی رو بزن':'🚕 تاکسی تو راهه...');
+}
+document.getElementById('taxiBtn').addEventListener('click',()=>{
+  initAudio();
+  if(taxiState!=='idle'){ cancelTaxi(); return; }
+  renderTaxiList(document.getElementById('taxiSearch').value.trim());
+  taxiPanel.classList.toggle('open');
+});
+document.getElementById('taxiClose').addEventListener('click',()=>taxiPanel.classList.remove('open'));
+document.getElementById('taxiSearch').addEventListener('input',e=>renderTaxiList(e.target.value.trim()));
+
 /* ============ مینی‌مپ ============ */
 const mm=document.getElementById('minimap').getContext('2d');
 function drawMinimap(px,pz){
@@ -1963,6 +2465,7 @@ function drawMinimap(px,pz){
   mm.fillStyle='#3f7a34';
   mm.fillRect(X(PARK.x-PARK.hw),Y(PARK.z-PARK.hd),PARK.hw*2*scale,PARK.hd*2*scale);
   mm.fillRect(X(PARK2.x-PARK2.hw),Y(PARK2.z-PARK2.hd),PARK2.hw*2*scale,PARK2.hd*2*scale);
+  for(const P of EXTRA_PARKS) mm.fillRect(X(P.x-P.hw),Y(P.z-P.hd),P.hw*2*scale,P.hd*2*scale);
   mm.fillStyle='#454b52';
   for(const r of ROADS_V) mm.fillRect(X(r.p)-r.w*scale/2,0,r.w*scale,S);
   for(const r of ROADS_H) mm.fillRect(0,Y(r.p)-r.w*scale/2,S,r.w*scale);
@@ -1985,18 +2488,24 @@ function drawMinimap(px,pz){
   mm.fillText('گوللر باغی',X(PARK2.x),Y(PARK2.z+28));
   mm.fillText('دریاچه',X(248),Y(42));
   mm.font='bold 9px Tahoma'; mm.fillStyle='#ffe9a8';
-  for(const n of NEIGHBORHOODS) if(['دانشکده','استادان','شیخ‌تپه','ساحلی ـ پرواز','شهرک فرهنگیان','گلشهر'].includes(n.name))
+  for(const n of NEIGHBORHOODS) if(['دانشکده','استادان','شیخ‌تپه','درستکار','فضلا','رودکی','سعدی','فردوسی','بهداری','جام‌جم','برق','گلشهر ۱','شهرک فرهنگیان'].includes(n.name))
     mm.fillText(n.name,X(n.x),Y(n.z));
   mm.fillStyle='#cfe6ff';
   mm.fillText('امام',X(-8),Y(22)); mm.fillText('آزادگان',X(92),Y(170));
   mm.fillText('ولیعصر',X(72),Y(-193)); mm.fillText('مدرس',X(-132),Y(-120));
   mm.save(); mm.translate(X(-136),Y(-70)); mm.rotate(-Math.PI/2); mm.fillText('استادان',0,0); mm.restore();
   mm.fillText('عطایی',X(-66),Y(-34)); mm.fillText('کاشانی',X(-24),Y(76));
+  mm.fillText('صفایی',X(PARK3.x),Y(PARK3.z+18)); mm.fillText('برج درستکار',X(-78),Y(96));
+  mm.fillText('مولوی',X(-85),Y(178)); mm.fillText('جام‌جم',X(-188),Y(118));
   mm.fillText('والفجر',X(62),Y(50)); mm.fillText('شهرچای',X(8),Y(98));
   mm.shadowBlur=0;
   mm.fillStyle='#fff'; mm.font='bold 11px Tahoma'; mm.fillText('شمال ↑',S-28,14);
   mm.fillStyle='#4dff88';
   mm.beginPath(); mm.arc(X(target.position.x),Y(target.position.z),7,0,7); mm.fill();
+  if(taxiState!=='idle'){ mm.fillStyle='#ffd60a';
+    mm.beginPath(); mm.arc(X(taxiMesh.position.x),Y(taxiMesh.position.z),6,0,7); mm.fill();
+    if(taxiDest){ mm.fillStyle='#ff5d8f';
+      mm.beginPath(); mm.arc(X(taxiDest.x),Y(taxiDest.z),5,0,7); mm.fill(); } }
   for(const c of cops){ if(c.mode==='off') continue;
     mm.fillStyle=Math.floor(performance.now()/300)%2?'#ff3040':'#3060ff';
     mm.beginPath(); mm.arc(X(c.mesh.position.x),Y(c.mesh.position.z),6,0,7); mm.fill(); }
@@ -2447,13 +2956,18 @@ function onlineMsg(name,text,mine=false){
   box.appendChild(d); while(box.children.length>40) box.firstChild.remove();
   box.scrollTop=box.scrollHeight;
 }
+// عسل خواهر آرسین است؛ کنار اسمش در آنلاین برچسب می‌آید
+function displayName(name){
+  const n=String(name||'').trim().replace(/ي/g,'ی').replace(/ك/g,'ک');
+  return /^عسل([\s🌸❤️💕👧].*)?$/.test(n) ? 'عسل 🌸 خواهر آرسین' : (n||'دوست');
+}
 function remoteAvatar(id,name){
   let rp=remotePlayers.get(id);
   if(!rp){
     const mesh=person(pick(pedCols)[0],0x2b3a55);
-    mesh.add(nameLabel(name||'دوست','#22d3ee'));
+    mesh.add(nameLabel(displayName(name),displayName(name).includes('خواهر')?'#ff9ec4':'#22d3ee'));
     mesh.position.set(14,0,26); scene.add(mesh);
-    rp={mesh,name:name||'دوست',tx:14,tz:26,heading:0,phase:Math.random()*9,last:performance.now()};
+    rp={mesh,name:displayName(name),tx:14,tz:26,heading:0,phase:Math.random()*9,last:performance.now()};
     remotePlayers.set(id,rp);
     toast('👥 '+rp.name+' وارد شهر شد!');
     onlineMsg('بازی',rp.name+' وارد شهر شد');
@@ -2488,7 +3002,7 @@ function connectOnline(){
       joined=true;
       sendRaw({topic:'realtime:arsin-gta-urmia',event:'presence',ref:String(++ref),
         payload:{type:'presence',event:'track',payload:{name:onlineName,at:Date.now()}}});
-      toast('👥 آنلاین شدی '+onlineName+'! دوستات رو صدا کن');
+      toast('👥 آنلاین شدی '+displayName(onlineName)+'! دوستات رو صدا کن');
       onlineMsg('بازی','وصل شدی؛ هرکی لینک بازی رو باز کنه اینجا می‌بینیش');
       return;
     }
@@ -2502,8 +3016,8 @@ function connectOnline(){
         document.getElementById('onlineCount').textContent=faNum(remotePlayers.size+1)+' نفر';
       }else if(m.payload.event==='chat'){
         const rp=remoteAvatar(payload.id,payload.name);
-        onlineMsg(payload.name,cleanChat(payload.text));
-        say({mesh:rp.mesh,name:payload.name,role:'friend',bubbleT:0},cleanChat(payload.text),3.4,true);
+        onlineMsg(displayName(payload.name),cleanChat(payload.text));
+        say({mesh:rp.mesh,name:displayName(payload.name),role:'friend',bubbleT:0},cleanChat(payload.text),3.4,true);
       }
     }
     if(m.event==='presence_state'&&m.payload){
@@ -2639,12 +3153,15 @@ function animate(){
   const talkBtn=document.getElementById('talkBtn');
   talkBtn.style.display=(nearPerson&&started)?'flex':'none';
   if(nearPerson) talkBtn.innerHTML='💬<small>'+nearPerson.name+'</small>';
-  const focus=driving?driving.mesh.position:player.position;
+  if(started) updateTaxi(dt);
+  const focus=taxiState==='riding'?taxiMesh.position:(driving?driving.mesh.position:player.position);
   if(started){
     const steerTarget=(input.left?1:0)-(input.right?1:0);
     steerSmooth+=(steerTarget-steerSmooth)*Math.min(1,dt*10);
     const steer=steerSmooth;
-    if(driving){
+    if(taxiState==='riding'||taxiState==='boarding'){
+      speed=taxi.speed; heading=taxi.heading;
+    } else if(driving){
       const maxF=input.nitro?46:31;
       if(input.gas) speed+=(input.nitro?26:17)*dt;
       else if(input.brake) speed-=(speed>1?30:11)*dt;
@@ -2736,7 +3253,7 @@ function animate(){
   const inside=!!zone;
   if(started && zone && currentZone!==zone.name){ currentZone=zone.name; toast('وارد '+zone.name+' شدی 🏠'); beep(740,.12); }
   if(started && !zone && currentZone){ currentZone=null; toast('از ساختمان اومدی بیرون 🚶'); }
-  const dist=driving?13.5:(inside?4.4:9.5), height=driving?5.6:(inside?3.1:4.6);
+  const dist=(driving||taxiState==='riding')?13.5:(inside?4.4:9.5), height=(driving||taxiState==='riding')?5.6:(inside?3.1:4.6);
   const desired=new THREE.Vector3(
     focus.x-Math.sin(heading)*dist, height, focus.z-Math.cos(heading)*dist);
   camPos.lerp(desired,1-Math.pow(.0018,dt));
