@@ -185,7 +185,7 @@
 
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
-  <p>نقشه ارومیه: خیابان امام، خیام، میدان انقلاب، پارک ائل‌گلی و دریاچه ارومیه.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
+  <p>نقشه واقعی ارومیه: میدان انقلاب (ایالت)، خیابان امام و بازار تاریخی، خیام لباس‌فروشی، عطایی میوه‌فروشی، پارک ائللر باغی کنار شهرچای و دریاچه ارومیه.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
      پیاده بگرد، سوار ماشین شو، داخل مغازه‌ها و خانه برو و به حلقه‌های سبز برس تا امتیاز بگیری!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
@@ -207,21 +207,31 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 const CITY = 460, HALF = CITY/2;
 const ROAD_W = 17;
 // چیدمان نزدیک به ارومیه واقعی: محورهای اصلی شهر (شمال = -Z، دریاچه در شرق +X)
-const ROADS_V = [ // خیابان‌های شمالی-جنوبی
-  {p:-185,name:'بلوار مدرس',w:19},{p:-105,name:'خیابان دانشکده',w:15},
-  {p:-38,name:'خیابان خیام',w:17},{p:28,name:'خیابان امام',w:19},
-  {p:105,name:'بلوار شهید بهشتی',w:20},{p:185,name:'خیابان استادان',w:16}];
-const ROADS_H = [ // خیابان‌های شرقی-غربی
-  {p:-185,name:'بلوار ولیعصر',w:18},{p:-105,name:'خیابان عطایی',w:15},
-  {p:-28,name:'خیابان کاشانی',w:16},{p:42,name:'خیابان امام خمینی',w:18},
-  {p:118,name:'بلوار آزادگان',w:19},{p:192,name:'کمربندی خاتم‌الانبیا',w:20}];
+const ROADS_V = [ // شمالی-جنوبی، مثل نقشه واقعی ارومیه (شمال = -Z، دریاچه در شرق +X)
+  {p:-185,name:'بلوار استادان',w:17,col:'#581c87',trade:['کافه استادان','قنادی','رستوران','بوتیک','شیرینی‌سرا','کافی‌شاپ']},
+  {p:-112,name:'خیابان دانشکده',w:17,col:'#1e3a8a',trade:['کتاب‌فروشی','لوازم تحریر','کافه دانشجو','موبایل','آموزشگاه','کتاب و نوشت‌افزار']},
+  {p:-48,name:'خیابان خیام',w:15,col:'#831843',trade:['لباس مردانه','لباس زنانه','لباس بچگانه','بوتیک لباس','کیف و کفش','پارچه‌فروشی','مانتو فروشی','پوشاک']},
+  {p:18,name:'بلوار عطایی',w:16,col:'#14532d',trade:['میوه‌فروشی','سبزی‌فروشی','تره‌بار','آبمیوه و بستنی','میوه و سبزی','خشکبار']},
+  {p:88,name:'خیابان شهید منتظری',w:16,col:'#713f12',trade:['آجیل و خشکبار','عطاری','فرش‌فروشی','مسگری','لبنیات محلی','ادویه‌فروشی']},
+  {p:168,name:'بلوار والفجر',w:18,col:'#0e4d6e',trade:['کافه ساحلی','رستوران','بستنی‌فروشی','چایخانه','آبمیوه']}];
+const ROADS_H = [ // شرقی-غربی
+  {p:-185,name:'بلوار ولیعصر',w:17,col:'#334155',trade:['سوپرمارکت','نانوایی','داروخانه','آرایشگاه','میوه‌فروشی']},
+  {p:-112,name:'بلوار مدرس',w:18,col:'#155e75',trade:['داروخانه','کلینیک','تجهیزات پزشکی','آزمایشگاه','عینک‌سازی']},
+  {p:-42,name:'خیابان سرداران',w:15,col:'#374151',trade:['موبایل','کامپیوتر','لوازم خانگی','تعمیرات موبایل','الکتریکی']},
+  {p:28,name:'خیابان امام خمینی',w:18,col:'#92400e',trade:['طلافروشی','جواهری','پاساژ','ساعت‌فروشی','کتاب‌فروشی','زرگری']},
+  {p:104,name:'خیابان کاشانی',w:16,col:'#7c2d12',trade:['هتل','آژانس مسافرتی','رستوران','صرافی','مهمان‌پذیر']},
+  {p:178,name:'بلوار آزادگان',w:19,col:'#9a3412',trade:['فست‌فود','کافه','رستوران','بستنی‌فروشی','سوپرمارکت','پیتزا']}];
 const ROADS = [...ROADS_V.map(r=>r.p), ...ROADS_H.map(r=>r.p)];
-const ALLEYS_V = [-146,-72,-4,66,146];   // کوچه‌های شمالی-جنوبی
-const ALLEYS_H = [-146,-66,8,80,156];    // کوچه‌های شرقی-غربی
-const PARK = {x:146,z:-146,hw:38,hd:38}; // پارک ائل‌گلی (ایلرباغی) شمال‌شرق
-const SQUARE = {x:-5,z:7,r:26};          // میدان انقلاب، مرکز شهر
+const ALLEYS_V = [-148,-80,-15,53,128];
+const ALLEYS_H = [-148,-77,-7,66,141];
+const PARK = {x:142,z:132,hw:34,hd:40}; // پارک ائللر باغی، جنوب‌شرق کنار رودخانه شهرچای و بلوار والفجر
+const PARK2 = {x:-52,z:142,hw:26,hd:22}; // پارک دانشجو (گوللر باغی)
+const SQUARE = {x:-78,z:28,r:25};        // میدان انقلاب (ایالت)، غرب خیابان امام
+const LANDMARK_ZONES=[[-78,-6,20,11],[54,-12,26,19],[-12,52,11,11],[-66,76,11,11],[118,84,11,11],
+  [-92,76,13,11],[-132,-16,15,13],[-150,64,17,13],[-20,-88,15,11],[122,28,18,18],[-18,178,17,17]];
 const inPark=(x,z,m=0)=>Math.abs(x-PARK.x)<PARK.hw+m && Math.abs(z-PARK.z)<PARK.hd+m;
 const inSquare=(x,z,m=0)=>Math.hypot(x-SQUARE.x,z-SQUARE.z)<SQUARE.r+m;
+const inPark2=(x,z,m=0)=>Math.abs(x-PARK2.x)<PARK2.hw+m && Math.abs(z-PARK2.z)<PARK2.hd+m;
 let seed = 7;
 const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
 const rr = (a,b) => a + rnd()*(b-a);
@@ -518,7 +528,7 @@ monument.position.set(SQUARE.x,7.2,SQUARE.z); monument.castShadow=true; scene.ad
 const sqSign=new THREE.Mesh(new THREE.PlaneGeometry(13,2.6),
   new THREE.MeshStandardMaterial({map:signTex('میدان انقلاب','#14532d'),side:THREE.DoubleSide}));
 sqSign.position.set(SQUARE.x,3.2,SQUARE.z+SQUARE.r+2); scene.add(sqSign);
-// پارک ائل‌گلی: چمن، مسیرهای پیاده، دریاچه کوچک، فواره، نیمکت
+// پارک ائللر باغی: چمن، مسیرهای پیاده، دریاچه کوچک، فواره، نیمکت
 const parkGround=new THREE.Mesh(new THREE.PlaneGeometry(PARK.hw*2,PARK.hd*2),
   new THREE.MeshStandardMaterial({map:grassTex,normalMap:grassN,normalScale:new THREE.Vector2(.5,.5),
     roughnessMap:grassR,aoMap:grassAO,roughness:1}));
@@ -537,8 +547,25 @@ const spray=new THREE.Mesh(new THREE.ConeGeometry(2.6,3.6,36,1,true),
   new THREE.MeshBasicMaterial({color:0xbfe6ff,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));
 spray.position.set(PARK.x+17,5.4,PARK.z+15); scene.add(spray);
 const parkSign=new THREE.Mesh(new THREE.PlaneGeometry(16,3.2),
-  new THREE.MeshStandardMaterial({map:signTex('پارک ائل‌گلی','#14532d'),side:THREE.DoubleSide}));
+  new THREE.MeshStandardMaterial({map:signTex('پارک ائللر باغی','#14532d'),side:THREE.DoubleSide}));
 parkSign.position.set(PARK.x,4,PARK.z+PARK.hd+2); scene.add(parkSign);
+const park2Ground=new THREE.Mesh(new THREE.PlaneGeometry(PARK2.hw*2,PARK2.hd*2),
+  new THREE.MeshStandardMaterial({map:grassTex,normalMap:grassN,aoMap:grassAO,roughness:1}));
+park2Ground.rotation.x=-Math.PI/2; park2Ground.position.set(PARK2.x,.085,PARK2.z);
+park2Ground.receiveShadow=true; scene.add(park2Ground);
+const park2Sign=new THREE.Mesh(new THREE.PlaneGeometry(15,3),
+  new THREE.MeshStandardMaterial({map:signTex('پارک دانشجو (گوللر باغی)','#14532d'),side:THREE.DoubleSide}));
+park2Sign.position.set(PARK2.x,3.6,PARK2.z-PARK2.hd-2); scene.add(park2Sign);
+// رودخانه شهرچای در شرق شهر، کنار ائللر باغی و بلوار والفجر
+const river=new THREE.Mesh(new THREE.PlaneGeometry(15,CITY+80),
+  new THREE.MeshPhysicalMaterial({color:0x2e86b8,roughness:.08,metalness:.12,transparent:true,opacity:.88,clearcoat:1,envMapIntensity:1.7}));
+river.rotation.x=-Math.PI/2; river.position.set(201,.045,0); scene.add(river);
+const riverSign=new THREE.Mesh(new THREE.PlaneGeometry(13,2.6),
+  new THREE.MeshStandardMaterial({map:signTex('رودخانه شهرچای','#0e4d6e'),side:THREE.DoubleSide}));
+riverSign.position.set(190,3.4,66); riverSign.rotation.y=-Math.PI/2; scene.add(riverSign);
+// کمربندی خاتم‌الانبیا دور شهر
+for(const [w,len,x,z,v] of [[16,CITY+40,-216,0,true],[16,CITY+40,216,0,true],[16,CITY+40,0,-216,false],[16,CITY+40,0,216,false]])
+  strip(w,len,x,z,v,roadMat,.055);
 // ۸) انعکاس صفحه‌ای واقعی آب؛ فقط وقتی بازیکن نزدیک است رندر می‌شود تا موبایل کند نشود
 const reflRes = IS_MOBILE?384:768;
 const pondRefl=new Reflector(new THREE.CircleGeometry(10.6,48),
@@ -566,18 +593,24 @@ for(const rv of ROADS_V) for(const rh of ROADS_H) for(let i=-2;i<=2;i++){
 /* ============ ساختمان‌ها و مغازه‌ها ============ */
 const colliders=[];
 const roofMat=new THREE.MeshStandardMaterial({color:0x4a423c,roughness:1});
-const shopNames=['نانوایی','سوپرمارکت','داروخانه','کبابی','چایخانه','موبایل','کتاب‌فروشی','شیرینی‌سرا'];
-const shopCols=['#14532d','#7c2d12','#1e3a8a','#713f12','#581c87','#831843'];
-let shopIdx=0;
+// صنف هر خیابان مثل ارومیه واقعی: عطایی میوه، خیام لباس، امام طلا و بازار و...
+function nearestRoad(x,z){
+  let best=null,bd=1e9,vertical=true;
+  for(const r of ROADS_V){ const d=Math.abs(x-r.p)-r.w/2; if(d<bd){bd=d;best=r;vertical=true;} }
+  for(const r of ROADS_H){ const d=Math.abs(z-r.p)-r.w/2; if(d<bd){bd=d;best=r;vertical=false;} }
+  return {road:best,vertical};
+}
+const awningMats={};
+function awningMat(col){ return awningMats[col]||(awningMats[col]=new THREE.MeshStandardMaterial({color:col,roughness:.85})); }
 // ساختمان‌های قابل ورود: مغازه‌ها و خانه‌ای که واقعاً می‌شود داخلشان رفت
 const ENTERABLE_SPOTS=[
-  {name:'نانوایی',type:'bakery',x:52,z:-16,face:-1,col:'#b45309'},
-  {name:'سوپرمارکت',type:'market',x:52,z:24,face:-1,col:'#14532d'},
-  {name:'داروخانه',type:'pharmacy',x:84,z:-16,face:-1,col:'#1e3a8a'},
-  {name:'کبابی',type:'kabab',x:84,z:24,face:-1,col:'#7c2d12'},
-  {name:'چایخانه',type:'tea',x:-54,z:24,face:1,col:'#581c87'},
-  {name:'خانه مسکونی',type:'home',x:-54,z:-16,face:1,col:'#713f12'},
-  {name:'کلاب رقص',type:'club',x:84,z:76,face:-1,col:'#6d28d9'},
+  {name:'میوه‌فروشی عطایی',type:'market',x:38,z:-18,face:-1,col:'#14532d'},
+  {name:'نانوایی',type:'bakery',x:38,z:66,face:-1,col:'#b45309'},
+  {name:'داروخانه مدرس',type:'pharmacy',x:-28,z:-88,face:1,col:'#155e75'},
+  {name:'کبابی ائللر باغی',type:'kabab',x:112,z:132,face:-1,col:'#7c2d12'},
+  {name:'چایخانه بازار',type:'tea',x:104,z:58,face:-1,col:'#581c87'},
+  {name:'خانه مسکونی',type:'home',x:-164,z:-70,face:1,col:'#713f12'},
+  {name:'کلاب رقص',type:'club',x:64,z:152,face:-1,col:'#6d28d9'},
 ];
 const doors=[], interiorLights=[], enterableZones=[];
 let clubDisco=null; const clubLights=[];
@@ -588,10 +621,32 @@ function building(x,z,w,d,h){
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,roofMat,roofMat,side,side]);
   m.position.set(x,h/2,z); m.castShadow=m.receiveShadow=true; scene.add(m);
   colliders.push({x,z,hw:w/2+.7,hd:d/2+.7});
-  if(rnd()<.42){
-    const sign=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w*.85,13),2.1),
-      new THREE.MeshStandardMaterial({map:signTex(shopNames[shopIdx++%shopNames.length],pick(shopCols)),emissive:0x222222}));
-    sign.position.set(x,3.4,z+d/2+.12); scene.add(sign);
+  if(rnd()<.72){
+    const {road,vertical}=nearestRoad(x,z);
+    road.idx=(road.idx||0)+1;
+    const shopName=road.trade[road.idx%road.trade.length];
+    const sign=new THREE.Mesh(new THREE.PlaneGeometry(Math.min((vertical?d:w)*.85,13),2.1),
+      new THREE.MeshStandardMaterial({map:signTex(shopName,road.col),emissive:0x222222}));
+    const awn=new THREE.Mesh(new THREE.BoxGeometry(Math.min((vertical?d:w)*.8,11),.14,1.7),awningMat(road.col));
+    if(vertical){ const sd=x<road.p?1:-1;
+      sign.position.set(x+sd*(w/2+.12),3.4,z); sign.rotation.y=sd*Math.PI/2;
+      awn.position.set(x+sd*(w/2+.8),2.55,z); awn.rotation.y=Math.PI/2;
+    } else { const sd=z<road.p?1:-1;
+      sign.position.set(x,3.4,z+sd*(d/2+.12)); if(sd<0) sign.rotation.y=Math.PI;
+      awn.position.set(x,2.55,z+sd*(d/2+.8));
+    }
+    awn.castShadow=true; scene.add(sign,awn);
+    // ویترین صنفی: جعبه میوه در عطایی، رگال لباس در خیام
+    if(road.name.includes('عطایی')||road.name.includes('خیام')){
+      const cols=road.name.includes('عطایی')?[0xd64545,0xf2b134,0x3aa655,0xe06a9a]:[0x2e7fc2,0xe06a9a,0xf2f2f2,0x8e5bb5];
+      for(let i=0;i<4;i++){
+        const crate=new THREE.Mesh(new THREE.BoxGeometry(1.15,.75,1.15),
+          new THREE.MeshStandardMaterial({color:cols[i],roughness:.8}));
+        if(vertical) crate.position.set(x+(x<road.p?1:-1)*(w/2+1.5),.38,z-3.4+i*2.25);
+        else crate.position.set(x-3.4+i*2.25,.38,z+(z<road.p?1:-1)*(d/2+1.5));
+        crate.castShadow=true; scene.add(crate);
+      }
+    }
   }
   if(rnd()<.6){
     const ac=new THREE.Mesh(new THREE.BoxGeometry(rr(1.5,3),1,rr(1.5,3)),
@@ -603,7 +658,8 @@ for(let gx=-HALF+24; gx<HALF-18; gx+=26) for(let gz=-HALF+24; gz<HALF-18; gz+=26
   if(ROADS_V.some(r=>Math.abs(gx-r.p)<r.w/2+13)) continue;
   if(ROADS_H.some(r=>Math.abs(gz-r.p)<r.w/2+13)) continue;
   if(ALLEYS_V.some(p=>Math.abs(gx-p)<11)||ALLEYS_H.some(p=>Math.abs(gz-p)<11)) continue;
-  if(inPark(gx,gz,14)||inSquare(gx,gz,12)) continue;
+  if(inPark(gx,gz,14)||inPark2(gx,gz,10)||inSquare(gx,gz,12)||gx>188) continue;
+  if(LANDMARK_ZONES.some(L=>Math.abs(gx-L[0])<L[2]+8&&Math.abs(gz-L[1])<L[3]+8)) continue;
   if(ENTERABLE_SPOTS.some(e=>Math.abs(gx-e.x)<24 && Math.abs(gz-e.z)<24)) continue;
   if(rnd()<.14) continue;
   building(gx+rr(-2.5,2.5), gz+rr(-2.5,2.5), rr(14,20), rr(14,20), rr(11,46));
@@ -826,6 +882,65 @@ function enterableBuilding(spot){
 }
 for(const spot of ENTERABLE_SPOTS) enterableBuilding(spot);
 
+/* ============ جاهای معروف ارومیه، سر جای واقعی‌شان ============ */
+const LANDMARKS=[];
+function landmark(name,x,z,w,d,h,col,signCol,kind='box'){
+  const g=new THREE.Group(); g.position.set(x,0,z); scene.add(g);
+  const fi=Math.floor(rnd()*facades.length);
+  const mat=new THREE.MeshStandardMaterial({map:facades[fi],normalMap:facadeN[fi],roughness:.9,color:col});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[mat,mat,roofMat,roofMat,mat,mat]);
+  body.position.y=h/2; body.castShadow=body.receiveShadow=true; g.add(body);
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w*.92,15),2.2),
+    new THREE.MeshStandardMaterial({map:signTex(name,signCol),emissive:0x2a2a2a,side:THREE.DoubleSide}));
+  sign.position.set(0,Math.min(h-1.4,5.2),d/2+.15); g.add(sign);
+  const domeMat=new THREE.MeshStandardMaterial({color:0x2e7f86,roughness:.45,metalness:.35});
+  if(kind==='bazaar'){ for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){
+      const dome=new THREE.Mesh(new THREE.SphereGeometry(4.6,24,14,0,Math.PI*2,0,Math.PI/2),domeMat);
+      dome.position.set(i*13,h,j*8); dome.castShadow=true; g.add(dome); }
+    const arch=new THREE.Mesh(new THREE.TorusGeometry(3.4,.55,10,24,Math.PI),
+      new THREE.MeshStandardMaterial({color:0xb0714f,roughness:.9}));
+    arch.position.set(0,3.4,d/2+.4); g.add(arch);
+  }
+  if(kind==='mosque'||kind==='church'||kind==='tower'){
+    const tower=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.5,h+9,18),
+      new THREE.MeshStandardMaterial({color:0xc9b18c,roughness:.85}));
+    tower.position.set(w/2-1.6,(h+9)/2,0); tower.castShadow=true; g.add(tower);
+    const cap=new THREE.Mesh(new THREE.ConeGeometry(kind==='tower'?2.6:1.8,kind==='tower'?6:4.2,18),domeMat);
+    cap.position.set(w/2-1.6,h+9+(kind==='tower'?3:2.1),0); cap.castShadow=true; g.add(cap);
+    if(kind!=='tower'){ const dome=new THREE.Mesh(new THREE.SphereGeometry(Math.min(w,d)*.34,26,16,0,Math.PI*2,0,Math.PI/2),domeMat);
+      dome.position.y=h; dome.castShadow=true; g.add(dome); }
+  }
+  colliders.push({x,z,hw:w/2+.7,hd:d/2+.7});
+  LANDMARKS.push({name,x,z});
+  return g;
+}
+landmark('شهرداری ارومیه',-78,-6,30,14,15,0xe8dcc4,'#14532d');
+landmark('موزه مردم‌شناسی',-78,62,20,13,11,0xd8cfc0,'#713f12');
+landmark('بازار تاریخی ارومیه',54,-12,44,30,8,0xcfa87a,'#92400e','bazaar');
+landmark('مسجد جامع',70,-25,13,10,8,0xe2d5bf,'#14532d','mosque');
+landmark('مسجد سردار',-12,52,15,13,9,0xd8cfc0,'#14532d','mosque');
+landmark('کلیسای ننه مریم',-66,76,14,12,10,0xe8e0d0,'#581c87','church');
+landmark('سه‌گنبد',118,84,12,12,13,0xb98a68,'#713f12','tower');
+landmark('موزه ارومیه',-92,76,18,13,10,0xd8cfc0,'#1e3a8a');
+landmark('تورک مال',-132,-16,22,18,17,0xcfd8dc,'#831843');
+landmark('دانشگاه ارومیه',-150,64,26,16,12,0xd8e2ea,'#1e3a8a');
+landmark('بیمارستان امام خمینی',-20,-88,22,14,15,0xf0f4f6,'#155e75');
+// میدان ولایت فقیه، انتهای شرقی خیابان امام کنار بازار
+for(const [mx,mz,mr,mname] of [[122,28,16,'میدان ولایت فقیه'],[-18,178,15,'میدان آذربایجان']]){
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(mr,56),roadMat);
+  disc.rotation.x=-Math.PI/2; disc.position.set(mx,.08,mz); disc.receiveShadow=true; scene.add(disc);
+  const isl=new THREE.Mesh(new THREE.CylinderGeometry(5.5,6,.7,40),
+    new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));
+  isl.position.set(mx,.35,mz); isl.receiveShadow=true; scene.add(isl);
+  colliders.push({x:mx,z:mz,hw:6,hd:6});
+  const ms=new THREE.Mesh(new THREE.PlaneGeometry(12,2.4),
+    new THREE.MeshStandardMaterial({map:signTex(mname,'#14532d'),side:THREE.DoubleSide}));
+  ms.position.set(mx,3,mz+mr+2); scene.add(ms);
+  LANDMARKS.push({name:mname,x:mx,z:mz});
+}
+LANDMARKS.push({name:'میدان انقلاب (ایالت)',x:SQUARE.x,z:SQUARE.z},{name:'پارک ائللر باغی',x:PARK.x,z:PARK.z},
+  {name:'پارک دانشجو',x:PARK2.x,z:PARK2.z},{name:'دریاچه ارومیه',x:238,z:42});
+
 /* سایه تماس (AO) زیر ماشین و آدم: جایی که جسم به زمین می‌چسبد تیره‌تر است */
 const blobTex=(()=>{ const c=document.createElement('canvas'); c.width=c.height=128;
   const g=c.getContext('2d'), gr=g.createRadialGradient(64,64,4,64,64,62);
@@ -848,8 +963,8 @@ function streetSign(name,x,z,rot){
   board.position.y=4.3; board.castShadow=true; g.add(board);
   g.position.set(x,0,z); g.rotation.y=rot; scene.add(g);
 }
-for(const r of ROADS_V){ streetSign(r.name,r.p+r.w/2+3.2,52,-.5); streetSign(r.name,r.p-r.w/2-3.2,-66,.5); }
-for(const r of ROADS_H){ streetSign(r.name,64,r.p+r.w/2+3.2,.2); streetSign(r.name,-78,r.p-r.w/2-3.2,-.2); }
+for(const r of ROADS_V){ streetSign(r.name,r.p+r.w/2+3.2,46,-.5); streetSign(r.name,r.p-r.w/2-3.2,-58,.5); }
+for(const r of ROADS_H){ streetSign(r.name,-20,r.p+r.w/2+3.2,.2); streetSign(r.name,134,r.p-r.w/2-3.2,-.2); }
 const lampHead=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:.7});
 for(const rv of ROADS_V) for(let t=-HALF+30;t<HALF;t+=52) for(const s of [-1,1]){ const p=rv.p;
   const g=new THREE.Group();
@@ -1096,6 +1211,7 @@ function pedDestination(){
   for(let tries=0;tries<24;tries++){
     const kind=rnd(); let x,z;
     if(kind<.2){ x=PARK.x+rr(-PARK.hw+3,PARK.hw-3); z=PARK.z+rr(-PARK.hd+3,PARK.hd-3); }
+    else if(kind<.27){ x=PARK2.x+rr(-PARK2.hw+3,PARK2.hw-3); z=PARK2.z+rr(-PARK2.hd+3,PARK2.hd-3); }
     else if(kind<.34){ const a=rnd()*Math.PI*2, r=rr(12,SQUARE.r-2);
       x=SQUARE.x+Math.cos(a)*r; z=SQUARE.z+Math.sin(a)*r; }
     else if(kind<.48){ x=rr(222,248); z=rr(-190,190); }               // ساحل دریاچه ارومیه
@@ -1124,7 +1240,7 @@ const dancers=[];
 for(let i=0;i<8;i++){
   const [sc,pc]=pick(pedCols), mesh=person(sc,pc);
   const a=i/8*Math.PI*2;
-  mesh.position.set(84+Math.cos(a)*rr(1.2,2.4),.36,76-2.4+Math.sin(a)*rr(1.2,2.4));
+  mesh.position.set(64.4+Math.cos(a)*rr(1.2,2.4),.36,149.6+Math.sin(a)*rr(1.2,2.4));
   mesh.rotation.y=rnd()*6.3; scene.add(mesh);
   dancers.push({mesh,phase:rnd()*9,baseY:.36});
 }
@@ -1374,7 +1490,7 @@ for(let i=0;i<16;i++){
 
 /* ============ بازیکن و مأموریت ============ */
 const player=person(0xffb703,0x1f3a5f);
-player.position.set(14,0,20); scene.add(player);
+player.position.set(-78,0,46); scene.add(player);
 let heading=Math.PI, walkPhase=0, driving=null, speed=0;
 
 /* ============ شخصیت‌ها، گوشی و خانواده ============ */
@@ -1397,14 +1513,14 @@ function addNPC(name,role,shirt,pants,x,z,scale=1){
   const npc={name,role,mesh,msgs:[],phase:Math.random()*9,homeX:x,homeZ:z};
   npcs.push(npc); return npc;
 }
-const mama=addNPC('مامان','mama',0x8e5bb5,0x3a2b55,-57,-20);
-const baba=addNPC('بابا','baba',0x44546a,0x222831,-57,-12);
-const sara=addNPC('سارا','sara',0xe06a9a,0x5b2b44,-56.5,20.5);
-const ali=addNPC('علی','ali',0x2e7fc2,0x222222,4,19);
+const mama=addNPC('مامان','mama',0x8e5bb5,0x3a2b55,-163,-73);
+const baba=addNPC('بابا','baba',0x44546a,0x222831,-163,-67);
+const sara=addNPC('سارا','sara',0xe06a9a,0x5b2b44,102,55);
+const ali=addNPC('علی','ali',0x2e7fc2,0x222222,-70,44);
 let baby=null;
 function spawnBaby(){
   if(baby) return;
-  baby=addNPC('آوا 👶','baby',0xffc2d4,0xfff3f6,-53.5,-16,.48);
+  baby=addNPC('آوا 👶','baby',0xffc2d4,0xfff3f6,-162,-70,.48);
 }
 const pedNames=['رضا','مریم','حسین','زهرا','امیر','فاطمه','محمد','نگار','سعید','لیلا'];
 peds.forEach((pd,i)=>{ pd.name=pedNames[i%pedNames.length]; pd.msgs=[]; pd.role='ped'; });
@@ -1415,7 +1531,7 @@ let stage=localStorage.getItem('arsinStage')||'friend'; // friend|close|married|
 function saveFamily(){ localStorage.setItem('arsinHearts',hearts); localStorage.setItem('arsinStage',stage); }
 function applyStage(){
   if(stage==='married'||stage==='baby'){
-    sara.mesh.position.set(-54.5,0,-13.5); sara.homeX=-54.5; sara.homeZ=-13.5;
+    sara.mesh.position.set(-162.5,0,-68.5); sara.homeX=-162.5; sara.homeZ=-68.5;
   }
   if(stage==='baby') spawnBaby();
 }
@@ -1489,14 +1605,14 @@ function replyFor(npc,text){
   if(npc.role==='sara'){
     if(t.includes('دوستت دارم')){ addHearts(6); return 'منم دوستت دارم آرسین ❤️'; }
     if(t.includes('چای')) return 'چای چایخانه خیلی خوبه ☕';
-    if(t.includes('پارک')) return 'پارک ائل‌گلی رو دوست دارم 🌳 یه روز بریم.';
+    if(t.includes('پارک')) return 'پارک ائللر باغی رو دوست دارم 🌳 یه روز بریم.';
     if(t.includes('سلام')) return 'سلام! 🙂 امروز ارومیه چه هواییه!';
     return stage==='married'||stage==='baby'?'خونه منتظرتم ❤️':'حرف زدن باهات رو دوست دارم 🙂';
   }
   if(npc.role==='ali') return 'بریم میدان انقلاب دور بزنیم؟ 🚗💨';
   if(npc.role==='baby') return 'بابا! 👶💕';
   if(t.includes('سلام')) return 'سلام! روز خوبی تو ارومیه‌ست ☀️';
-  if(t.includes('کجا')) return 'پارک ائل‌گلی و دریاچه ارومیه خیلی قشنگن 🌊';
+  if(t.includes('کجا')) return 'پارک ائللر باغی و دریاچه ارومیه خیلی قشنگن 🌊';
   return 'آره، موافقم! 🙂';
 }
 function addHearts(n){
@@ -1724,6 +1840,7 @@ function drawMinimap(px,pz){
   mm.clearRect(0,0,S,S);
   mm.fillStyle='#2c4a2a'; mm.fillRect(0,0,S,S);
   mm.fillStyle='#2e7fa8'; mm.fillRect(ox+238*scale,0,S,S); // دریاچه ارومیه شرق
+  mm.fillRect(ox+193*scale,0,16*scale,S); // رودخانه شهرچای
   mm.fillStyle='#3f7a34';
   mm.fillRect(ox+(PARK.x-PARK.hw)*scale,ox+(PARK.z-PARK.hd)*scale,PARK.hw*2*scale,PARK.hd*2*scale);
   mm.fillStyle='#454b52';
@@ -1733,6 +1850,14 @@ function drawMinimap(px,pz){
   for(const p of ALLEYS_V) mm.fillRect(ox+p*scale-1,0,2,S);
   for(const p of ALLEYS_H) mm.fillRect(0,ox+p*scale-1,S,2);
   mm.beginPath(); mm.arc(ox+SQUARE.x*scale,ox+SQUARE.z*scale,SQUARE.r*scale,0,7); mm.fill();
+  mm.fillStyle='#3f7a34'; mm.fillRect(ox+(PARK2.x-PARK2.hw)*scale,ox+(PARK2.z-PARK2.hd)*scale,PARK2.hw*2*scale,PARK2.hd*2*scale);
+  mm.fillStyle='#ffd166';
+  for(const L of LANDMARKS){ mm.beginPath(); mm.arc(ox+L.x*scale,ox+L.z*scale,3.2,0,7); mm.fill(); }
+  mm.fillStyle='#fff'; mm.font='bold 10px Tahoma'; mm.textAlign='center';
+  mm.fillText('میدان انقلاب',ox+SQUARE.x*scale,ox+(SQUARE.z-30)*scale);
+  mm.fillText('بازار',ox+54*scale,ox-34*scale);
+  mm.fillText('ائللر باغی',ox+PARK.x*scale,ox+(PARK.z+48)*scale);
+  mm.fillText('دریاچه',ox+246*scale,ox+42*scale);
   mm.fillStyle='#4dff88';
   mm.beginPath(); mm.arc(ox+target.position.x*scale,ox+target.position.z*scale,7,0,7); mm.fill();
   for(const c of cops){ if(c.mode==='off') continue;
@@ -1882,7 +2007,7 @@ function say(e,text,dur=3.2,voice=false){
   tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); tex.needsUpdate=true; sp.visible=true; e.bubbleT=dur;
   if(voice) speakFa(text,pitchFor(e));
 }
-const ambientLines=['امروز ارومیه چه هواییه! ☀️','بریم پارک ائل‌گلی؟ 🌳','دریاچه ارومیه رو دیدی؟ 🌊',
+const ambientLines=['امروز ارومیه چه هواییه! ☀️','بریم پارک ائللر باغی؟ 🌳','دریاچه ارومیه رو دیدی؟ 🌊',
   'یه چای می‌چسبه ☕','میدان انقلاب شلوغه امروز','نان تازه گرفتم 🍞','خیابان امام خیلی قشنگه',
   'مواظب ماشین‌ها باش! 🚗','هوا داره سرد می‌شه 🧥','بریم کبابی؟ 🍢','این شهر رو دوست دارم ❤️',
   'دلم برای دریاچه تنگ شده 🌊','امروز مدرسه تعطیله؟ 😄','یه دور بزنیم؟ 🚶'];
@@ -1950,7 +2075,7 @@ function busted(){
   addScore(-200); wanted=0; renderStars(); bustedCool=6;
   for(const c of cops){ c.mode='off'; c.mesh.visible=false; c.officer.visible=false; }
   if(driving){ driving.speed=0; driving=null; }
-  speed=0; player.visible=true; player.position.set(14,0,20); heading=Math.PI;
+  speed=0; player.visible=true; player.position.set(-78,0,46); heading=Math.PI;
   playerHp=Math.max(playerHp,60); renderHp();
   toast('🚔 پلیس گرفتی! جریمه شدی و آزاد شدی');
   beep(330,.35,'square',.12);
@@ -2001,7 +2126,7 @@ function hurtPlayer(n){
   shake=Math.max(shake,.35); beep(140,.15,'square',.12);
   if(playerHp<=0){
     playerHp=100; renderHp(); wanted=Math.max(0,wanted-1); renderStars();
-    player.position.set(14,0,20); heading=Math.PI;
+    player.position.set(-78,0,46); heading=Math.PI;
     toast('💫 بیهوش شدی و تو میدان انقلاب به هوش اومدی');
   }
 }
