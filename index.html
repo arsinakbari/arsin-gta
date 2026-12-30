@@ -151,7 +151,10 @@
   #clubPlayer{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom));width:min(72vw,238px);display:none;padding:7px;text-align:center;pointer-events:auto}
   #clubPlayer.open{display:block}
   #clubTitle{font-size:13px;font-weight:900;line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #clubFrame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;pointer-events:auto}
+  #clubAudio{display:none}
+  #clubStatus{font-size:11px;line-height:1.7;opacity:.92}
+  #clubPlay{min-width:92px}
+  #clubPlay:disabled{opacity:.55;cursor:default}
   #clubControls{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:5px;font-size:11px}
   .clubBtn{font-family:inherit;font-weight:900;border:0;border-radius:9px;padding:6px 10px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;pointer-events:auto;touch-action:manipulation}
   @media (min-width:900px){ .btn{width:62px;height:62px} .btn.big{width:76px;height:76px} #minimap{width:132px;height:132px} }
@@ -212,10 +215,11 @@
 <div class="hud panel" id="mission">🎯 <b>مأموریت:</b> <span id="missionText">به حلقه سبز برس!</span></div>
 <div class="hud panel" id="minimapWrap"><canvas id="minimap" width="224" height="224"></canvas></div>
 <div class="hud panel" id="toast"></div>
-<div class="hud panel" id="clubPlayer" aria-label="پخش‌کننده رسمی آهنگ‌های شایان یو">
+<div class="hud panel" id="clubPlayer" aria-label="پخش‌کننده آفلاین آهنگ‌های شایان یو">
   <div id="clubTitle">🎵 شایان یو</div>
-  <iframe id="clubFrame" title="Shayan Yo official YouTube player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <div id="clubControls"><button class="clubBtn" id="clubPrev">⏮ قبلی</button><span>کانال رسمی یوتیوب</span><button class="clubBtn" id="clubNext">بعدی ⏭</button></div>
+  <audio id="clubAudio" preload="none"></audio>
+  <div id="clubStatus">فایل مجاز آفلاین هنوز داخل بازی نیست</div>
+  <div id="clubControls"><button class="clubBtn" id="clubPrev">⏮ قبلی</button><button class="clubBtn" id="clubPlay" disabled>🔒 فایل مجاز نیست</button><button class="clubBtn" id="clubNext">بعدی ⏭</button></div>
 </div>
 <div class="hud panel" id="speed"><b id="kmh">0</b>کیلومتر/ساعت</div>
 
@@ -310,7 +314,7 @@
 <div id="start">
   <h1>ARSIN <span>GTA</span></h1>
   <p>نقشه دقیق‌تر ارومیه بر اساس داده آزاد OpenStreetMap: میدان انقلاب (ایالت)، بازار و مسجد جامع، خیام لباس‌فروشی، عطایی میوه‌فروشی، بلوار درستکار و فضلا و پارک صفایی و برج درستکار، رودکی، جام‌جم، برق، سعدی، فردوسی، بهداری و ده‌ها محله و کوچه نام‌دار و مغازه معروف و میدان و پارک و مدرسه ارومیه؛ هر محله کوچه‌های خودش را دارد با خانه در دو طرف کوچه و مغازه‌های تابلودار بر خیابان اصلی محله.<br>همه‌جا می‌تونی بری؛ کوچه، پارک، پیاده‌رو و ساحل!<br>
-     ۲۵ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پولت ∞ بی‌نهایت است، هرچه خواستی مثل بازار واقعی خرید کن: موبایل‌فروشی سرداران (آیفون هم هست 📱)، بوتیک و کفش خیام، نمایشگاه ماشین آزادگان و املاک درستکار؛ گوشی و ماشین و خانه و کفش و لباس و استایل بخر و استفاده کن؛ پنت‌هاوس استادان را که خریدی از لابی با آسانسور 🛗 برو بالای برج، زن و خانواده‌ات آنجا زندگی می‌کنند 🌆، با دوربین گوشی تو شهر عکس بگیر؛ تو کلاب رقص آزادگان چند آهنگ واقعی شایان یو از کانال رسمی یوتیوبش چرخه‌ای پخش می‌شود 🎵 و شهر را با روز و شب و ترافیک زنده بگرد!</p>
+     ۲۵ مرحله داستانی در ارومیه داری: خانه درستکار، بازار، عطایی، خیام، مسابقه، تاکسی، دریاچه، اتاق فرار و گیم‌نت و جنگ فومی شهریاری، و بازی‌های گروهی زیاد در پارک آزادگان: جنگ بمباران فومی، موشک قلبی، مسابقه گروهی، پرچم تیمی، گنج گروهی و دفاع از قلب؛ با قلب و جان و دوستان آنلاین هم‌تیمی؛ پولت ∞ بی‌نهایت است، هرچه خواستی مثل بازار واقعی خرید کن: موبایل‌فروشی سرداران (آیفون هم هست 📱)، بوتیک و کفش خیام، نمایشگاه ماشین آزادگان و املاک درستکار؛ گوشی و ماشین و خانه و کفش و لباس و استایل بخر و استفاده کن؛ پنت‌هاوس استادان را که خریدی از لابی با آسانسور 🛗 برو بالای برج، زن و خانواده‌ات آنجا زندگی می‌کنند 🌆، با دوربین گوشی تو شهر عکس بگیر؛ تو کلاب رقص آزادگان رقص نور هست و آهنگ شایان یو فقط با فایل مجازِ آفلاینِ داخل خود بازی پخش می‌شود، نه آنلاین 🎵 و شهر را با روز و شب و ترافیک زنده بگرد!</p>
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
@@ -881,6 +885,8 @@ const zebraMat=new THREE.MeshStandardMaterial({color:0xf2f2ea,roughness:.85});
 
 /* ============ ساختمان‌ها و مغازه‌ها ============ */
 const colliders=[];
+const ROUNDABOUTS=[]; // جزیره وسط میدان‌ها؛ تاکسی دورشان می‌چرخد
+const TAXI_POLE_POINTS=[]; // پایه تابلو/چراغ/تیر/درخت برای برخورد تاکسی
 const roofMat=new THREE.MeshStandardMaterial({color:0x4a423c,roughness:1});
 // صنف هر خیابان مثل ارومیه واقعی: عطایی میوه، خیام لباس، امام طلا و بازار و...
 function nearestRoad(x,z){
@@ -1702,6 +1708,7 @@ for(const [mx,mz,mr,mname] of [[-66.6,-23.4,15,'میدان ولایت فقیه']
     new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));
   isl.position.set(mx,.35,mz); isl.receiveShadow=true; scene.add(isl);
   colliders.push({x:mx,z:mz,hw:5.7,hd:5.7});
+  ROUNDABOUTS.push({x:mx,z:mz,r:5.7,roadR:mr,name:mname});
   const ms=new THREE.Mesh(new THREE.PlaneGeometry(12,2.4),
     new THREE.MeshStandardMaterial({map:signTex(mname,'#14532d','#fff',true),side:THREE.DoubleSide}));
   ms.position.set(mx,3,mz+mr+2); scene.add(ms);
@@ -1726,7 +1733,29 @@ function contactShadow(parent,w,d,y=.03){
 const poleMat=new THREE.MeshStandardMaterial({color:0x5b636a,roughness:.45,metalness:.75});
 const SIGN_BOARDS=[];
 function signBoard(text,bg,x,y,z,w,h,rot,poleH){
-  SIGN_BOARDS.push({text,bg,x,y,z,w,h,rot,poleH});
+  // پایه تابلو نباید وسط خیابان باشد؛ اگر هست، به بیرون لبه خیابان منتقل می‌شود
+  let px=x,pz=z;
+  const segs=[
+    ...ROADS_V.map(r=>({x1:r.p,z1:-HALF,x2:r.p,z2:HALF,w:r.w})),
+    ...ROADS_H.map(r=>({x1:-HALF,z1:r.p,x2:HALF,z2:r.p,w:r.w})),
+    ...DIAG_ROADS];
+  for(let iter=0;iter<12;iter++){
+    let moved=false;
+    for(const r of segs){
+      const dx=r.x2-r.x1,dz=r.z2-r.z1,L2=dx*dx+dz*dz;
+      const t=Math.max(0,Math.min(1,((px-r.x1)*dx+(pz-r.z1)*dz)/L2));
+      const cx=r.x1+t*dx,cz=r.z1+t*dz;
+      let ox=px-cx,oz=pz-cz; const d=Math.hypot(ox,oz),need=r.w/2+2.8;
+      if(d<need){
+        if(d<.01){ const L=Math.sqrt(L2); ox=-dz/L; oz=dx/L; }
+        else { ox/=d; oz/=d; }
+        px=cx+ox*need; pz=cz+oz*need; moved=true; break;
+      }
+    }
+    if(!moved) break;
+  }
+  SIGN_BOARDS.push({text,bg,x:px,y,z:pz,w,h,rot,poleH});
+  TAXI_POLE_POINTS.push({x:px,z:pz,r:.12,kind:'sign'});
 }
 function streetSign(name,x,z,rot){
   signBoard(name,'#14532d',x,4.3,z,7.2,1.6,rot,4.8);
@@ -2499,7 +2528,9 @@ const FABRIC_STATS={};
   instanced(new THREE.CylinderGeometry(.09,.09,4.4,10),poleMat,
     shownSigns.filter(s=>s.pole).map(s=>({
       m:matBasis(s.x,2.2,s.z,[1,0,0],[0,1,0],[0,0,1],1,1,1)})),true);
+  for(const s of shownSigns) if(s.pole) TAXI_POLE_POINTS.push({x:s.x,z:s.z,r:.12,kind:'alley-sign'});
 
+  for(const t of trees) TAXI_POLE_POINTS.push({x:t.x,z:t.z,r:.36*t.s,kind:'tree'});
   for(const n of NEIGHBORHOODS){
     let nd=1e9;
     for(const b of houses) nd=Math.min(nd,Math.hypot(b.x-n.x,b.z-n.z));
@@ -2530,6 +2561,7 @@ const lampHead=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,
     m4.makeTranslation(L.x-L.sd*2,6.25,L.z); heads.setMatrixAt(i,m4);
   });
   poles.castShadow=true;
+  for(const L of lamps) TAXI_POLE_POINTS.push({x:L.x,z:L.z,r:.14,kind:'lamp'});
   for(const m of [poles,arms,heads]){ m.frustumCulled=false; scene.add(m); }
 }
 { // تیرهای برق و سیم‌های آویزان کنار خیابان‌های اصلی
@@ -2546,6 +2578,7 @@ const lampHead=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,
     m4.makeTranslation(sp.x,8.25,sp.z); cross.setMatrixAt(i,m4);
   });
   ppoles.castShadow=true;
+  for(const sp of poleSpots) TAXI_POLE_POINTS.push({x:sp.x,z:sp.z,r:.2,kind:'power'});
   for(const m of [ppoles,cross]){ m.frustumCulled=false; scene.add(m); }
   const wirePts=[];
   for(const rv of ROADS_V){
@@ -2575,6 +2608,7 @@ function tree(x,z,s=1){
   for(let i=0;i<4;i++) blobs.push({dx:rr(-.9,.9)*s,y:(3.1+i*.75)*s,dz:rr(-.9,.9)*s,
     r:rr(1.3,2)*s,col:pick([0x3e7a34,0x4c8a3a,0x356b2e,0x5d9a44])});
   treeList.push({x,z,s,blobs});
+  TAXI_POLE_POINTS.push({x,z,r:.36*s,kind:'tree'});
 }
 function buildTrees(){
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
@@ -2874,44 +2908,74 @@ for(let i=0;i<8;i++){
   mesh.rotation.y=rnd()*6.3; scene.add(mesh);
   dancers.push({mesh,phase:rnd()*9,baseY:.36});
 }
-/* آهنگ‌های واقعی کلاب: فقط پخش جاسازی‌شده از کانال رسمی یوتیوب شایان یو؛
-   هیچ فایل صوتی دانلود یا داخل بازی کپی نشده است. پخش‌کننده هنگام حضور در
-   کلاب دیده می‌شود و با خروج از کلاب متوقف می‌شود. */
+/* آهنگ کلاب فقط آفلاین و فقط با فایل مجاز داخل خود بازی.
+   هیچ لینک اینترنتی یا استریم یا فایل مصنوعی/بدون مجوز استفاده نمی‌شود.
+   برای فعال‌شدن هر آهنگ باید فایل صوتیِ دارای مجوز پخش، به‌صورت data URI
+   داخل همین فایل یا فایل همراهِ بسته بازی گذاشته شود و licensed:true شود.
+   تا وقتی چنین فایلی داده نشده src خالی می‌ماند و کلاب بدون آهنگِ جعلی کار می‌کند. */
 const CLUB_TRACKS=[
-  {name:'باور کن',bpm:100,youtube:'ByzRdd5f7ZE'},
-  {name:'منم بلدم',bpm:104,youtube:'rk_mHUETBnE'},
-  {name:'لی‌لی',bpm:112,youtube:'PPZj3UiN5LA'},
-  {name:'ببر زخمی',bpm:96,youtube:'9hxK2fH9hmc'},
-  {name:'الکی',bpm:108,youtube:'COhZLhFkcRE'},
+  {name:'باور کن',bpm:100,src:'',licensed:false},
+  {name:'منم بلدم',bpm:104,src:'',licensed:false},
+  {name:'لی‌لی',bpm:112,src:'',licensed:false},
+  {name:'ببر زخمی',bpm:96,src:'',licensed:false},
+  {name:'الکی',bpm:108,src:'',licensed:false},
 ];
 const clubState={track:0,bars:0,playing:false,inside:false,loaded:-1};
 const clubPlayerEl=document.getElementById('clubPlayer');
-const clubFrameEl=document.getElementById('clubFrame');
+const clubAudioEl=document.getElementById('clubAudio');
 const clubTitleEl=document.getElementById('clubTitle');
+const clubStatusEl=document.getElementById('clubStatus');
+const clubPlayEl=document.getElementById('clubPlay');
+function clubStopAudio(){
+  clubAudioEl.pause();
+  clubAudioEl.removeAttribute('src');
+  clubAudioEl.load();
+  clubState.playing=false;
+  clubState.loaded=-1;
+  clubPlayEl.textContent='▶️ پخش آفلاین';
+}
 function clubLoadTrack(fromTap){
   const tr=CLUB_TRACKS[clubState.track];
-  const order=CLUB_TRACKS.slice(clubState.track).concat(CLUB_TRACKS.slice(0,clubState.track));
   clubTitleEl.textContent='🎵 شایان یو ـ '+tr.name;
-  /* علت پخش‌نشدن: #clubPlayer کلاس hud داشت و pointer-events:none بود، پس ضربه
-     روی آیکون پخش به یوتیوب نمی‌رسید. حالا pointer-events:auto است و با یک ضربه
-     روی ▶️ خود پخش‌کننده رسمی، آهنگ با صدا پخش می‌شود (پخش خودکار با صدا روی
-     گوشی بدون ضربه کاربر بسته است). */
-  clubFrameEl.src='https://www.youtube-nocookie.com/embed/'+tr.youtube+
-    '?autoplay=1&rel=0&playsinline=1&loop=1&playlist='+
-    order.map(x=>x.youtube).join(',');
-  clubState.loaded=clubState.track;
-  clubState.playing=true;
-  toast(fromTap?'🎵 آهنگ واقعی شایان یو: «'+tr.name+'»'
-               :'🎵 روی ▶️ وسط پخش‌کننده بزن تا آهنگ شایان یو بخونه');
+  if(!tr.licensed||!tr.src){
+    clubStopAudio();
+    clubPlayEl.disabled=true;
+    clubPlayEl.textContent='🔒 فایل مجاز نیست';
+    clubStatusEl.textContent='فایل مجاز آفلاین این آهنگ هنوز داخل بازی نیست؛ آنلاین هم پخش نمی‌شود.';
+    if(fromTap) toast('🎵 فایل مجاز آفلاین «'+tr.name+'» هنوز داخل بازی نیست');
+    return;
+  }
+  clubPlayEl.disabled=false;
+  clubStatusEl.textContent='پخش آفلاین از فایل داخل بازی';
+  if(clubState.loaded!==clubState.track){
+    clubAudioEl.src=tr.src;
+    clubState.loaded=clubState.track;
+  }
+  clubAudioEl.play().then(()=>{
+    clubState.playing=true;
+    clubPlayEl.textContent='⏸ توقف';
+    toast('🎵 آهنگ آفلاین شایان یو: «'+tr.name+'»');
+  }).catch(()=>{
+    clubState.playing=false;
+    clubPlayEl.textContent='▶️ پخش آفلاین';
+    if(fromTap) toast('🎵 روی ▶️ بزن تا آهنگ آفلاین بخونه');
+  });
 }
 function clubChangeTrack(step){
   clubState.track=(clubState.track+step+CLUB_TRACKS.length)%CLUB_TRACKS.length;
   if(clubState.inside) clubLoadTrack(true);
+  else clubTitleEl.textContent='🎵 شایان یو ـ '+CLUB_TRACKS[clubState.track].name;
 }
 document.getElementById('clubPrev').addEventListener('click',()=>clubChangeTrack(-1));
 document.getElementById('clubNext').addEventListener('click',()=>clubChangeTrack(1));
+clubPlayEl.addEventListener('click',()=>{
+  if(clubState.playing){ clubAudioEl.pause(); clubState.playing=false; clubPlayEl.textContent='▶️ پخش آفلاین'; }
+  else clubLoadTrack(true);
+});
+clubAudioEl.addEventListener('ended',()=>clubChangeTrack(1));
 function clubNextTrack(){ clubChangeTrack(1); }
-window.ARSIN_CLUB={tracks:CLUB_TRACKS.map(t=>t.name),
+window.ARSIN_CLUB={tracks:CLUB_TRACKS.map(t=>t.name),offline:true,
+  licensedTracks:CLUB_TRACKS.filter(t=>t.licensed&&t.src).length,
   get track(){return CLUB_TRACKS[clubState.track].name;},
   get playing(){return clubState.playing;},next:()=>clubNextTrack(),
   update:(dt,t,inside)=>updateClub(dt,t,inside)};
@@ -2930,10 +2994,8 @@ function updateClub(dt,t,insideClub){
     pulse=Math.exp(-phase*5);
   } else if(clubState.inside){
     clubState.inside=false;
-    clubState.playing=false;
-    clubState.loaded=-1;
     clubPlayerEl.classList.remove('open');
-    clubFrameEl.src='about:blank';
+    clubStopAudio();
   }
   // رقص نور هماهنگ با ضرب تقریبی آهنگ
   const lightCols=[0xff2ea6,0x22d3ee,0xfacc15,0x7c3aed];
@@ -5769,9 +5831,9 @@ let taxiState='idle'; // idle|coming|boarding|riding
 let taxiRoute=[], taxiDest=null, taxiFare=0, taxiDist=0;
 let taxiWatch={t:0,best:1e18};
 const TAXI_ROADS=[
-  ...ROADS_V.map(r=>({name:r.name,x1:r.p,z1:-HALF,x2:r.p,z2:HALF})),
-  ...ROADS_H.map(r=>({name:r.name,x1:-HALF,z1:r.p,x2:HALF,z2:r.p})),
-  ...DIAG_ROADS.map(r=>({name:r.name,x1:r.x1,z1:r.z1,x2:r.x2,z2:r.z2}))];
+  ...ROADS_V.map(r=>({name:r.name,x1:r.p,z1:-HALF,x2:r.p,z2:HALF,w:r.w})),
+  ...ROADS_H.map(r=>({name:r.name,x1:-HALF,z1:r.p,x2:HALF,z2:r.p,w:r.w})),
+  ...DIAG_ROADS.map(r=>({name:r.name,x1:r.x1,z1:r.z1,x2:r.x2,z2:r.z2,w:r.w}))];
 function snapToRoad(x,z){
   let best=null,bd=1e18;
   for(const r of TAXI_ROADS){
@@ -5784,17 +5846,267 @@ function snapToRoad(x,z){
   return best;
 }
 function nearestRoadPoint(x,z){ return snapToRoad(x,z); }
+
+/* برخورد تاکسی: بدنه حدود ۱٫۹ واحد عرض دارد؛ شعاع امن ۱٫۳ یعنی مرکز تاکسی
+   دست‌کم همین‌قدر از خانه/تابلو/جزیره میدان فاصله می‌گیرد. */
+const TAXI_RADIUS=1.3;
+let taxiBoxesCache=null,taxiBoxesKey='';
+function taxiBoxes(){
+  // دیوارهای ساختمان قابل ورود در colliders‌اند، ولی وسط ساختمان هم برای تاکسی ممنوع است
+  const key=colliders.length+':'+enterableZones.length;
+  if(!taxiBoxesCache||taxiBoxesKey!==key){
+    taxiBoxesKey=key;
+    taxiBoxesCache=colliders.concat(enterableZones.filter(z=>z.y0===undefined||z.y0<2.5));
+  }
+  return taxiBoxesCache;
+}
+/* شبکه مکانی مانع‌ها: جست‌وجوی برخورد فقط خانه/تابلوهای نزدیک را بررسی می‌کند */
+let taxiGridCache=null,taxiGridKey='';
+function taxiGrid(){
+  const key=colliders.length+':'+enterableZones.length+':'+TAXI_POLE_POINTS.length;
+  if(taxiGridCache&&taxiGridKey===key) return taxiGridCache;
+  taxiGridKey=key;
+  const cell=32,map=new Map();
+  const bucket=(cx,cz)=>{
+    const k=cx+','+cz;
+    if(!map.has(k)) map.set(k,{boxes:[],poles:[]});
+    return map.get(k);
+  };
+  for(const c of taxiBoxes()){
+    if(c.y0!==undefined&&c.y0>2.5) continue;
+    const x0=Math.floor((c.x-c.hw-3)/cell),x1=Math.floor((c.x+c.hw+3)/cell);
+    const z0=Math.floor((c.z-c.hd-3)/cell),z1=Math.floor((c.z+c.hd+3)/cell);
+    for(let cx=x0;cx<=x1;cx++) for(let cz=z0;cz<=z1;cz++) bucket(cx,cz).boxes.push(c);
+  }
+  for(const q of TAXI_POLE_POINTS)
+    bucket(Math.floor(q.x/cell),Math.floor(q.z/cell)).poles.push(q);
+  taxiGridCache={cell,map};
+  return taxiGridCache;
+}
+function taxiNearby(x,z,rad=4){
+  const {cell,map}=taxiGrid(),boxes=new Set(),poles=new Set();
+  const x0=Math.floor((x-rad)/cell),x1=Math.floor((x+rad)/cell);
+  const z0=Math.floor((z-rad)/cell),z1=Math.floor((z+rad)/cell);
+  for(let cx=x0;cx<=x1;cx++) for(let cz=z0;cz<=z1;cz++){
+    const b=map.get(cx+','+cz); if(!b) continue;
+    for(const c of b.boxes) boxes.add(c);
+    for(const q of b.poles) poles.add(q);
+  }
+  return {boxes,poles};
+}
+function taxiSegmentNearby(a,b){
+  const boxes=new Set(),poles=new Set();
+  const len=Math.hypot(b.x-a.x,b.z-a.z),steps=Math.max(1,Math.ceil(len/14));
+  for(let i=0;i<=steps;i++){
+    const near=taxiNearby(a.x+(b.x-a.x)*i/steps,a.z+(b.z-a.z)*i/steps,5);
+    for(const c of near.boxes) boxes.add(c);
+    for(const q of near.poles) poles.add(q);
+  }
+  return {boxes,poles};
+}
+function taxiSegPoint(a,b,x,z){
+  const dx=b.x-a.x,dz=b.z-a.z,L2=dx*dx+dz*dz;
+  const t=L2?Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/L2)):0;
+  const px=a.x+t*dx,pz=a.z+t*dz;
+  return {t,px,pz,dist:Math.hypot(x-px,z-pz)};
+}
+function taxiClearance(x,z){
+  let best=Math.hypot(x-SQUARE.x,z-SQUARE.z)-9.6-TAXI_RADIUS;
+  for(const o of ROUNDABOUTS) best=Math.min(best,Math.hypot(x-o.x,z-o.z)-o.r-TAXI_RADIUS);
+  const near=taxiNearby(x,z,42);
+  for(const c of near.boxes){
+    const dx=Math.max(Math.abs(x-c.x)-c.hw,0),dz=Math.max(Math.abs(z-c.z)-c.hd,0);
+    const outside=Math.hypot(dx,dz);
+    const inside=(Math.abs(x-c.x)<c.hw&&Math.abs(z-c.z)<c.hd)
+      ?-Math.min(c.hw-Math.abs(x-c.x),c.hd-Math.abs(z-c.z)):outside;
+    best=Math.min(best,inside-TAXI_RADIUS);
+  }
+  for(const p of near.poles)
+    best=Math.min(best,Math.hypot(x-p.x,z-p.z)-p.r-TAXI_RADIUS);
+  return best;
+}
+function taxiClearanceDetail(x,z){
+  let best={clear:Math.hypot(x-SQUARE.x,z-SQUARE.z)-9.6-TAXI_RADIUS,kind:'square-island'};
+  for(const o of ROUNDABOUTS){ const clear=Math.hypot(x-o.x,z-o.z)-o.r-TAXI_RADIUS;
+    if(clear<best.clear) best={clear,kind:'roundabout',name:o.name,x:o.x,z:o.z,r:o.r}; }
+  const near=taxiNearby(x,z,42);
+  for(const c of near.boxes){
+    const dx=Math.max(Math.abs(x-c.x)-c.hw,0),dz=Math.max(Math.abs(z-c.z)-c.hd,0);
+    const inside=(Math.abs(x-c.x)<c.hw&&Math.abs(z-c.z)<c.hd)
+      ?-Math.min(c.hw-Math.abs(x-c.x),c.hd-Math.abs(z-c.z)):Math.hypot(dx,dz);
+    const clear=inside-TAXI_RADIUS;
+    if(clear<best.clear) best={clear,kind:'collider',x:c.x,z:c.z,hw:c.hw,hd:c.hd};
+  }
+  for(const q of near.poles){ const clear=Math.hypot(x-q.x,z-q.z)-q.r-TAXI_RADIUS;
+    if(clear<best.clear) best={clear,kind:q.kind,x:q.x,z:q.z,r:q.r}; }
+  return best;
+}
+function taxiPointClear(x,z,r=TAXI_RADIUS){
+  if(Math.hypot(x-SQUARE.x,z-SQUARE.z)<9.6+r) return false;
+  for(const o of ROUNDABOUTS) if(Math.hypot(x-o.x,z-o.z)<o.r+r) return false;
+  const near=taxiNearby(x,z,r+3);
+  for(const c of near.boxes)
+    if(Math.abs(x-c.x)<c.hw+r&&Math.abs(z-c.z)<c.hd+r) return false;
+  for(const p of near.poles) if(Math.hypot(x-p.x,z-p.z)<p.r+r) return false;
+  return true;
+}
+function taxiPointOnRoad(x,z){
+  const snap=snapToRoad(x,z);
+  if(snap.dist<=snap.road.w/2-1.45) return true;
+  if(Math.hypot(x-SQUARE.x,z-SQUARE.z)<=SQUARE.r-1.45) return true;
+  return ROUNDABOUTS.some(o=>Math.hypot(x-o.x,z-o.z)<=o.roadR-1.45);
+}
+function taxiSegmentHitsBox(a,b,c){
+  const ex=c.hw+TAXI_RADIUS,ez=c.hd+TAXI_RADIUS;
+  let t0=0,t1=1;
+  for(const [start,dir,center,half] of [[a.x,b.x-a.x,c.x,ex],[a.z,b.z-a.z,c.z,ez]]){
+    if(Math.abs(dir)<1e-9){ if(Math.abs(start-center)>half) return false; }
+    else{
+      let ta=(center-half-start)/dir,tb=(center+half-start)/dir;
+      if(ta>tb)[ta,tb]=[tb,ta];
+      t0=Math.max(t0,ta); t1=Math.min(t1,tb);
+      if(t0>t1) return false;
+    }
+  }
+  return true;
+}
+function taxiSegmentObstacle(a,b){
+  const circles=[{x:SQUARE.x,z:SQUARE.z,r:9.6,roadR:SQUARE.r},...ROUNDABOUTS];
+  for(const o of circles)
+    if(taxiSegPoint(a,b,o.x,o.z).dist<o.r+TAXI_RADIUS)
+      return {kind:'circle',x:o.x,z:o.z,r:o.r,roadR:o.roadR};
+  const near=taxiSegmentNearby(a,b);
+  for(const c of near.boxes)
+    if(taxiSegmentHitsBox(a,b,c)) return {kind:'box',c};
+  for(const p of near.poles)
+    if(taxiSegPoint(a,b,p.x,p.z).dist<p.r+TAXI_RADIUS)
+      return {kind:'circle',x:p.x,z:p.z,r:p.r,roadR:0};
+  return null;
+}
+function taxiDetour(a,b,obs){
+  const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+  if(len<.01) return null;
+  const ux=dx/len,uz=dz/len,nx=-uz,nz=ux;
+  const tryPts=pts=>{
+    if(!pts||pts.length<2) return null;
+    for(const pt of pts) if(!taxiPointOnRoad(pt.x,pt.z)||!taxiPointClear(pt.x,pt.z)) return null;
+    const all=[a,...pts,b];
+    for(let i=0;i<all.length-1;i++){
+      if(taxiSegmentObstacle(all[i],all[i+1])) return null;
+      // قطعه دورزدن هم باید داخل خیابان/میدان بماند، نه روی پیاده‌رو
+      const segLen=Math.hypot(all[i+1].x-all[i].x,all[i+1].z-all[i].z);
+      const samples=Math.max(1,Math.ceil(segLen/2));
+      for(let k=1;k<samples;k++){
+        const x=all[i].x+(all[i+1].x-all[i].x)*k/samples;
+        const z=all[i].z+(all[i+1].z-all[i].z)*k/samples;
+        if(!taxiPointOnRoad(x,z)) return null;
+      }
+    }
+    return pts;
+  };
+  if(obs.kind==='circle'){
+    const relx=obs.x-a.x,relz=obs.z-a.z;
+    const s=relx*ux+relz*uz,lat=relx*nx+relz*nz;
+    const firstSide=lat>0?-1:1;
+    for(const extra of [1.25,.55]){
+    const R=obs.r+TAXI_RADIUS+extra;
+    const half=Math.sqrt(Math.max(0,R*R-lat*lat));
+    const s1=Math.max(0,s-half),s2=Math.min(len,s+half);
+    if(s1>=s2) continue;
+    for(const side of [firstSide,-firstSide]){
+      const entry={x:a.x+ux*s1,z:a.z+uz*s1},exit={x:a.x+ux*s2,z:a.z+uz*s2};
+      const a1=Math.atan2(entry.z-obs.z,entry.x-obs.x);
+      const a2=Math.atan2(exit.z-obs.z,exit.x-obs.x);
+      const amid=Math.atan2(side*nz,side*nx);
+      const norm=v=>{while(v>Math.PI)v-=Math.PI*2;while(v<-Math.PI)v+=Math.PI*2;return v;};
+      let delta=norm(a2-a1);
+      if(Math.abs(norm(a1+delta/2-amid))>Math.PI/2) delta-=Math.sign(delta||1)*Math.PI*2;
+      const steps=Math.max(3,Math.ceil(Math.abs(delta)/.2)),pts=[entry];
+      for(let i=1;i<steps;i++){
+        const ang=a1+delta*i/steps;
+        pts.push({x:obs.x+Math.cos(ang)*R,z:obs.z+Math.sin(ang)*R});
+      }
+      pts.push(exit);
+      const ok=tryPts(pts);
+      if(ok) return ok;
+    }
+    }
+    return null;
+  }
+  // خانه/ساختمان: از کنارش، ولی هنوز داخل عرض خیابان رد می‌شود
+  const c=obs.c,ex=c.hw+TAXI_RADIUS,ez=c.hd+TAXI_RADIUS;
+  const corners=[[c.x-ex,c.z-ez],[c.x+ex,c.z-ez],[c.x-ex,c.z+ez],[c.x+ex,c.z+ez]]
+    .map(([x,z])=>({s:(x-a.x)*ux+(z-a.z)*uz,lat:(x-a.x)*nx+(z-a.z)*nz}));
+  const sMin=Math.min(...corners.map(q=>q.s)),sMax=Math.max(...corners.map(q=>q.s));
+  const latMin=Math.min(...corners.map(q=>q.lat)),latMax=Math.max(...corners.map(q=>q.lat));
+  const s1=Math.max(0,sMin-3.4),s2=Math.min(len,sMax+3.4);
+  if(s1>=s2) return null;
+  const sides=[latMax+.35,latMin-.35].sort((p,q)=>Math.abs(p)-Math.abs(q));
+  for(const lat of sides){
+    const pts=[
+      {x:a.x+ux*s1,z:a.z+uz*s1},
+      {x:a.x+ux*s1+nx*lat,z:a.z+uz*s1+nz*lat},
+      {x:a.x+ux*s2+nx*lat,z:a.z+uz*s2+nz*lat},
+      {x:a.x+ux*s2,z:a.z+uz*s2}];
+    const ok=tryPts(pts);
+    if(ok) return ok;
+  }
+  return null;
+}
+function taxiAvoidObstacles(path){
+  const failed=new Set();
+  for(let guard=0;guard<160;guard++){
+    let changed=false;
+    for(let i=0;i<path.length-1;i++){
+      const a=path[i],b=path[i+1];
+      const key=[a.x,a.z,b.x,b.z].map(v=>v.toFixed(1)).join(',');
+      if(failed.has(key)) continue;
+      const obs=taxiSegmentObstacle(a,b);
+      if(!obs) continue;
+      const detour=taxiDetour(a,b,obs);
+      if(detour){ path.splice(i+1,0,...detour); changed=true; break; }
+      failed.add(key);
+    }
+    if(!changed) break;
+  }
+  return path;
+}
+function taxiSegmentPassable(a,b){
+  const obs=taxiSegmentObstacle(a,b);
+  return !obs||!!taxiDetour(a,b,obs);
+}
+function taxiSafeRoadSnap(snap){
+  // مقصد وسط میدان/ساختمان نباشد؛ روی همان خیابان تا جای امن جلو/عقب و کنار می‌رود
+  const nx=-snap.dz,nz=snap.dx,candidates=[];
+  for(const off of [0,4,-4,8,-8,12,-12,16,-16,20,-20,26,-26,32,-32,40,-40,52,-52,64,-64])
+    for(const lat of [0,2.5,-2.5,4.2,-4.2])
+      candidates.push({off,lat,score:Math.abs(off)+Math.abs(lat)*2});
+  candidates.sort((a,b)=>a.score-b.score);
+  for(const cand of candidates){
+    const x=snap.x+snap.dx*cand.off+nx*cand.lat;
+    const z=snap.z+snap.dz*cand.off+nz*cand.lat;
+    if(Math.abs(x)>HALF-4||Math.abs(z)>HALF-4) continue;
+    if(taxiPointOnRoad(x,z)&&taxiPointClear(x,z)){
+      const roadLen=Math.hypot(snap.road.x2-snap.road.x1,snap.road.z2-snap.road.z1)||1;
+      return {...snap,x,z,t:Math.max(0,Math.min(1,snap.t+cand.off/roadLen))};
+    }
+  }
+  return snap;
+}
 // گراف خیابان‌ها: همه تقاطع‌ها، از جمله تقاطع خیابان‌های قطری با هم
 const taxiGraph=(()=>{
   const nodes=[],edges=new Map(),byKey=new Map();
-  const key=(x,z)=>Math.round(x*2)+','+Math.round(z*2);
+  const key=(x,z)=>Math.round(x*20)+','+Math.round(z*20);
   const addNode=(x,z)=>{ const k=key(x,z);
     if(!byKey.has(k)){ const n={x,z,k}; byKey.set(k,n); nodes.push(n); edges.set(k,[]); }
     return byKey.get(k); };
   const link=(a,b)=>{ if(a.k===b.k) return;
-    const d=Math.hypot(a.x-b.x,a.z-b.z); if(d<.5) return;
-    if(!edges.get(a.k).some(e=>e.to===b.k)) edges.get(a.k).push({to:b.k,d});
-    if(!edges.get(b.k).some(e=>e.to===a.k)) edges.get(b.k).push({to:a.k,d}); };
+    const d=Math.hypot(a.x-b.x,a.z-b.z); if(d<.05) return;
+    // اگر ساختمان کل خیابان را بسته و دورزدن داخل خیابان ممکن نیست، جریمه سنگین دارد
+    // تا تاکسی از خیابان دیگر برود؛ فقط اگر هیچ راه دیگری نبود از آن استفاده می‌شود.
+    const cost=d+(taxiSegmentPassable(a,b)?0:450);
+    if(!edges.get(a.k).some(e=>e.to===b.k)) edges.get(a.k).push({to:b.k,d:cost});
+    if(!edges.get(b.k).some(e=>e.to===a.k)) edges.get(b.k).push({to:a.k,d:cost}); };
   for(const r of TAXI_ROADS) r.pts=[{x:r.x1,z:r.z1,t:0},{x:r.x2,z:r.z2,t:1}];
   for(let i=0;i<TAXI_ROADS.length;i++) for(let j=i+1;j<TAXI_ROADS.length;j++){
     const a=TAXI_ROADS[i],b=TAXI_ROADS[j];
@@ -5811,7 +6123,7 @@ const taxiGraph=(()=>{
     const ded=[];
     for(const pt of r.pts){
       const last=ded[ded.length-1];
-      if(last&&Math.hypot(pt.x-last.x,pt.z-last.z)<1.5) continue;
+      if(last&&Math.hypot(pt.x-last.x,pt.z-last.z)<.25) continue;
       pt.node=addNode(pt.x,pt.z); ded.push(pt);
     }
     r.pts=ded;
@@ -5819,27 +6131,29 @@ const taxiGraph=(()=>{
   }
   return {nodes,edges,byKey};
 })();
-function taxiRouteTo(fromX,fromZ,toX,toZ){
-  // A* روی گراف خیابان‌ها؛ شروع و پایان فقط به دو تقاطع دو طرف همان خیابان وصل می‌شوند
+function taxiRouteBetween(from,to){
+  // A* روی گراف خیابان‌ها؛ شروع و پایان به تقاطع‌های نزدیک همان خیابان وصل می‌شوند
   const {nodes,edges,byKey}=taxiGraph;
-  const from=snapToRoad(fromX,fromZ), to=snapToRoad(toX,toZ);
   const startK='__s',goalK='__g';
   const adj=new Map(); const addE=(a,b,d)=>{ if(d<.01) return;
     if(!adj.has(a))adj.set(a,[]); adj.get(a).push({to:b,d}); };
   for(const [k,list] of edges) for(const e of list) addE(k,e.to,e.d);
   const connect=(snap,virt)=>{
     const pts=snap.road.pts;
-    let prev=null,next=null;
-    for(const pt of pts){ if(pt.t<=snap.t+.0001) prev=pt; if(!next&&pt.t>=snap.t-.0001) next=pt; }
-    for(const pt of [prev,next]) if(pt){
+    let idx=pts.findIndex(pt=>pt.t>=snap.t-.0001);
+    if(idx<0) idx=pts.length-1;
+    const near=[pts[idx-3],pts[idx-2],pts[idx-1],pts[idx],pts[idx+1],pts[idx+2]].filter(Boolean);
+    for(const pt of near){
       const d=Math.hypot(snap.x-pt.node.x,snap.z-pt.node.z);
-      addE(virt,pt.node.k,Math.max(d,.01)); addE(pt.node.k,virt,Math.max(d,.01));
+      const cost=Math.max(d,.01)+(taxiSegmentPassable(snap,pt.node)?0:450);
+      addE(virt,pt.node.k,cost); addE(pt.node.k,virt,cost);
     }
   };
   connect(from,startK); connect(to,goalK);
   if(from.road===to.road){
     const d=Math.hypot(to.x-from.x,to.z-from.z);
-    addE(startK,goalK,Math.max(d,.01)); addE(goalK,startK,Math.max(d,.01));
+    const cost=Math.max(d,.01)+(taxiSegmentPassable(from,to)?0:450);
+    addE(startK,goalK,cost); addE(goalK,startK,cost);
   }
   const pos=new Map(nodes.map(n=>[n.k,n]));
   pos.set(startK,{x:from.x,z:from.z}); pos.set(goalK,{x:to.x,z:to.z});
@@ -5857,68 +6171,164 @@ function taxiRouteTo(fromX,fromZ,toX,toZ){
         open.set(e.to,g+Math.hypot(P.x-to.x,P.z-to.z)); }
     }
   }
+  if(!came.has(goalK)&&Math.hypot(to.x-from.x,to.z-from.z)>=.02) return null;
   const raw=[]; let k=goalK;
   while(k){ const P=pos.get(k); raw.unshift({x:P.x,z:P.z}); k=came.get(k); }
-  // ساده‌سازی: نقطه‌های چسبیده و هم‌خط حذف می‌شوند تا تاکسی دور خودش نچرخد
+  // هیچ میان‌بری نیست: فقط نقطه تکراری و نقطه دقیقاً هم‌خط حذف می‌شود.
+  // حذف تقاطع یا بریدن پیچ همان چیزی بود که تاکسی را داخل خانه می‌برد.
   const path=[];
   for(const pt of raw){
     const last=path[path.length-1];
-    if(last&&Math.hypot(pt.x-last.x,pt.z-last.z)<3) continue;
+    if(last&&Math.hypot(pt.x-last.x,pt.z-last.z)<.02) continue;
     path.push(pt);
   }
-  if(!path.length||Math.hypot(path[path.length-1].x-to.x,path[path.length-1].z-to.z)>=3)
+  if(!path.length||Math.hypot(path[path.length-1].x-to.x,path[path.length-1].z-to.z)>=.02)
     path.push({x:to.x,z:to.z});
-  for(let i=path.length-2;i>0;i--){
-    const a=path[i-1],b=path[i],c=path[i+1];
-    const cross=Math.abs((b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x));
-    const dot=(b.x-a.x)*(c.x-b.x)+(b.z-a.z)*(c.z-b.z);
-    if(dot>0&&cross<Math.hypot(c.x-a.x,c.z-a.z)*1.2) path.splice(i,1);
-  }
-  return path;
+  // تقاطع‌های هم‌خط هم می‌مانند تا دورزدن مانع محلی باشد و قطعه بلند از ساختمان رد نشود
+  return taxiAvoidObstacles(path);
 }
-// حرکت تاکسی: نگاه به جلو روی مسیر + کم کردن سرعت سر پیچ؛ تست خودکار همین تابع را شبیه‌سازی می‌کند
+function taxiRoadCandidates(x,z){
+  // چند خیابان نزدیک مقصد: اگر نزدیک‌ترین خیابان با ساختمان بسته بود، از خیابان کناری می‌رسد
+  const all=TAXI_ROADS.map(road=>{
+    const dx=road.x2-road.x1,dz=road.z2-road.z1,L2=dx*dx+dz*dz;
+    const t=Math.max(0,Math.min(1,((x-road.x1)*dx+(z-road.z1)*dz)/L2));
+    const px=road.x1+t*dx,pz=road.z1+t*dz,L=Math.sqrt(L2);
+    return {x:px,z:pz,dx:dx/L,dz:dz/L,road,t,dist:Math.hypot(x-px,z-pz)};
+  }).sort((a,b)=>a.dist-b.dist).slice(0,10);
+  const out=[],seen=new Set();
+  for(const snap of all){
+    const safe=taxiSafeRoadSnap(snap);
+    const key=Math.round(safe.x)+','+Math.round(safe.z);
+    if(seen.has(key)) continue;
+    seen.add(key);
+    out.push({...safe,score:Math.hypot(safe.x-x,safe.z-z)});
+  }
+  return out.sort((a,b)=>a.score-b.score).slice(0,8);
+}
+function taxiRouteTo(fromX,fromZ,toX,toZ){
+  const fromCands=taxiRoadCandidates(fromX,fromZ);
+  const toCands=taxiRoadCandidates(toX,toZ);
+  let best=null;
+  for(const from of fromCands.slice(0,3)){
+    for(const to of toCands.slice(0,6)){
+      const path=taxiRouteBetween(from,to);
+      if(!path||path.length<2) continue;
+      let len=from.score*3+to.score*7;
+      for(let i=1;i<path.length;i++) len+=Math.hypot(path[i].x-path[i-1].x,path[i].z-path[i-1].z);
+      // مسیر برخورددار عملاً انتخاب نمی‌شود مگر هیچ مسیر تمیزی نباشد
+      let blocked=0;
+      for(let i=0;i<path.length-1;i++) if(taxiSegmentObstacle(path[i],path[i+1])) blocked++;
+      const score=len+blocked*1000;
+      if(!best||score<best.score) best={path,score};
+    }
+    if(best&&best.score<Math.hypot(toX-fromX,toZ-fromZ)*1.8+120) break;
+  }
+  if(best) return best.path;
+  return taxiAvoidObstacles([{x:fromCands[0].x,z:fromCands[0].z},{x:toCands[0].x,z:toCands[0].z}]);
+}
+// حرکت تاکسی دقیقاً روی خط مسیر خیابان است؛ فرمان فقط جهت بدنه را می‌چرخاند
+// و موقعیت هرگز با نگاه‌به‌جلو، ردکردن نقطه یا میان‌بر از خیابان بیرون نمی‌رود.
 function taxiStep(st,route,dt){
   if(!route.length){ st.speed=0; return true; }
-  const fwdX=Math.sin(st.heading),fwdZ=Math.cos(st.heading);
-  while(route.length>1){
-    const wp=route[0],dx=wp.x-st.x,dz=wp.z-st.z,d=Math.hypot(dx,dz);
-    const passed=(st.x-wp.x)*fwdX+(st.z-wp.z)*fwdZ>2.5&&d<18;
-    if(d<7||passed) route.shift(); else break;
-  }
-  if(!route.length){ st.speed=0; return true; }
+  while(route.length>1&&Math.hypot(route[0].x-st.x,route[0].z-st.z)<.02) route.shift();
   const wp=route[0];
   const dx=wp.x-st.x,dz=wp.z-st.z,d=Math.hypot(dx,dz);
-  const last=route.length===1;
-  if(last&&d<2.4){ route.shift(); st.speed=0; return true; }
-  // نقطه نگاه به جلو روی خط مسیر
-  let look=route[route.length-1],remain=Math.max(9,Math.min(27,Math.abs(st.speed)*.95+8));
-  let px=st.x,pz=st.z;
-  for(const pt of route){
-    const seg=Math.hypot(pt.x-px,pt.z-pz);
-    if(seg>=remain){ const t=seg?remain/seg:0;
-      look={x:px+(pt.x-px)*t,z:pz+(pt.z-pz)*t}; break; }
-    remain-=seg; px=pt.x; pz=pt.z; look=pt;
-  }
-  const want=Math.atan2(look.x-st.x,look.z-st.z);
-  let dh=want-st.heading;
+  if(route.length===1&&d<.05){ st.x=wp.x; st.z=wp.z; route.shift(); st.speed=0; return true; }
+  const segHeading=Math.atan2(dx,dz);
+  let dh=segHeading-st.heading;
   while(dh>Math.PI)dh-=Math.PI*2; while(dh<-Math.PI)dh+=Math.PI*2;
-  let target=34;
-  const adh=Math.abs(dh);
-  if(adh>2.1) target=4; else if(adh>1.1) target=9;
-  else if(adh>.55) target=16; else if(adh>.28) target=24;
-  if(!last){
+  let target=30;
+  if(Math.abs(dh)>1.25) target=5;
+  else if(Math.abs(dh)>.65) target=11;
+  else if(Math.abs(dh)>.3) target=19;
+  if(route.length>1){
     const n=route[1];
-    const a1=Math.atan2(dx,dz),a2=Math.atan2(n.x-wp.x,n.z-wp.z);
-    let turn=Math.abs(a2-a1); while(turn>Math.PI)turn=Math.PI*2-turn;
-    if(d<34&&turn>1.15) target=Math.min(target,11);
-    else if(d<34&&turn>.65) target=Math.min(target,18);
-  } else target=Math.min(target,5+d*.75);
-  const maxTurn=st.speed<8?2.9:st.speed<17?2.3:1.75;
-  st.heading+=Math.max(-maxTurn*dt,Math.min(maxTurn*dt,dh));
-  st.speed+=Math.max(-32*dt,Math.min(15*dt,target-st.speed));
-  st.x+=Math.sin(st.heading)*st.speed*dt;
-  st.z+=Math.cos(st.heading)*st.speed*dt;
-  return route.length===0;
+    const nextHeading=Math.atan2(n.x-wp.x,n.z-wp.z);
+    let turn=Math.abs(nextHeading-segHeading);
+    while(turn>Math.PI)turn=Math.PI*2-turn;
+    const vertexSpeed=turn>1.15?6.5:turn>.65?9.5:turn>.3?14:turn>.05?22:30;
+    // سرعت طوری کم می‌شود که سر پیچ، بدون بریدن گوشه، به سرعت امن برسد
+    target=Math.min(target,Math.sqrt(vertexSpeed*vertexSpeed+2*22*Math.max(0,d-1)));
+  } else {
+    target=Math.min(target,Math.max(2.2,Math.sqrt(2*18*Math.max(0,d-.05))));
+  }
+  if(st.speedCap!==undefined) target=Math.min(target,st.speedCap);
+  st.heading+=Math.max(-2.7*dt,Math.min(2.7*dt,dh));
+  st.speed+=Math.max(-32*dt,Math.min(14*dt,target-st.speed));
+  if(st.speed<0) st.speed=0;
+  let budget=st.speed*dt;
+  // بودجه حرکت روی چند قطعه پشت سر هم مصرف می‌شود؛ سر هر تقاطع دقیقاً از نقطه مسیر رد می‌شود
+  while(budget>0&&route.length){
+    const pt=route[0],vx=pt.x-st.x,vz=pt.z-st.z,dist=Math.hypot(vx,vz);
+    if(dist<.02){ route.shift(); continue; }
+    if(budget<dist){
+      st.x+=vx/dist*budget; st.z+=vz/dist*budget; budget=0;
+    } else {
+      st.x=pt.x; st.z=pt.z; budget-=dist; route.shift();
+    }
+  }
+  if(!route.length){ st.speed=0; return true; }
+  return false;
+}
+function taxiSafeExit(){
+  const pos=taxiMesh.position;
+  const fx=Math.sin(taxi.heading),fz=Math.cos(taxi.heading);
+  const rx=fz,rz=-fx;
+  const candidates=[
+    [rx*2.8,rz*2.8],[-rx*2.8,-rz*2.8],
+    [rx*3.8,rz*3.8],[-rx*3.8,-rz*3.8],
+    [fx*3.8,fz*3.8],[-fx*3.8,-fz*3.8],[0,0]];
+  for(const [ox,oz] of candidates){
+    const x=pos.x+ox,z=pos.z+oz;
+    if(taxiPointOnRoad(x,z)&&taxiPointClear(x,z,.65)) return {x,z};
+  }
+  const snap=taxiSafeRoadSnap(snapToRoad(pos.x,pos.z));
+  return {x:snap.x,z:snap.z};
+}
+function taxiObstacleCap(){
+  // ماشین/عابر/آدم جلو: ترمز، نه برخورد و نه انحراف داخل خانه و تابلو
+  const pos=taxiMesh.position;
+  const fx=Math.sin(taxi.heading),fz=Math.cos(taxi.heading);
+  let cap=999;
+  const consider=(x,z,lateralMax,stopGap)=>{
+    const dx=x-pos.x,dz=z-pos.z;
+    const forward=dx*fx+dz*fz,lateral=Math.abs(dx*fz-dz*fx);
+    if(forward>1&&forward<28&&lateral<lateralMax)
+      cap=Math.min(cap,Math.max(0,(forward-stopGap)*1.6));
+  };
+  for(const c of cars) consider(c.mesh.position.x,c.mesh.position.z,2.15,6.4);
+  for(const p of peds) if(p.fall<=0) consider(p.mesh.position.x,p.mesh.position.z,1.75,3.4);
+  for(const n of npcs) if((n.baseY||0)<1) consider(n.mesh.position.x,n.mesh.position.z,1.75,3.4);
+  return cap;
+}
+function taxiAuditRoutes(pairs){
+  return pairs.map(([name,fx,fz,tx,tz])=>{
+    const routeT0=performance.now();
+    const route=taxiRouteTo(fx,fz,tx,tz);
+    const routeMs=performance.now()-routeT0;
+    const planned=route.map(pt=>({...pt}));
+    const st={x:route[0].x,z:route[0].z,speed:0,
+      heading:route[1]?Math.atan2(route[1].x-route[0].x,route[1].z-route[0].z):0};
+    let steps=0,distance=0,minClearance=1e9,maxOffRoad=-1e9,collisions=0,done=false,worst=null,maxOffRoadAt=null;
+    while(!done&&steps<30000){
+      const ox=st.x,oz=st.z;
+      done=taxiStep(st,route,1/30);
+      distance+=Math.hypot(st.x-ox,st.z-oz);
+      const detail=taxiClearanceDetail(st.x,st.z),clear=detail.clear;
+      if(clear<minClearance){ minClearance=clear; worst={x:+st.x.toFixed(1),z:+st.z.toFixed(1),...detail,clear:+clear.toFixed(2)}; }
+      if(clear<0) collisions++;
+      const snap=snapToRoad(st.x,st.z);
+      const inDisc=Math.hypot(st.x-SQUARE.x,st.z-SQUARE.z)<=SQUARE.r||
+        ROUNDABOUTS.some(o=>Math.hypot(st.x-o.x,st.z-o.z)<=o.roadR);
+      const off=inDisc?-1:snap.dist-snap.road.w/2;
+      if(off>maxOffRoad){ maxOffRoad=off; maxOffRoadAt={x:+st.x.toFixed(1),z:+st.z.toFixed(1),road:snap.road.name}; }
+      steps++;
+    }
+    return {name,arrived:done,seconds:+(steps/30).toFixed(1),
+      distance:+distance.toFixed(1),routePoints:planned.length,
+      minClearance:+minClearance.toFixed(2),maxOffRoad:+maxOffRoad.toFixed(2),maxOffRoadAt,routeMs:Math.round(routeMs),
+      collisions,worst,planned,final:{x:+st.x.toFixed(1),z:+st.z.toFixed(1)}};
+  });
 }
 function callTaxi(dest){
   if(!started) return;
@@ -5936,15 +6346,25 @@ function callTaxi(dest){
   taxiFare=Math.round((20000+taxiDist*220)/1000)*1000;
   taxi.rideRoute=route; taxi.pick=pick; taxi.drop=drop;
   if(!taxiMesh.visible){ // تاکسی از همان خیابان، رو به بازیکن می‌آید
-    const behind={x:pick.x-pick.dx*52,z:pick.z-pick.dz*52};
-    const ahead={x:pick.x+pick.dx*52,z:pick.z+pick.dz*52};
-    const ok=p=>Math.abs(p.x)<HALF-8&&Math.abs(p.z)<HALF-8&&snapToRoad(p.x,p.z).dist<2.5;
-    const spawn=ok(behind)?behind:(ok(ahead)?ahead:pick);
+    let spawn=null;
+    for(const dist of [52,40,30,20]){
+      for(const side of [-1,1]){
+        const cand={x:pick.x+pick.dx*dist*side,z:pick.z+pick.dz*dist*side};
+        if(Math.abs(cand.x)>HALF-8||Math.abs(cand.z)>HALF-8) continue;
+        if(snapToRoad(cand.x,cand.z).dist>.05) continue;
+        if(!taxiPointClear(cand.x,cand.z)) continue;
+        if(taxiSegmentObstacle(cand,pick)) continue;
+        spawn=cand; break;
+      }
+      if(spawn) break;
+    }
+    if(!spawn) spawn={x:pick.x,z:pick.z};
     taxiMesh.position.set(spawn.x,0,spawn.z);
     taxi.heading=Math.atan2(pick.x-spawn.x,pick.z-spawn.z);
     if(Math.hypot(pick.x-spawn.x,pick.z-spawn.z)<1) taxi.heading=Math.atan2(pick.dx,pick.dz);
     taxiMesh.visible=true;
-    taxiRoute=[{x:pick.x,z:pick.z}];
+    taxiRoute=taxiAvoidObstacles([{x:spawn.x,z:spawn.z},{x:pick.x,z:pick.z}]).slice(1);
+    if(!taxiRoute.length) taxiRoute=[{x:pick.x,z:pick.z}];
   } else {
     taxiRoute=taxiRouteTo(taxiMesh.position.x,taxiMesh.position.z,pick.x,pick.z);
   }
@@ -5957,8 +6377,8 @@ function cancelTaxi(){
   if(taxiState==='idle') return;
   if(taxiState==='riding'||taxiState==='boarding'){
     player.visible=true;
-    player.position.set(taxiMesh.position.x+Math.cos(taxi.heading)*2.6,0,
-                        taxiMesh.position.z-Math.sin(taxi.heading)*2.6);
+    const exit=taxiSafeExit();
+    player.position.set(exit.x,0,exit.z);
     heading=taxi.heading; speed=0;
   }
   taxiState='idle'; taxiRoute=[]; taxi.speed=0;
@@ -5969,7 +6389,7 @@ function updateTaxi(dt){
   const pos=taxiMesh.position;
   if(taxiState==='boarding'){
     const dx=pos.x-player.position.x,dz=pos.z-player.position.z,d=Math.hypot(dx,dz);
-    if(d>1.6){ const ws=d>25?9.5:5; player.position.x+=dx/d*ws*dt; player.position.z+=dz/d*ws*dt;
+    if(d>1.6){ const ws=d>25?9.5:5; player.position.x+=dx/d*ws*dt; player.position.z+=dz/d*ws*dt; collide(player.position,.55);
       heading=Math.atan2(dx,dz); player.rotation.y=heading; animateWalk(player,performance.now()/180,1); }
     else { taxiState='riding'; player.visible=false;
       taxiRoute=taxi.rideRoute.slice(); taxiWatch={t:0,best:1e18};
@@ -5977,20 +6397,21 @@ function updateTaxi(dt){
       beep(880,.12); }
     return;
   }
-  const st={x:pos.x,z:pos.z,heading:taxi.heading,speed:taxi.speed};
+  const st={x:pos.x,z:pos.z,heading:taxi.heading,speed:taxi.speed,speedCap:taxiObstacleCap()};
   const done=taxiStep(st,taxiRoute,dt);
   pos.x=st.x; pos.z=st.z; taxi.heading=st.heading; taxi.speed=st.speed;
-  // نگهبان گیر کردن: اگر پیشرفت نبود، نقطه بعدی یا مسیر تازه
-  if(!done){
+  // نگهبان گیر کردن: نقطه مسیر هرگز حذف نمی‌شود؛ فقط مسیر خیابانی از نو ساخته می‌شود.
+  // اگر علت توقف ماشین/عابر جلو باشد، تاکسی منتظر می‌ماند و میان‌بر نمی‌زند.
+  if(!done&&st.speedCap>1){
     let remain=0,px=pos.x,pz=pos.z;
     for(const pt of taxiRoute){ remain+=Math.hypot(pt.x-px,pt.z-pz); px=pt.x; pz=pt.z; }
     if(remain<taxiWatch.best-2){ taxiWatch.best=remain; taxiWatch.t=0; }
-    else if((taxiWatch.t+=dt)>5){
+    else if((taxiWatch.t+=dt)>7){
       taxiWatch={t:0,best:1e18};
-      if(taxiRoute.length>1) taxiRoute.shift();
-      else taxiRoute=taxiRouteTo(pos.x,pos.z,
+      taxiRoute=taxiRouteTo(pos.x,pos.z,
         taxiState==='coming'?taxi.pick.x:taxi.drop.x,
         taxiState==='coming'?taxi.pick.z:taxi.drop.z);
+      taxi.speed=0;
     }
   }
   if(done){
@@ -6000,7 +6421,8 @@ function updateTaxi(dt){
       setTimeout(()=>beep(520,.18,'square',.1),260); }
     else if(taxiState==='riding'){
       taxiState='idle'; player.visible=true;
-      player.position.set(pos.x+Math.cos(taxi.heading)*2.6,0,pos.z-Math.sin(taxi.heading)*2.6);
+      const exit=taxiSafeExit();
+      player.position.set(exit.x,0,exit.z);
       heading=taxi.heading; speed=0;
       toast('🚕 رسیدی به '+taxiDest.name+'! کرایه '+taxiFare.toLocaleString('fa-IR')+' تومان');
       beep(880,.14); setTimeout(()=>beep(1175,.18),150);
@@ -7442,7 +7864,9 @@ function animate(){
   composer.render();
 }
 window.ARSIN_TEST={NEIGHBORHOODS,ROADS_V,ROADS_H,DIAG_ROADS,CITY,HALF,HOME,SQUARE,PARK,
-  taxiRouteTo,taxiStep,snapToRoad,isSeriousCrime,addWanted,
+  taxiRouteTo,taxiStep,snapToRoad,taxiAuditRoutes,taxiClearance,taxiPointClear,taxiRoadCandidates,taxiRouteBetween,taxiSegmentObstacle,
+  taxiObstacles:()=>({colliders:colliders.length,poles:TAXI_POLE_POINTS.length,roundabouts:ROUNDABOUTS.length}),
+  isSeriousCrime,addWanted,
   getWanted:()=>wanted,getCops:()=>cops.map(c=>({mode:c.mode,visible:c.mesh.visible})),
   getStarted:()=>started,getCamMode:()=>camMode,cycleCamera,season:()=>window.ARSIN_SEASON,updatePolice:(dt,t)=>updatePoliceFightTalk(dt,t),fabric:()=>window.ARSIN_FABRIC,
   signBoards:()=>SIGN_BOARDS.length,segments:()=>FABRIC_SEGMENTS,activities:()=>window.ARSIN_ACTIVITIES,group:()=>window.ARSIN_ACTIVITIES.group,
