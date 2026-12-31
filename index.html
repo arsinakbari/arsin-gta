@@ -209,7 +209,7 @@
 
 <div class="hud" id="topbar">
   <div class="panel" id="title">ARSIN GTA<small>جهان‌باز ارومیه 🇮🇷 ساخته آرسین اکبری</small></div>
-  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️ <b id="hearts">❤️❤️❤️</b><br>پول <b id="money">∞ بی‌نهایت تومان</b> 💵<br>ساعت <b id="clock">۱۰:۰۰</b> 🕐<br>فصل <b id="season">زمستان ❄️</b> <span id="temp"></span></div>
+  <div class="panel" id="stats">امتیاز <b id="score">0</b><br>مرحله <b id="done">0</b> ✅<br>سلامتی <b id="hp">100</b> ❤️ <b id="hearts">❤️❤️❤️</b><br>پول <b id="money">∞ بی‌نهایت تومان</b> 💵<br>ساعت <b id="clock">۱۷:۱۵</b> 🕐<br>فصل <b id="season">زمستان ❄️</b> <span id="temp"></span></div>
 </div>
 <div class="hud" id="wanted">★★★★★</div>
 <div class="hud panel" id="mission">🎯 <b>مأموریت:</b> <span id="missionText">به حلقه سبز برس!</span></div>
@@ -318,7 +318,7 @@
   <input id="playerName" maxlength="16" placeholder="اسمت چیه؟ (برای آنلاین با دوستان)"
     style="font-family:inherit;font-size:17px;font-weight:700;text-align:center;padding:11px 18px;border-radius:14px;border:2px solid #ffb703;background:rgba(255,255,255,.94);color:#111;width:min(88vw,360px)">
   <button id="playBtn">▶ ورود به شهر ارومیه</button>
-  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • G بازی هیجانی و گروهی 🎯 • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️ • نسخه پنت‌هاوس 🛗<br>داده نقشه: © OpenStreetMap contributors</div>
+  <div class="keys">کیبورد: W A S D حرکت • E سوار/پیاده • T حرف زدن • P گوشی • H بوق • Shift نیترو/دویدن • F دعوا • G بازی هیجانی و گروهی 🎯 • X تاکسی • C دوربین و دید چشم 👁️ • B فصل 🌦️<br>با مامان و بابا تو خونه‌مون تو درستکار حرف بزن، سارا تو چایخانه بازارست ❤️ • نسخه گرافیک طلایی 🌇<br>داده نقشه: © OpenStreetMap contributors</div>
 </div>
 
 <script type="module">
@@ -491,28 +491,29 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.22;
+renderer.toneMappingExposure = 1.18;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('game').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xd7e7f2, 0.00048); // مه حجمی سبک دوردست
+scene.fog = new THREE.FogExp2(0xe8c9a8, 0.00072); // مه طلایی و عمق جوی مثل ریل‌ها
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+if('environmentIntensity' in scene) scene.environmentIntensity=.72;
 
 const camera = new THREE.PerspectiveCamera(62, innerWidth/innerHeight, .1, 2600);
 camera.position.set(0, 8, 26);
 
-const sun = new THREE.DirectionalLight(0xffe9c4, 3.6);
-sun.position.set(180, 260, 120);
+const sun = new THREE.DirectionalLight(0xffb45e, 4.2);
+sun.position.set(-320, 92, 130); // خورشید کم‌ارتفاع غروب، سایه‌های بلند
 sun.castShadow = true;
-sun.shadow.mapSize.set(IS_MOBILE?1280:2048, IS_MOBILE?1280:2048); sun.shadow.normalBias=.03; sun.shadow.radius=5;
-sun.shadow.camera.left = -130; sun.shadow.camera.right = 130;
-sun.shadow.camera.top = 130; sun.shadow.camera.bottom = -130;
-sun.shadow.camera.far = 700; sun.shadow.bias = -0.0004;
+sun.shadow.mapSize.set(IS_MOBILE?1536:2048, IS_MOBILE?1536:2048); sun.shadow.normalBias=.018; sun.shadow.radius=2.2;
+sun.shadow.camera.left = -105; sun.shadow.camera.right = 105;
+sun.shadow.camera.top = 105; sun.shadow.camera.bottom = -105;
+sun.shadow.camera.near = 20; sun.shadow.camera.far = 760; sun.shadow.bias = -0.0004;
 scene.add(sun, sun.target);
-const hemi=new THREE.HemisphereLight(0xcfe6ff, 0x8a7a5f, .95); scene.add(hemi);
-const fill = new THREE.DirectionalLight(0xbcd6ff, .55); fill.position.set(-160,140,-120); scene.add(fill);
+const hemi=new THREE.HemisphereLight(0x8fb8e8, 0x8a5a34, .72); // آسمان سرد، زمین گرم scene.add(hemi);
+const fill = new THREE.DirectionalLight(0x7fb2ff, .72); // پرکننده سرد در برابر نور طلایی fill.position.set(-160,140,-120); scene.add(fill);
 
 /* ============ بافت‌های procedural ============ */
 function makeTex(w, h, draw, rx=1, ry=1){
@@ -688,9 +689,9 @@ function signTex(text, bg='#14532d', fg='#fff', small=false){
 
 /* ============ آسمان، کوه، دریاچه ============ */
 const skyUniforms={
-  uTop:{value:new THREE.Color(0x3d85db)}, uHorizon:{value:new THREE.Color(0xeef5fa)},
-  uSunDir:{value:new THREE.Vector3(.55,.75,.35).normalize()},
-  uSunCol:{value:new THREE.Color(0xfff2cc)}, uNight:{value:0}};
+  uTop:{value:new THREE.Color(0x2f6fb8)}, uHorizon:{value:new THREE.Color(0xffc98a)},
+  uSunDir:{value:new THREE.Vector3(-.9,.26,.36).normalize()},
+  uSunCol:{value:new THREE.Color(0xff9a3c)}, uNight:{value:0}};
 const sky = new THREE.Mesh(new THREE.SphereGeometry(900,48,28), new THREE.ShaderMaterial({
   side:THREE.BackSide, depthWrite:false, fog:false, uniforms:skyUniforms,
   vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
@@ -702,7 +703,8 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(900,48,28), new THREE.Shader
       float t = clamp(d.y*1.6+.12, 0., 1.);
       vec3 c = mix(uHorizon, uTop, pow(t,.75));
       float s = max(dot(d, normalize(uSunDir)), 0.);
-      c += uSunCol * (pow(s, 350.) * 1.6 + pow(s, 24.) * .28) * (1.-uNight*.85);
+      c += uSunCol * (pow(s, 420.) * 2.4 + pow(s, 42.) * .55 + pow(s, 6.) * .22) * (1.-uNight*.85);
+      c = mix(c, uHorizon*1.08, pow(1.-abs(d.y), 7.)*.55); // هاله غروب روی افق
       gl_FragColor = vec4(c,1.); }`
 }));
 scene.add(sky);
@@ -724,13 +726,13 @@ for(let i=0;i<26;i++){
 const fogSprites=[];
 for(let i=0;i<(IS_MOBILE?14:24);i++){
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,
-    opacity:rr(.04,.09),depthWrite:false,color:0xeaf3fa}));
-  sp.position.set(rr(-756,756),rr(6,26),rr(-756,756));
+    opacity:rr(.07,.14),depthWrite:false,color:0xf3cf9f}));
+  sp.position.set(rr(-756,756),rr(3,16),rr(-756,756));
   sp.scale.set(rr(160,320),rr(26,52),1); scene.add(sp); fogSprites.push(sp);
 }
 const sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:.55,
-  depthWrite:false,color:0xffe9b8,fog:false}));
-sunGlow.position.set(936,420,612); sunGlow.scale.set(420,420,1); scene.add(sunGlow);
+  depthWrite:false,color:0xff9a3c,fog:false}));
+sunGlow.position.set(-980,190,390); sunGlow.scale.set(560,360,1); scene.add(sunGlow);
 const mtnMat = new THREE.MeshStandardMaterial({color:0x7d8fa3, roughness:1, flatShading:true});
 const snowMat = new THREE.MeshStandardMaterial({color:0xf4f8fb, roughness:.9, flatShading:true});
 for(let i=0;i<22;i++){
@@ -757,11 +759,11 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(2600,2600),
 ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 
 const roadMat=new THREE.MeshStandardMaterial({map:asphaltTex,normalMap:asphaltN,normalScale:new THREE.Vector2(.8,.8),
-  roughnessMap:asphaltR,aoMap:asphaltAO,roughness:.85,metalness:.06,envMapIntensity:.8});
+  roughnessMap:asphaltR,aoMap:asphaltAO,roughness:.38,metalness:.18,envMapIntensity:1.65}); // آسفالت خیس و بازتابنده
 const walkMat=new THREE.MeshStandardMaterial({map:sidewalkTex,normalMap:sidewalkN,normalScale:new THREE.Vector2(.6,.6),
-  roughnessMap:sidewalkR,aoMap:sidewalkAO,roughness:.95});
+  roughnessMap:sidewalkR,aoMap:sidewalkAO,roughness:.62,metalness:.05,envMapIntensity:.75});
 const alleyMat=new THREE.MeshStandardMaterial({map:asphaltTex,normalMap:asphaltN,normalScale:new THREE.Vector2(.6,.6),
-  roughnessMap:asphaltR,aoMap:asphaltAO,color:0x8a8f96,roughness:.95});
+  roughnessMap:asphaltR,aoMap:asphaltAO,color:0x8a8f96,roughness:.48,metalness:.12,envMapIntensity:1.25});
 function strip(w,len,x,z,vertical,mat,y=.06){
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,len),mat);
   m.rotation.x=-Math.PI/2; if(!vertical) m.rotation.z=Math.PI/2;
@@ -777,6 +779,22 @@ for(const r of ROADS_H){
 }
 for(const p of ALLEYS_V) strip(6.5,CITY,p,0,true,alleyMat,.045);
 for(const p of ALLEYS_H) strip(6.5,CITY,0,p,false,alleyMat,.05);
+// گودال‌های آب بازتابنده روی خیابان خیس (اینستنس، ارزان برای گوشی)
+{
+  const puddleMat=new THREE.MeshPhysicalMaterial({color:0x35506a,roughness:.03,metalness:.35,
+    transparent:true,opacity:.72,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:3.4,
+    polygonOffset:true,polygonOffsetFactor:-2});
+  const puddles=new THREE.InstancedMesh(new THREE.CircleGeometry(1,24),puddleMat,IS_MOBILE?70:120);
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
+  for(let i=0;i<puddles.count;i++){
+    const vertical=rnd()<.5, r=pick(vertical?ROADS_V:ROADS_H), t=rr(-HALF+24,HALF-24);
+    const off=r.p+rr(-r.w/2+2.4,r.w/2-2.4);
+    m4.compose(new THREE.Vector3(vertical?off:t,.082,vertical?t:off),q,
+      new THREE.Vector3(rr(1.6,4.6),rr(.9,2.4),1));
+    puddles.setMatrixAt(i,m4);
+  }
+  puddles.receiveShadow=true; puddles.frustumCulled=false; scene.add(puddles);
+}
 function diagStrip(x1,z1,x2,z2,w,mat,y=.07){
   const len=Math.hypot(x2-x1,z2-z1),m=new THREE.Mesh(new THREE.PlaneGeometry(w,len),mat);
   m.rotation.order='YXZ'; m.rotation.y=Math.atan2(x2-x1,z2-z1); m.rotation.x=-Math.PI/2;
@@ -921,10 +939,10 @@ const doors=[], interiorLights=[], enterableZones=[], enterableInners=[];
 const escapeClueMats=[], gamenetScreenMats=[];
 let clubDisco=null; const clubLights=[];
 const houseMats=[0xf3e5cf,0xe8dcc4,0xdcc7a8,0xf0e7d8,0xd8cfc0,0xe6d3b3].map(c=>
-  new THREE.MeshStandardMaterial({color:c,roughness:.92}));
+  new THREE.MeshStandardMaterial({color:c,roughness:.68,metalness:.04,envMapIntensity:.65}));
 const houseRoofMats=[0x8a4a32,0x6b4a3a,0x7a3b2e,0x5d4230].map(c=>
   new THREE.MeshStandardMaterial({color:c,roughness:.95,flatShading:true}));
-const houseGlassMat=new THREE.MeshPhysicalMaterial({color:0x9fd4e8,roughness:.08,metalness:.25,transparent:true,opacity:.72,clearcoat:1});
+const houseGlassMat=new THREE.MeshPhysicalMaterial({color:0x6fa8c8,roughness:.04,metalness:.45,transparent:true,opacity:.78,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:2.6});
 const yardMat=new THREE.MeshStandardMaterial({color:0xb7a68c,roughness:1});
 const unitBox=new THREE.BoxGeometry(1,1,1);
 function scaledBox(mat,w,h,d,x,y,z,ry=0){
@@ -960,7 +978,7 @@ function building(x,z,w,d,h){
   else h=Math.min(h,rr(12,34));
   const fi=Math.floor(rnd()*facades.length), tex=facades[fi];
   const side=new THREE.MeshStandardMaterial({map:tex,normalMap:facadeN[fi],normalScale:new THREE.Vector2(.55,.55),
-    roughnessMap:facadeR[fi],aoMap:facadeAO[fi],roughness:.9,envMapIntensity:.35,
+    roughnessMap:facadeR[fi],aoMap:facadeAO[fi],roughness:.58,metalness:.08,envMapIntensity:.95,
     color:hood.type==='old'?0xd9b98f:hood.type==='apartment'?0xffffff:0xf3eadc});
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,roofMat,roofMat,side,side]);
   m.position.set(x,h/2,z); m.castShadow=m.receiveShadow=true; scene.add(m);
@@ -992,6 +1010,14 @@ function building(x,z,w,d,h){
         crate.castShadow=true; scene.add(crate);
       }
     }
+  }
+  { // جان‌پناه بام و تنوع پشت‌بام
+    const parapet=new THREE.Mesh(new THREE.BoxGeometry(w+.35,.65,d+.35),
+      new THREE.MeshStandardMaterial({color:0x6b5a4a,roughness:.8,envMapIntensity:.5}));
+    parapet.position.set(x,h+.28,z); parapet.castShadow=true; scene.add(parapet);
+    if(rnd()<.42){ const tank=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,1.7,18),
+      new THREE.MeshStandardMaterial({color:pick([0xe8e4da,0x9fb4c4,0xd8cfc0]),roughness:.45,metalness:.25,envMapIntensity:.9}));
+      tank.position.set(x+rr(-w/4,w/4),h+1.45,z+rr(-d/4,d/4)); tank.castShadow=true; scene.add(tank); }
   }
   if(rnd()<.6){
     const ac=new THREE.Mesh(new THREE.BoxGeometry(rr(1.5,3),1,rr(1.5,3)),
@@ -3025,12 +3051,12 @@ const carModels=['پژو پارس','سمند','پراید','دنا پلاس','پ
    همه هندسه/متریال‌ها مشترک‌اند؛ هر ماشین از مدل قبلی قطعه کمتری دارد. */
 const carColors=[0xf2f2f2,0xc0c6cc,0x22262c,0x8c1f28,0x1f4e79,0x3c5a44,0xd8d2c4,0x5a6b7c];
 const steelMatCar=new THREE.MeshStandardMaterial({color:0xb9c2c9,roughness:.35,metalness:.8});
-const carGlassMat=new THREE.MeshPhysicalMaterial({color:0x16242f,roughness:.06,metalness:.35,
-  clearcoat:1,clearcoatRoughness:.05,envMapIntensity:2.0});
+const carGlassMat=new THREE.MeshPhysicalMaterial({color:0x0e1c28,roughness:.03,metalness:.55,
+  clearcoat:1,clearcoatRoughness:.02,envMapIntensity:3.2,ior:1.5});
 const carBlackMat=new THREE.MeshStandardMaterial({color:0x14161a,roughness:.88});
-const carChromeMat=new THREE.MeshStandardMaterial({color:0xd7dde2,roughness:.28,metalness:.88});
+const carChromeMat=new THREE.MeshStandardMaterial({color:0xe8eef2,roughness:.12,metalness:.95,envMapIntensity:2.4});
 function paintMat(color){ return cachedMat('paint'+color,()=>new THREE.MeshPhysicalMaterial(
-  {color,roughness:.26,metalness:.5,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.55})); }
+  {color,roughness:.14,metalness:.62,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:2.35})); }
 // پروفایل جانبی منحنی → بدنه با لبه‌های گرد (محور شکل: طول ماشین، ارتفاع)
 function profileGeo(pts,width,bevel){
   const sh=new THREE.Shape();
@@ -7019,7 +7045,7 @@ document.getElementById('playBtn').addEventListener('click',()=>{
 /* پس‌پردازش: بلوم نرم روی نورهای emissive + موشن‌بلر شعاعی با سرعت + خروجی ACES */
 const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
-const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth/(IS_MOBILE?3:2),innerHeight/(IS_MOBILE?3:2)),.28,.5,1.0);
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth/(IS_MOBILE?3:2),innerHeight/(IS_MOBILE?3:2)),.38,.62,.82);
 composer.addPass(bloom);
 const motionBlurPass=new ShaderPass({
   uniforms:{tDiffuse:{value:null},uAmount:{value:0}},
@@ -7033,8 +7059,10 @@ const motionBlurPass=new ShaderPass({
       c+=texture2D(tDiffuse,vUv-dir)*.14;
       c+=texture2D(tDiffuse,vUv+dir*.35)*.12;
       float lum=dot(c.rgb, vec3(.299,.587,.114));
-      c.rgb=mix(vec3(lum), c.rgb, 1.14);
-      c.rgb=(c.rgb-.5)*1.05+.5;
+      c.rgb=mix(vec3(lum), c.rgb, 1.18);
+      c.rgb=(c.rgb-.5)*1.07+.5;
+      c.rgb+=vec3(.045,.018,-.03)*smoothstep(.45,1.,lum); // هایلایت گرم
+      c.rgb+=vec3(-.018,.008,.04)*(1.-smoothstep(0.,.45,lum)); // سایه سرد
       float vig=1.-dot(vUv-.5,vUv-.5)*.55;
       gl_FragColor=vec4(c.rgb*vig, c.a);
     }`});
@@ -7208,7 +7236,7 @@ document.getElementById('playerName').value=localStorage.getItem('arsinGtaName')
 
 
 /* ============ شهر زنده: روز و شب، باران، چراغ راهنمایی، پرنده و حیوان ============ */
-let gameHour=10, clockMinuteShown=-1;
+let gameHour=17.25, clockMinuteShown=-1;
 const sunDirVec=new THREE.Vector3(.55,.75,.35).normalize();
 const stars=(()=>{ 
   const n=700,pos=new Float32Array(n*3);
@@ -7407,27 +7435,28 @@ function updateLiving(dt,t,focus){
   gameHour=(gameHour+dt/75)%24;
   const sunA=(gameHour-6)/12*Math.PI;
   const elev=Math.sin(sunA);
-  sunDirVec.set(Math.cos(sunA)*.85,Math.max(elev,-.35),.38).normalize();
+  sunDirVec.set(Math.cos(sunA)*.98,Math.max(elev*.58,-.3),.36).normalize(); // مسیر کم‌ارتفاع، سایه بلند
   const dayF=THREE.MathUtils.clamp(elev*1.9+.25,0,1);
   const duskF=THREE.MathUtils.clamp(elev*2.6+.75,0,1);
   const nightF=1-duskF;
   skyUniforms.uSunDir.value.copy(sunDirVec);
   skyUniforms.uNight.value=nightF;
-  lerpCol(skyUniforms.uTop.value,0x3d85db,0x7a5a8c,0x0a1430,dayF,duskF);
-  lerpCol(skyUniforms.uHorizon.value,0xeef5fa,0xffb37a,0x16233f,dayF,duskF);
-  lerpCol(skyUniforms.uSunCol.value,0xfff2cc,0xff8c42,0x223355,dayF,duskF);
-  lerpCol(scene.fog.color,0xd7e7f2,0xf2c49b,0x101c33,dayF,duskF);
-  sun.intensity=(.22+3.4*dayF)*SEASONS[seasonIdx].sun;
-  sun.color.setHex(dayF>.55?0xffe9c4:0xffb37a);
-  hemi.intensity=.3+.68*dayF;
-  renderer.toneMappingExposure=1.04+.18*dayF+SEASONS[seasonIdx].exp;
+  lerpCol(skyUniforms.uTop.value,0x2f6fb8,0x5a4a8c,0x0a1430,dayF,duskF);
+  lerpCol(skyUniforms.uHorizon.value,0xffc98a,0xff8a4a,0x16233f,dayF,duskF);
+  lerpCol(skyUniforms.uSunCol.value,0xffb45e,0xff6a22,0x223355,dayF,duskF);
+  lerpCol(scene.fog.color,0xe8c9a8,0xe89a68,0x101c33,dayF,duskF);
+  sun.intensity=(.18+4.0*Math.pow(dayF,.75))*SEASONS[seasonIdx].sun;
+  sun.color.setHex(dayF>.72?0xffd9a0:dayF>.35?0xffa64d:0xff7a2e);
+  hemi.intensity=.26+.5*dayF; fill.intensity=.35+.45*(1-dayF);
+  renderer.toneMappingExposure=1.02+.16*dayF+SEASONS[seasonIdx].exp;
   lampHead.emissiveIntensity=.65+2.1*nightF;
-  bloom.strength=.26+.3*nightF;
+  bloom.strength=.34+.34*nightF+.12*(1-dayF)*duskF;
   stars.material.opacity=nightF*.95;
   stars.position.set(focus.x,0,focus.z);
   moonSprite.material.opacity=nightF*.9;
   moonSprite.position.set(focus.x-sunDirVec.x*760,Math.max(120,-sunDirVec.y*760+260),focus.z-290);
-  sunGlow.material.opacity=.12+.45*dayF;
+  sunGlow.material.opacity=.18+.5*(1-dayF)*duskF+.18*dayF;
+  sunGlow.position.set(focus.x+sunDirVec.x*980,Math.max(70,sunDirVec.y*760),focus.z+sunDirVec.z*980);
   const minute=Math.floor(gameHour*60);
   if(minute!==clockMinuteShown){
     clockMinuteShown=minute;
@@ -7495,9 +7524,10 @@ function updateLiving(dt,t,focus){
     }
     leafGeo.attributes.position.needsUpdate=true;
   }
-  scene.fog.density=SEASONS[seasonIdx].fog+rainAmt*.0006+nightF*.0002;
-  roadMat.roughness=.85-rainAmt*.5;
-  roadMat.envMapIntensity=.8+rainAmt*.9;
+  scene.fog.density=Math.max(SEASONS[seasonIdx].fog,.00062)+rainAmt*.00065+nightF*.00022+(1-dayF)*duskF*.00018;
+  roadMat.roughness=.42-rainAmt*.24; // همیشه کمی خیس، باران خیس‌تر
+  roadMat.envMapIntensity=1.55+rainAmt*1.15;
+  alleyMat.roughness=.52-rainAmt*.26; alleyMat.envMapIntensity=1.15+rainAmt*.9;
   updateTrafficLights(t);
   // پرنده‌ها
   const dummyM=new THREE.Matrix4(),dummyQ=new THREE.Quaternion(),
@@ -7813,22 +7843,25 @@ function animate(){
     camLook.set(focus.x+fx*20,eyeY-.55,focus.z+fz*20);
     camera.lookAt(camLook);
   } else {
-    const camBase=(driving||taxiState==='riding')?[13.5,5.6]:(inside?[3.4,2.6]:[9.5,4.6]);
+    const spdAbs=Math.abs(speed), spdCam=THREE.MathUtils.clamp(spdAbs/34,0,1);
+    const camBase=(driving||taxiState==='riding')?[11.5+spdCam*5.5,4.7+spdCam*1.5]:(inside?[3.4,2.6]:[9.5,4.6]);
     const dist=camMode===1?camBase[0]*1.75:camMode===2?2.2:camBase[0];
     const height=camMode===1?camBase[1]*1.8:camMode===2?2.1:camBase[1];
+    const sideLag=(driving?steerSmooth*spdCam*2.4:0);
     const desired=new THREE.Vector3(
-      focus.x-Math.sin(heading)*dist, focus.y+height, focus.z-Math.cos(heading)*dist);
-    camPos.lerp(desired,1-Math.pow(.0018,dt));
+      focus.x-Math.sin(heading)*dist+Math.cos(heading)*sideLag, focus.y+height,
+      focus.z-Math.cos(heading)*dist-Math.sin(heading)*sideLag);
+    camPos.lerp(desired,1-Math.pow(driving?.0009:.0018,dt)); // نرم و کشسان در سرعت
     camera.position.copy(camPos);
     if(shake>0){
       shake=Math.max(0,shake-dt*1.7);
       camera.position.x+=(Math.random()-.5)*shake*1.1;
       camera.position.y+=(Math.random()-.5)*shake*.8;
     }
-    camLook.lerp(new THREE.Vector3(focus.x,focus.y+1.7,focus.z),1-Math.pow(.0005,dt));
+    camLook.lerp(new THREE.Vector3(focus.x+Math.sin(heading)*(driving?spdCam*7:0),focus.y+1.7,focus.z+Math.cos(heading)*(driving?spdCam*7:0)),1-Math.pow(.0005,dt));
     camera.lookAt(camLook);
   }
-  sun.position.set(focus.x+sunDirVec.x*330,Math.max(46,sunDirVec.y*330),focus.z+sunDirVec.z*330);
+  sun.position.set(focus.x+sunDirVec.x*360,Math.max(34,sunDirVec.y*360),focus.z+sunDirVec.z*360);
   updateLiving(dt,t,focus);
   if(driving&&driving.damage>=2){
     smokeSprite.position.set(driving.mesh.position.x,1.35,driving.mesh.position.z);
